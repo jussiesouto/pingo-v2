@@ -18,14 +18,14 @@ const packageJson = JSON.parse(
 
 describe("desktop package metadata", () => {
   it("shares the customer-facing name between Electron and electron-builder", () => {
-    expect(packageJson.productName).toBe("Rakazo");
+    expect(packageJson.productName).toBe("Pingo v2");
     expect(packageJson.build?.productName).toBeUndefined();
   });
 
-  it("registers the rakazo:// protocol scheme for packaged installers", () => {
+  it("registers the pingo-v2:// protocol scheme for packaged installers", () => {
     expect(packageJson.build?.protocols).toContainEqual({
-      name: "Rakazo",
-      schemes: ["rakazo"],
+      name: "Pingo v2",
+      schemes: ["pingo-v2"],
     });
   });
 

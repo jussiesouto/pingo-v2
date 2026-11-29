@@ -1,11 +1,11 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "Rakazo ใช้กล้องเพื่อให้คุณแนบรูปภาพกับข้อความถึงบอทได้",
-    "NSPhotoLibraryUsageDescription": "Rakazo ใช้คลังรูปภาพของคุณเพื่อให้แนบรูปภาพกับข้อความถึงบอทได้",
-    "NSPhotoLibraryAddUsageDescription": "Rakazo บันทึกรูปภาพและวิดีโอที่คุณดาวน์โหลดจากอาร์ติแฟกต์ลงในคลังรูปภาพของคุณ",
-    "NSLocalNetworkUsageDescription": "Rakazo เชื่อมต่อกับเซิร์ฟเวอร์ Rakazo ที่ติดตั้งเองบนเครือข่ายภายในของคุณ",
-    "NSMicrophoneUsageDescription": "Rakazo ใช้ไมโครโฟนระหว่างการแชทด้วยเสียงกับบอท",
-    "NSSpeechRecognitionUsageDescription": "Rakazo แปลงเสียงพูดของคุณเป็นข้อความระหว่างการแชทด้วยเสียง",
-    "NSFaceIDUsageDescription": "อนุญาตให้ Rakazo ใช้ Face ID"
+    "NSCameraUsageDescription": "Pingo v2 ใช้กล้องเพื่อให้คุณแนบรูปภาพกับข้อความถึงบอทได้",
+    "NSPhotoLibraryUsageDescription": "Pingo v2 ใช้คลังรูปภาพของคุณเพื่อให้แนบรูปภาพกับข้อความถึงบอทได้",
+    "NSPhotoLibraryAddUsageDescription": "Pingo v2 บันทึกรูปภาพและวิดีโอที่คุณดาวน์โหลดจากอาร์ติแฟกต์ลงในคลังรูปภาพของคุณ",
+    "NSLocalNetworkUsageDescription": "Pingo v2 เชื่อมต่อกับเซิร์ฟเวอร์ Pingo v2 ที่ติดตั้งเองบนเครือข่ายภายในของคุณ",
+    "NSMicrophoneUsageDescription": "Pingo v2 ใช้ไมโครโฟนระหว่างการแชทด้วยเสียงกับบอท",
+    "NSSpeechRecognitionUsageDescription": "Pingo v2 แปลงเสียงพูดของคุณเป็นข้อความระหว่างการแชทด้วยเสียง",
+    "NSFaceIDUsageDescription": "อนุญาตให้ Pingo v2 ใช้ Face ID"
   }
 }

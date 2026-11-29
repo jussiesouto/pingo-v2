@@ -10,18 +10,18 @@ import {
 } from "./deep-link.js";
 
 describe("parseDeepLink", () => {
-  it("parses valid rakazo://app/<botId> links with optional query and hash", () => {
-    expect(parseDeepLink("rakazo://app/c000000000000000000000001")).toEqual({
+  it("parses valid pingo-v2://app/<botId> links with optional query and hash", () => {
+    expect(parseDeepLink("pingo-v2://app/c000000000000000000000001")).toEqual({
       botId: "c000000000000000000000001",
       search: "",
       hash: "",
     });
-    expect(parseDeepLink("rakazo://app/bot_1-Alpha?m=msg_42&routine=r1#bottom")).toEqual({
+    expect(parseDeepLink("pingo-v2://app/bot_1-Alpha?m=msg_42&routine=r1#bottom")).toEqual({
       botId: "bot_1-Alpha",
       search: "?m=msg_42&routine=r1",
       hash: "#bottom",
     });
-    expect(parseDeepLink("RAKAZO://APP/BotCase123")).toEqual({
+    expect(parseDeepLink("PINGO-V2://APP/BotCase123")).toEqual({
       botId: "BotCase123",
       search: "",
       hash: "",
@@ -33,33 +33,33 @@ describe("parseDeepLink", () => {
     ["non-rakazo scheme", "https://example.com/app/bot-1"],
     ["javascript scheme", "javascript:alert(1)"],
     ["opaque rakazo without slashes", "rakazo:app/bot-1"],
-    ["unknown host billing", "rakazo://billing"],
-    ["unknown host sign-in", "rakazo://sign-in"],
-    ["unknown host mcp-oauth", "rakazo://mcp-oauth?code=123"],
-    ["arbitrary origin host", "rakazo://evil.example/app/bot-1"],
-    ["missing bot id", "rakazo://app"],
-    ["empty bot id", "rakazo://app/"],
-    ["trailing slash", "rakazo://app/bot-1/"],
-    ["extra path segments", "rakazo://app/bot-1/settings"],
-    ["protocol-relative path", "rakazo://app//evil.example"],
-    ["dot traversal", "rakazo://app/.."],
-    ["nested dot traversal", "rakazo://app/bot-1/../billing"],
-    ["encoded traversal", "rakazo://app/..%2Fbilling"],
-    ["encoded slash", "rakazo://app/bot%2Fother"],
-    ["backslash in path", "rakazo://app/bot\\other"],
-    ["embedded credentials", "rakazo://user:pass@app/bot-1"],
-    ["embedded user only", "rakazo://user@app/bot-1"],
-    ["explicit port", "rakazo://app:8443/bot-1"],
-    ["reserved route board", "rakazo://app/board"],
-    ["reserved route artifacts", "rakazo://app/artifacts"],
-    ["reserved route group prefix", "rakazo://app/g"],
-    ["reserved route nav link prefix", "rakazo://app/x"],
-    ["reserved route case-insensitive", "rakazo://app/BOARD"],
-    ["control char newline", "rakazo://app/bot-1\n"],
-    ["control char null", "rakazo://app/bot-1\u0000"],
-    ["leading whitespace", " rakazo://app/bot-1"],
-    ["embedded space", "rakazo://app/bot 1"],
-    ["overlong bot id", `rakazo://app/${"a".repeat(201)}`],
+    ["unknown host billing", "pingo-v2://billing"],
+    ["unknown host sign-in", "pingo-v2://sign-in"],
+    ["unknown host mcp-oauth", "pingo-v2://mcp-oauth?code=123"],
+    ["arbitrary origin host", "pingo-v2://evil.example/app/bot-1"],
+    ["missing bot id", "pingo-v2://app"],
+    ["empty bot id", "pingo-v2://app/"],
+    ["trailing slash", "pingo-v2://app/bot-1/"],
+    ["extra path segments", "pingo-v2://app/bot-1/settings"],
+    ["protocol-relative path", "pingo-v2://app//evil.example"],
+    ["dot traversal", "pingo-v2://app/.."],
+    ["nested dot traversal", "pingo-v2://app/bot-1/../billing"],
+    ["encoded traversal", "pingo-v2://app/..%2Fbilling"],
+    ["encoded slash", "pingo-v2://app/bot%2Fother"],
+    ["backslash in path", "pingo-v2://app/bot\\other"],
+    ["embedded credentials", "pingo-v2://user:pass@app/bot-1"],
+    ["embedded user only", "pingo-v2://user@app/bot-1"],
+    ["explicit port", "pingo-v2://app:8443/bot-1"],
+    ["reserved route board", "pingo-v2://app/board"],
+    ["reserved route artifacts", "pingo-v2://app/artifacts"],
+    ["reserved route group prefix", "pingo-v2://app/g"],
+    ["reserved route nav link prefix", "pingo-v2://app/x"],
+    ["reserved route case-insensitive", "pingo-v2://app/BOARD"],
+    ["control char newline", "pingo-v2://app/bot-1\n"],
+    ["control char null", "pingo-v2://app/bot-1\u0000"],
+    ["leading whitespace", " pingo-v2://app/bot-1"],
+    ["embedded space", "pingo-v2://app/bot 1"],
+    ["overlong bot id", `pingo-v2://app/${"a".repeat(201)}`],
   ])("rejects %s", (_label, input) => {
     expect(parseDeepLink(input)).toBeNull();
   });
@@ -70,10 +70,10 @@ describe("extractDeepLinkFromArgv", () => {
     expect(
       extractDeepLinkFromArgv([
         "/usr/bin/rakazo",
-        "rakazo://app/bot-first",
-        "rakazo://billing",
-        "--flag=rakazo://app/ignored",
-        "rakazo://app/bot-second",
+        "pingo-v2://app/bot-first",
+        "pingo-v2://billing",
+        "--flag=pingo-v2://app/ignored",
+        "pingo-v2://app/bot-second",
       ]),
     ).toEqual({
       botId: "bot-second",
@@ -84,14 +84,14 @@ describe("extractDeepLinkFromArgv", () => {
 
   it("returns null when no valid deep link is present", () => {
     expect(
-      extractDeepLinkFromArgv(["Rakazo.exe", "--headless", "rakazo://billing", "https://x.test"]),
+      extractDeepLinkFromArgv(["Rakazo.exe", "--headless", "pingo-v2://billing", "https://x.test"]),
     ).toBeNull();
   });
 });
 
 describe("resolveDeepLinkTarget", () => {
   it("resolves against the configured server origin and never lets the link pick an origin", () => {
-    const link = parseDeepLink("rakazo://app/bot-123?m=msg-9#top");
+    const link = parseDeepLink("pingo-v2://app/bot-123?m=msg-9#top");
     expect(link).not.toBeNull();
     expect(resolveDeepLinkTarget(link!, "https://rakazo.example:8443/some/old/path")).toBe(
       "https://rakazo.example:8443/app/bot-123?m=msg-9#top",
@@ -102,7 +102,7 @@ describe("resolveDeepLinkTarget", () => {
   });
 
   it("returns null when no valid http(s) target server is configured", () => {
-    const link = parseDeepLink("rakazo://app/bot-123")!;
+    const link = parseDeepLink("pingo-v2://app/bot-123")!;
     expect(resolveDeepLinkTarget(link, null)).toBeNull();
     expect(resolveDeepLinkTarget(link, "")).toBeNull();
     expect(resolveDeepLinkTarget(link, "not-a-url")).toBeNull();
@@ -131,14 +131,14 @@ describe("navigateWindowToDeepLink", () => {
 
   it("loads the resolved in-app URL on the existing window", () => {
     const win = fakeWindow("https://rakazo.example/app/other");
-    const link = parseDeepLink("rakazo://app/bot-42")!;
+    const link = parseDeepLink("pingo-v2://app/bot-42")!;
     expect(navigateWindowToDeepLink(win, link, "https://rakazo.example")).toBe(true);
     expect(win.webContents.loadURL).toHaveBeenCalledWith("https://rakazo.example/app/bot-42");
   });
 
   it("skips reloading when the window is already on the exact target URL", () => {
     const win = fakeWindow("https://rakazo.example/app/bot-42");
-    const link = parseDeepLink("rakazo://app/bot-42")!;
+    const link = parseDeepLink("pingo-v2://app/bot-42")!;
     expect(navigateWindowToDeepLink(win, link, "https://rakazo.example")).toBe(true);
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
   });
@@ -146,7 +146,7 @@ describe("navigateWindowToDeepLink", () => {
   it("loads the latest target when a navigation is already in progress", () => {
     const win = fakeWindow("https://rakazo.example/app/bot-42");
     win.webContents.isLoadingMainFrame.mockReturnValue(true);
-    const link = parseDeepLink("rakazo://app/bot-42")!;
+    const link = parseDeepLink("pingo-v2://app/bot-42")!;
     expect(navigateWindowToDeepLink(win, link, "https://rakazo.example")).toBe(true);
     expect(win.webContents.loadURL).toHaveBeenCalledWith("https://rakazo.example/app/bot-42");
   });
@@ -154,7 +154,7 @@ describe("navigateWindowToDeepLink", () => {
   it("returns false when the window is destroyed or no target server is set", () => {
     const destroyed = fakeWindow();
     (destroyed.isDestroyed as ReturnType<typeof vi.fn>).mockReturnValue(true);
-    const link = parseDeepLink("rakazo://app/bot-42")!;
+    const link = parseDeepLink("pingo-v2://app/bot-42")!;
     expect(navigateWindowToDeepLink(destroyed, link, "https://rakazo.example")).toBe(false);
     expect(destroyed.webContents.loadURL).not.toHaveBeenCalled();
 
@@ -172,7 +172,7 @@ describe("navigateWindowToDeepLink", () => {
     const win = fakeWindow();
     const aborted = Object.assign(new Error("ERR_ABORTED"), { code: "ERR_ABORTED", errno: -3 });
     win.webContents.loadURL.mockRejectedValueOnce(aborted);
-    const link = parseDeepLink("rakazo://app/bot-42")!;
+    const link = parseDeepLink("pingo-v2://app/bot-42")!;
     expect(navigateWindowToDeepLink(win, link, "https://rakazo.example")).toBe(true);
     await flush();
     expect(warn).not.toHaveBeenCalled();
@@ -183,7 +183,7 @@ describe("navigateWindowToDeepLink", () => {
     const win = fakeWindow();
     const failure = new Error("ERR_CONNECTION_REFUSED");
     win.webContents.loadURL.mockRejectedValueOnce(failure);
-    const link = parseDeepLink("rakazo://app/bot-42")!;
+    const link = parseDeepLink("pingo-v2://app/bot-42")!;
     expect(navigateWindowToDeepLink(win, link, "https://rakazo.example")).toBe(true);
     await vi.waitFor(() => {
       expect(warn).toHaveBeenCalledWith("best effort failed: navigate to desktop deep link", {

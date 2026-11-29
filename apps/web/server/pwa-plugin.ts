@@ -17,8 +17,8 @@ export function webManifest() {
   }));
   return {
     id: "/",
-    name: "Rakazo",
-    short_name: "Rakazo",
+    name: "Pingo v2",
+    short_name: "Pingo v2",
     description: "Your team of always-on agents.",
     start_url: "/",
     scope: "/",

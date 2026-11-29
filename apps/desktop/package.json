@@ -1,6 +1,6 @@
 {
   "name": "@rakazo/desktop",
-  "productName": "Rakazo",
+  "productName": "Pingo v2",
   "version": "0.16.0",
   "author": {
     "name": "Rakazo"
@@ -38,12 +38,12 @@
     "yaml": "2.9.1"
   },
   "build": {
-    "appId": "dev.rakazo.desktop",
+    "appId": "app.pingoai.v2.desktop",
     "protocols": [
       {
-        "name": "Rakazo",
+        "name": "Pingo v2",
         "schemes": [
-          "rakazo"
+          "pingo-v2"
         ]
       }
     ],
@@ -71,21 +71,29 @@
       {
         "from": "../../infra/compose/.env.images.example",
         "to": "stack/.env.images.example"
+      },
+      {
+        "from": "../../LICENSE",
+        "to": "licenses/Rakazo-LICENSE.txt"
+      },
+      {
+        "from": "../../NOTICE",
+        "to": "licenses/NOTICE.txt"
       }
     ],
     "extraMetadata": {
-      "name": "rakazo",
+      "name": "pingo-v2",
       "main": "dist/launch.js"
     },
     "mac": {
-      "icon": "../../packages/ui-tokens/assets/Rakazo.icon",
+      "icon": "assets/pingo.icns",
       "category": "public.app-category.productivity",
       "x64ArchFiles": "{**/node_modules/@koromix/koffi-darwin-*/darwin_*/koffi.node,**/node_modules/@oxc-parser/binding-darwin-*/parser.darwin-*.node}",
       "entitlements": "assets/entitlements.mac.plist",
       "entitlementsInherit": "assets/entitlements.mac.plist",
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Rakazo uses the microphone for dictation and voice calls with your bots.",
-        "NSSpeechRecognitionUsageDescription": "Rakazo turns what you say into text for dictation and voice calls with your bots."
+        "NSMicrophoneUsageDescription": "Pingo v2 uses the microphone for dictation and voice calls with your bots.",
+        "NSSpeechRecognitionUsageDescription": "Pingo v2 turns what you say into text for dictation and voice calls with your bots."
       },
       "extraResources": [
         {
@@ -143,7 +151,7 @@
       "verifyUpdateCodeSignature": true
     },
     "linux": {
-      "executableName": "rakazo",
+      "executableName": "pingo-v2",
       "icon": "assets/icon.png",
       "target": [
         "AppImage"
@@ -152,8 +160,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "elie222",
-        "repo": "rakazo"
+        "owner": "jussiesouto",
+        "repo": "pingo-v2"
       }
     ]
   }

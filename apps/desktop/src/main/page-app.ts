@@ -153,8 +153,8 @@ async function start() {
         canOpenInRakazo: botId !== null,
         openInRakazo: () => {
           if (botId === null) return;
-          const link = `rakazo://app/${encodeURIComponent(botId)}?page=${encodeURIComponent(pageId)}`;
-          void bestEffort("open page in Rakazo", shell.openExternal(link));
+          const link = `pingo-v2://app/${encodeURIComponent(botId)}?page=${encodeURIComponent(pageId)}`;
+          void bestEffort("open page in Pingo v2", shell.openExternal(link));
         },
         reload: () => controller.refresh(true),
         uninstall: () => void uninstall(),

@@ -20,7 +20,10 @@ Keep that value until those resources have been transferred. Before restarting t
 build or select the Pingo computer image. The supervisor recreates the container with its existing
 persistent home when the image changes. Keep paths to remote stores and existing volumes intact. Build the public source checkout or select
 images built from that same revision. Then run the normal database migration and start the services.
-New installations use Pingo names from the outset.
+For installations managed without Compose, set `PINGO_STORAGE_NAMESPACE=rakazo` in the
+environment that runs the API, worker and supervisor when upgrading from the previous release.
+This keeps external resource IDs and AWS KMS policy conditions valid. Fresh installations
+use Pingo names from the outset, including the `pingo:space` encryption context in KMS.
 
 Move a deployment to a new release, handle one-time migrations, and let the updater sidecar do it
 for you.

@@ -157,6 +157,18 @@ conformance("AWS KMS", aws);
 conformance("AWS KMS with local master keys", () => withLocalMasterKeys(aws(), local()));
 
 describe("AWS KMS key provider", () => {
+  it("reads keys from the previous namespace with their original authenticated context", async () => {
+    const dataKey = randomBytes(32);
+    const context = { spaceId: "previous-space", version: 3 };
+    const previous = new AwsKmsKeyProvider(config, client, "rakazo");
+    const wrapped = await previous.wrap(dataKey, context);
+    expect(wrapped.wrappedKey).not.toContain(":");
+    expect(Buffer.from(await aws().unwrap(wrapped, context))).toEqual(dataKey);
+    await expect(
+      aws().unwrap(wrapped, { ...context, spaceId: "different-space" }),
+    ).rejects.toThrow();
+  });
+
   it("sends the space and version as encryption context", async () => {
     kms.state.contexts.length = 0;
     await aws().wrap(randomBytes(32), { spaceId: "space-a", version: 3 });

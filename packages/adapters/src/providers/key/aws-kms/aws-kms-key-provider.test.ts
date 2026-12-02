@@ -108,7 +108,7 @@ it("leaves the deadline room for every attempt and its backoff", async () => {
   vi.spyOn(Math, "random").mockReturnValue(0.999);
 
   await expect(provider(ports.slow).wrap(new Uint8Array(32), context)).resolves.toMatchObject({
-    wrappedKey: Buffer.from("wrapped").toString("base64url"),
+    wrappedKey: "pingo:" + Buffer.from("wrapped").toString("base64url"),
   });
   expect(slowRequests).toBe(3);
 }, 5_000);

@@ -1,11 +1,14 @@
 import type * as KmsSdk from "@aws-sdk/client-kms";
 import type { KeyProvider, KeyWrapContext, WrappedDataKey } from "@pingo/adapter-kit";
 
+import { storageNamespace } from "@pingo/core/node/storage-namespace";
+
 export type AwsKmsKeyProviderConfig = {
   /** Key ARN, not an alias, which can be repointed without stored keys noticing. */
   keyArn: string;
 } & ({ accessKeyId: string; secretAccessKey: string } | { profile: string });
 
+const PINGO_WRAP_PREFIX = "pingo:";
 const MASTER_KEY_PREFIX = "aws-kms:";
 const KMS_MAX_ATTEMPTS = 3;
 const KMS_REQUEST_TIMEOUT_MS = 10_000;
@@ -47,6 +50,7 @@ export class AwsKmsKeyProvider implements KeyProvider {
   constructor(
     private readonly config: AwsKmsKeyProviderConfig,
     private readonly client?: KmsSdk.KMSClient,
+    private readonly namespace = storageNamespace,
   ) {
     const [, region, keyId] = KEY_ARN.exec(config.keyArn) ?? [];
     if (!region || !keyId)
@@ -108,14 +112,16 @@ export class AwsKmsKeyProvider implements KeyProvider {
       new sdk.EncryptCommand({
         KeyId: this.config.keyArn,
         Plaintext: dataKey,
-        EncryptionContext: encryptionContext(context),
+        EncryptionContext: encryptionContext(context, this.namespace),
       }),
       { abortSignal: AbortSignal.timeout(KMS_CALL_DEADLINE_MS) },
     );
     if (!CiphertextBlob) throw new Error("AWS KMS returned no ciphertext");
     return {
       masterKeyId: this.masterKeyId,
-      wrappedKey: Buffer.from(CiphertextBlob).toString("base64url"),
+      wrappedKey:
+        (this.namespace === "pingo" ? PINGO_WRAP_PREFIX : "") +
+        Buffer.from(CiphertextBlob).toString("base64url"),
     };
   }
 
@@ -128,13 +134,15 @@ export class AwsKmsKeyProvider implements KeyProvider {
     if (!wrapped.masterKeyId.startsWith(MASTER_KEY_PREFIX))
       throw new Error(`Master key ${wrapped.masterKeyId} is not configured`);
     const keyId = wrapped.masterKeyId.slice(MASTER_KEY_PREFIX.length);
+    const current = wrapped.wrappedKey.startsWith(PINGO_WRAP_PREFIX);
+    const body = current ? wrapped.wrappedKey.slice(PINGO_WRAP_PREFIX.length) : wrapped.wrappedKey;
     const { sdk, client } = await this.connect();
     const { KeyId, Plaintext } = await client
       .send(
         new sdk.DecryptCommand({
           KeyId: wrapped.masterKeyId === this.masterKeyId ? this.config.keyArn : undefined,
-          CiphertextBlob: Buffer.from(wrapped.wrappedKey, "base64url"),
-          EncryptionContext: encryptionContext(context),
+          CiphertextBlob: Buffer.from(body, "base64url"),
+          EncryptionContext: encryptionContext(context, current ? "pingo" : "rakazo"),
         }),
         { abortSignal: AbortSignal.timeout(KMS_CALL_DEADLINE_MS) },
       )
@@ -150,10 +158,13 @@ export class AwsKmsKeyProvider implements KeyProvider {
   }
 }
 
-function encryptionContext(context: KeyWrapContext): Record<string, string> {
+function encryptionContext(
+  context: KeyWrapContext,
+  namespace: typeof storageNamespace,
+): Record<string, string> {
   return {
-    "rakazo:purpose": "space-key/v1",
-    "rakazo:space": context.spaceId,
-    "rakazo:version": String(context.version),
+    [`${namespace}:purpose`]: "space-key/v1",
+    [`${namespace}:space`]: context.spaceId,
+    [`${namespace}:version`]: String(context.version),
   };
 }

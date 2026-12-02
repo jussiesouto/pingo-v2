@@ -32,6 +32,7 @@ KNOWN_LAUNCH = frozenset(
 )
 # Focus-or-launch wraps KNOWN_LAUNCH launchers: pingo-focus-or-launch <launcher> [uri].
 FOCUS_OR_LAUNCH = "pingo-focus-or-launch"
+CONTROL_PROGRAMS = {name: name for name in (*KNOWN_LAUNCH, FOCUS_OR_LAUNCH, "xdotool", "xdg-open")}
 CONTROL_TIMEOUT_SEC = 10
 LAUNCH_SPAWN_POLL_SEC = 0.2
 # A live browser opens a URL in this process, then exits. pingo-browser caps the
@@ -223,16 +224,17 @@ def allowed_control_argv(argv, display):
     if command == "xdotool":
         return allowed_xdotool_argv(argv)
     if command == "xdg-open":
-        return len(argv) == index + 2
+        return len(argv) == index + 2 and not argv[-1].startswith("-")
     if command == FOCUS_OR_LAUNCH:
         return (
             len(argv) in (index + 2, index + 3)
             and argv[index + 1] in KNOWN_LAUNCH
+            and (len(argv) == index + 2 or not argv[-1].startswith("-"))
             and (index == 2 or argv[index + 1] == "pingo-browser")
         )
     if "/" in command or command not in KNOWN_LAUNCH:
         return False
-    return len(argv) in (index + 1, index + 2)
+    return len(argv) == index + 1 or (len(argv) == index + 2 and not argv[-1].startswith("-"))
 
 
 # The wrapper bounds each wmctrl call at 5s and may also wait out a browser
@@ -266,30 +268,28 @@ def launch_spawn_poll_sec(argv):
 
 def run_control_argv(argv, display):
     """Run a fallback control command without holding the lock forever."""
+    index = control_command_index(argv)
+    program = CONTROL_PROGRAMS[argv[index]]
+    arguments = [program, *argv[index + 1:]]
     env = child_env(display)
-    if argv[control_command_index(argv)] == FOCUS_OR_LAUNCH:
-        try:
-            result = subprocess.run(argv, env=env, timeout=FOCUS_COMPLETION_SEC)
-        except subprocess.TimeoutExpired as error:
-            raise RuntimeError("computer action timed out") from error
-        if result.returncode:
-            raise RuntimeError("computer action failed")
-        return
-    if is_long_lived_control(argv):
-        child = subprocess.Popen(argv, env=env, start_new_session=True)
-        try:
-            code = child.wait(timeout=launch_spawn_poll_sec(argv))
-        except subprocess.TimeoutExpired:
-            threading.Thread(target=child.wait, daemon=True).start()
-            return
-        if code:
-            raise RuntimeError("computer action failed")
-        return
+    if index == 3:
+        env["PINGO_BROWSER_PROFILE"] = argv[2].removeprefix("PINGO_BROWSER_PROFILE=")
     try:
-        result = subprocess.run(argv, env=env, timeout=CONTROL_TIMEOUT_SEC)
+        if is_long_lived_control(argv):
+            child = subprocess.Popen(arguments, executable=program, env=env, start_new_session=True)
+            try:
+                code = child.wait(timeout=launch_spawn_poll_sec(argv))
+            except subprocess.TimeoutExpired:
+                threading.Thread(target=child.wait, daemon=True).start()
+                return
+        else:
+            timeout = FOCUS_COMPLETION_SEC if program == FOCUS_OR_LAUNCH else CONTROL_TIMEOUT_SEC
+            code = subprocess.run(arguments, executable=program, env=env, timeout=timeout).returncode
     except subprocess.TimeoutExpired as error:
         raise RuntimeError("computer action timed out") from error
-    if result.returncode:
+    except (FileNotFoundError, PermissionError) as error:
+        raise RuntimeError("computer action failed") from error
+    if code:
         raise RuntimeError("computer action failed")
 
 

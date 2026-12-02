@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import type { SecretStore } from "@pingo/adapter-kit";
 import { resolveEncryptionKey } from "@pingo/core/node/secrets-guard";
+import { storageNamespace } from "@pingo/core/node/storage-namespace";
 import type { Prisma, PrismaClient } from "@pingo/db";
 import { runCodeKind, runCodeSpentKind, withTransactionRetry } from "@pingo/db";
 import { getLogger } from "@pingo/logging";
@@ -180,7 +181,7 @@ export function loginCodeClaim(input: {
   // six-digit code could be reversed by anyone who can read the table.
   const keyed = (text: string, length: number) =>
     createHmac("sha256", resolveEncryptionKey())
-      .update("rakazo:vault-code-claim:v1\0")
+      .update(`${storageNamespace}:vault-code-claim:v1\0`)
       .update(text)
       .digest("hex")
       .slice(0, length);

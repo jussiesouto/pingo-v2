@@ -8,6 +8,7 @@ import {
   taskSettled,
 } from "@pingo/contracts";
 import { ClientError } from "@pingo/core";
+import { previousStorageNamespace, storageNamespace } from "@pingo/core/node/storage-namespace";
 import type { PrismaClient } from "@pingo/db";
 import { getLogger } from "@pingo/logging";
 import { isEgressRefused } from "../network/network-address.js";
@@ -57,7 +58,9 @@ export async function assertCallbackUrl(
 
 /** The key every callback secret is derived from, so no callback secret is stored. */
 export function taskCallbackRootKey(encryptionKey: string): string {
-  return createHmac("sha256", encryptionKey).update("rakazo:task-callback:v1").digest("hex");
+  return createHmac("sha256", encryptionKey)
+    .update(`${storageNamespace}:task-callback:v1`)
+    .digest("hex");
 }
 
 /**
@@ -177,6 +180,10 @@ export async function deliverTaskCallback(
           "content-type": "application/json",
           [TASK_CALLBACK_SIGNATURE_HEADER]: signature,
           [TASK_CALLBACK_DELIVERY_HEADER]: delivery,
+          ...(storageNamespace === previousStorageNamespace && {
+            [`x-${previousStorageNamespace}-signature`]: signature,
+            [`x-${previousStorageNamespace}-delivery`]: delivery,
+          }),
         },
         body,
       },

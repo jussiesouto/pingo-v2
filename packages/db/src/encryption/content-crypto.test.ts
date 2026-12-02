@@ -35,9 +35,16 @@ describe("content ciphertext", () => {
     const first = encryptText(key, location, "hello");
     const second = encryptText(key, location, "hello");
     expect(first).not.toBe(second);
-    expect(first.startsWith("rkz1:key-1:")).toBe(true);
+    expect(first.startsWith("rkz1:key-1:pingo:")).toBe(true);
     expect(ciphertextKeyId(first)).toBe("key-1");
     expect(decryptText(key, location, first)).toBe("hello");
+  });
+
+  it("opens a value sealed by the previous release", () => {
+    const stored = "rkz1:key-1:RiuC_ltzgkRCS2Mol1udPFcpQuGSBldU9EZUWQOKkYmg8SYiBH1QxbTn";
+    expect(decryptText({ ...key, key: Buffer.alloc(32, 7) }, location, stored)).toBe(
+      "format fixture",
+    );
   });
 
   it("fails authentication when moved to another table, column, row or space", () => {

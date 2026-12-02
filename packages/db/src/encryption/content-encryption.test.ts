@@ -218,6 +218,24 @@ describe("withContentEncryption for bot inbox mail", () => {
     },
   }) as unknown as PrismaClient;
 
+  it("finds mail indexed by the previous release", async () => {
+    const readKeys = vi
+      .spyOn(keys, "allFresh")
+      .mockResolvedValueOnce([
+        { id: "key-1", spaceId: "space-1", version: 1, key: Buffer.alloc(32, 7) },
+      ]);
+    try {
+      const alternatives = await contentEncryptionOf(sealed)!.messageSearchTokens(
+        "space-1",
+        "format fixture",
+        "word",
+      );
+      expect(alternatives).toContainEqual([1700787666, -995330268]);
+    } finally {
+      readKeys.mockRestore();
+    }
+  });
+
   it("seals the sender, subject and text, and indexes them for search", async () => {
     const mail = {
       spaceId: "s",

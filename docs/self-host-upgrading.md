@@ -437,8 +437,8 @@ sees:
   `/srv/pingo` is the default and supported production layout. Set `PINGO_DEPLOY_DIR` explicitly
   when the checkout is elsewhere.
 - **Docker Desktop (Windows/macOS).** The daemon runs in a VM that mounts your drive somewhere else.
-  On Windows, `C:` appears at `/run/desktop/mnt/host/c`, so a checkout at `C:\Users\you\pingo` is
-  `PINGO_DEPLOY_DIR=/run/desktop/mnt/host/c/Users/you/pingo`. Host Git may use `core.autocrlf=true`; the updater ignores CR-only diffs so that does not block `/apply`. Verify the mount before deploying:
+  On Windows, `C:` appears at `/run/desktop/mnt/host/c`, so a checkout at `C:\stacks\pingo` is
+  `PINGO_DEPLOY_DIR=/run/desktop/mnt/host/c/stacks/pingo`. Host Git may use `core.autocrlf=true`; the updater ignores CR-only diffs so that does not block `/apply`. Verify the mount before deploying:
 
 ```bash
 docker compose --env-file .env -f infra/compose/docker-compose.prod.yml \

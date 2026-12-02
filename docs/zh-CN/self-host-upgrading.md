@@ -262,7 +262,7 @@ docker compose --env-file .env -f docker-compose.images.yml logs --tail 50 updat
 
 - **Linux：** 守护进程与宿主共享文件系统，检出路径即可，例如 `/srv/pingo`。
 - **Docker Desktop（Windows/macOS）：** 守护进程在虚拟机中，`C:` 在 Windows 上常映射为 `/run/desktop/mnt/host/c`，
-  因此 `C:\\Users\\you\\pingo` 应设为 `PINGO_DEPLOY_DIR=/run/desktop/mnt/host/c/Users/you/pingo`。
+  因此 `C:\\stacks\\pingo` 应设为 `PINGO_DEPLOY_DIR=/run/desktop/mnt/host/c/stacks/pingo`。
   勿用 Windows 原生路径（盘符冒号会导致 `mount denied`），勿用 `/mnt/c/...`（可能静默为空目录）。
 
 部署前验证：

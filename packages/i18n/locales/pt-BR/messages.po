@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: pt-BR\n"
-"Project-Id-Version: rakazo-web\n"
+"Project-Id-Version: pingo-web\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
@@ -1484,8 +1484,8 @@ msgid "Allow once"
 msgstr "Permitir uma vez"
 
 #: apps/web/src/lib/calls/dictation.ts
-msgid "Allow Rakazo to use Speech Recognition and the microphone in System Settings."
-msgstr "Permita que o Rakazo use o Reconhecimento de Fala e o microfone nos Ajustes do Sistema."
+msgid "Allow Pingo to use Speech Recognition and the microphone in System Settings."
+msgstr "Permita que o Pingo use o Reconhecimento de Fala e o microfone nos Ajustes do Sistema."
 
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -2758,8 +2758,8 @@ msgstr "Escolher pasta"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
-msgid "Choose how to use Rakazo"
-msgstr "Escolha como usar o Rakazo"
+msgid "Choose how to use Pingo"
+msgstr "Escolha como usar o Pingo"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -3258,8 +3258,8 @@ msgstr "Conecte sua IA"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
-msgid "Connect your own API key in Models or choose Rakazo credits in Billing."
-msgstr "Conecte sua própria chave de API em Modelos ou escolha créditos Rakazo em Faturamento."
+msgid "Connect your own API key in Models or choose Pingo credits in Billing."
+msgstr "Conecte sua própria chave de API em Modelos ou escolha créditos Pingo em Faturamento."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -5783,8 +5783,8 @@ msgid "Ends {day}"
 msgstr "Termina em {day}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "Está gostando do Rakazo?"
+msgid "Enjoying Pingo?"
+msgstr "Está gostando do Pingo?"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
@@ -6576,8 +6576,8 @@ msgstr "Como verificar"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "How will you use Rakazo?"
-msgstr "Como você vai usar o Rakazo?"
+msgid "How will you use Pingo?"
+msgstr "Como você vai usar o Pingo?"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -6708,8 +6708,8 @@ msgid "In use"
 msgstr "Em uso"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
-msgid "In your browser, sign in and paste this code when asked. Then return to Rakazo."
-msgstr "No navegador, entre e cole este código quando solicitado. Depois, volte ao Rakazo."
+msgid "In your browser, sign in and paste this code when asked. Then return to Pingo."
+msgstr "No navegador, entre e cole este código quando solicitado. Depois, volte ao Pingo."
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Inactive"
@@ -8494,8 +8494,8 @@ msgid "Not in {organizationName}. They'll only see this Space."
 msgstr "Não está em {organizationName}. Verá apenas este Espaço."
 
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not in Rakazo's catalog"
-msgstr "Fora do catálogo do Rakazo"
+msgid "Not in Pingo's catalog"
+msgstr "Fora do catálogo do Pingo"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -8523,8 +8523,8 @@ msgid "Not on an HTTPS site"
 msgstr "Não está em um site HTTPS"
 
 #: apps/web/src/pages/plugins/source-form.tsx
-msgid "Not reviewed by Rakazo. Only add it if you trust this address."
-msgstr "Não revisado pelo Rakazo. Adicione apenas se você confiar neste endereço."
+msgid "Not reviewed by Pingo. Only add it if you trust this address."
+msgstr "Não revisado pelo Pingo. Adicione apenas se você confiar neste endereço."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -8549,12 +8549,12 @@ msgstr "Não enviada. Toque para tentar de novo"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not supported in Rakazo"
-msgstr "Não compatível com o Rakazo"
+msgid "Not supported in Pingo"
+msgstr "Não compatível com o Pingo"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
-msgid "Not used by Rakazo"
-msgstr "Não usado pelo Rakazo"
+msgid "Not used by Pingo"
+msgstr "Não usado pelo Pingo"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -8817,8 +8817,8 @@ msgstr "Abrir foto {0} de {1}"
 #: apps/web/src/pages/auth/JoinOrganization.tsx
 #: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
-msgid "Open Rakazo"
-msgstr "Abrir o Rakazo"
+msgid "Open Pingo"
+msgstr "Abrir o Pingo"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Open settings"
@@ -9392,10 +9392,6 @@ msgstr "Antes: {value}"
 msgid "Priority"
 msgstr "Prioridade"
 
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Priority support for $100 / month"
-msgstr "Suporte prioritário por $100 / mês"
-
 #: apps/mobile/app/paywall.tsx
 msgid "Privacy"
 msgstr "Privacidade"
@@ -9526,27 +9522,23 @@ msgstr "Citar seleção"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Rakazo"
-msgstr "Rakazo"
+msgid "Pingo"
+msgstr "Pingo"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
-msgid "Rakazo credits"
-msgstr "Créditos do Rakazo"
-
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "Auto-hospedar o Rakazo é gratuito. Se quiser apoiá-lo, os assinantes podem enviar um e-mail para support@rakazo.com para obter ajuda."
+msgid "Pingo credits"
+msgstr "Créditos do Pingo"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
-msgstr "rakazo-shared e IDs que começam com bot- são reservados para o Rakazo."
+msgid "pingo-shared and IDs starting with bot- are reserved for Pingo."
+msgstr "pingo-shared e IDs que começam com bot- são reservados para o Pingo."
 
 #: apps/mobile/app/(settings)/account.tsx
-msgid "Rate Rakazo"
-msgstr "Avaliar o Rakazo"
+msgid "Rate Pingo"
+msgstr "Avaliar o Pingo"
 
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
@@ -9609,8 +9601,8 @@ msgid "Recall from banks"
 msgstr "Recuperar dos bancos"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "Recall from this peer; save to Rakazo’s own peers."
-msgstr "Consultar este peer; salvar nos próprios peers do Rakazo."
+msgid "Recall from this peer; save to Pingo’s own peers."
+msgstr "Consultar este peer; salvar nos próprios peers do Pingo."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -10350,8 +10342,8 @@ msgstr "Voltar à caixa de entrada"
 
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/integrations/SlackInstallCallback.tsx
-msgid "Return to Rakazo"
-msgstr "Retorno a Rakazo"
+msgid "Return to Pingo"
+msgstr "Retorno a Pingo"
 
 #. placeholder {0}: bot.name
 #: apps/web/src/pages/shell/bots/grok-bot-picker.tsx
@@ -11296,8 +11288,8 @@ msgstr "Entre em {host} e cole aqui o código exibido."
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
-msgid "Sign in to Rakazo"
-msgstr "Entrar no Rakazo"
+msgid "Sign in to Pingo"
+msgstr "Entrar no Pingo"
 
 #: packages/i18n/src/user-error.ts
 msgid "Sign in to your account, then link this provider in settings"
@@ -11327,8 +11319,8 @@ msgid "Sign up"
 msgstr "Cadastre-se"
 
 #: apps/mobile/app/sign-in.tsx
-msgid "Sign up for Rakazo"
-msgstr "Cadastre-se no Rakazo"
+msgid "Sign up for Pingo"
+msgstr "Cadastre-se no Pingo"
 
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Sign-in button label"
@@ -11684,8 +11676,8 @@ msgid "Start recording"
 msgstr "Começar a gravar"
 
 #: apps/mobile/app/paywall.tsx
-msgid "Start using Rakazo"
-msgstr "Comece a usar o Rakazo"
+msgid "Start using Pingo"
+msgstr "Comece a usar o Pingo"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -11849,14 +11841,10 @@ msgstr "domingo"
 msgid "Sunglasses"
 msgstr "Óculos de sol"
 
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support for $25 / month"
-msgstr "Suporte por $25 / mês"
-
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support Rakazo"
-msgstr "Apoiar o Rakazo"
+msgid "Support Pingo"
+msgstr "Apoiar o Pingo"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -11998,12 +11986,12 @@ msgid "Testing"
 msgstr "Em teste"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
-msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
-msgstr "Obrigado por ser um dos primeiros usuários. Rodar o Rakazo na nuvem tem custos reais, então agora ele é pago. Continua grátis se você <0>hospedar por conta própria</0>."
+msgid "Thanks for being an early user. Running Pingo in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
+msgstr "Obrigado por ser um dos primeiros usuários. Rodar o Pingo na nuvem tem custos reais, então agora ele é pago. Continua grátis se você <0>hospedar por conta própria</0>."
 
 #: apps/mobile/app/paywall.tsx
-msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host."
-msgstr "Obrigado por ser um dos primeiros usuários. Rodar o Rakazo na nuvem tem custos reais, então agora ele é pago. Continua grátis se você hospedar por conta própria."
+msgid "Thanks for being an early user. Running Pingo in the cloud has real costs, so it's now paid. It's still free if you self-host."
+msgstr "Obrigado por ser um dos primeiros usuários. Rodar o Pingo na nuvem tem custos reais, então agora ele é pago. Continua grátis se você hospedar por conta própria."
 
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
@@ -12019,8 +12007,8 @@ msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "Isso não é uma exportação do Grok Bot. Cole a resposta completa do Bot."
 
 #: apps/mobile/lib/api/endpoint.ts
-msgid "That URL did not look like a Rakazo server"
-msgstr "Essa URL não parece ser de um servidor Rakazo"
+msgid "That URL did not look like a Pingo server"
+msgstr "Essa URL não parece ser de um servidor Pingo"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -12161,8 +12149,8 @@ msgstr "O link compartilhado deixará de funcionar"
 
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
-msgid "The transcript will be removed from Rakazo."
-msgstr "A transcrição será removida do Rakazo."
+msgid "The transcript will be removed from Pingo."
+msgstr "A transcrição será removida do Pingo."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -12330,8 +12318,8 @@ msgid "This draft isn't available"
 msgstr "Este rascunho não está disponível"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "This export is newer than Rakazo can read. Update Rakazo and try again."
-msgstr "Esta exportação é mais recente do que o Rakazo consegue ler. Atualize o Rakazo e tente novamente."
+msgid "This export is newer than Pingo can read. Update Pingo and try again."
+msgstr "Esta exportação é mais recente do que o Pingo consegue ler. Atualize o Pingo e tente novamente."
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is too large to import."
@@ -12511,8 +12499,8 @@ msgstr "Este Espaço tem o próprio cofre. Os bots dele salvam e usam itens lá,
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
-msgid "This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider."
-msgstr "Este login de assinatura ainda não está disponível no Rakazo. Use uma credencial de implantação ou escolha outro provedor."
+msgid "This subscription sign-in is not available in Pingo yet. Use a deployment credential or choose another provider."
+msgstr "Este login de assinatura ainda não está disponível no Pingo. Use uma credencial de implantação ou escolha outro provedor."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
@@ -12988,8 +12976,8 @@ msgid "Update progress"
 msgstr "Progresso da atualização"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
-msgid "Update Rakazo to connect your calendar from the desktop app."
-msgstr "Atualize o Rakazo para conectar sua agenda pelo app para desktop."
+msgid "Update Pingo to connect your calendar from the desktop app."
+msgstr "Atualize o Pingo para conectar sua agenda pelo app para desktop."
 
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
@@ -13165,8 +13153,8 @@ msgstr "Use a Entrada protegida para senhas."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
-msgid "Use Rakazo credits"
-msgstr "Usar créditos do Rakazo"
+msgid "Use Pingo credits"
+msgstr "Usar créditos do Pingo"
 
 #: apps/mobile/components/models/organization-model-settings.tsx
 #: apps/web/src/pages/model-settings/organization-model-settings.tsx
@@ -13443,8 +13431,8 @@ msgstr "Que bom ter você de volta"
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Welcome to Rakazo"
-msgstr "Boas-vindas ao Rakazo"
+msgid "Welcome to Pingo"
+msgstr "Boas-vindas ao Pingo"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -13456,8 +13444,8 @@ msgstr "O que este espaço pode usar?"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "What do you most want Rakazo to help with?"
-msgstr "Com o que você mais quer que o Rakazo ajude?"
+msgid "What do you most want Pingo to help with?"
+msgstr "Com o que você mais quer que o Pingo ajude?"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"

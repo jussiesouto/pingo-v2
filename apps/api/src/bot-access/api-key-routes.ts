@@ -1,8 +1,8 @@
-import { MCP_SCOPE } from "@rakazo/auth/mcp-oauth-config";
-import type { ApiKey } from "@rakazo/contracts";
-import { mcpClientLabel } from "@rakazo/contracts/mcp-paths";
-import { ClientError } from "@rakazo/core";
-import { accountPreferencesChangesScope } from "@rakazo/db";
+import { MCP_SCOPE } from "@pingo/auth/mcp-oauth-config";
+import type { ApiKey } from "@pingo/contracts";
+import { mcpClientLabel } from "@pingo/contracts/mcp-paths";
+import { ClientError } from "@pingo/core";
+import { accountPreferencesChangesScope } from "@pingo/db";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import type { RouterContext } from "../routes/context.js";
 
@@ -38,7 +38,7 @@ export function apiKeysRoutes(ctx: RouterContext) {
         throw new ClientError("UNAUTHORIZED", "MCP consent requires a browser sign-in");
       if (!deps.auth.api.oauth2Consent)
         throw new ClientError("NOT_FOUND", "MCP sign-in is unavailable");
-      const { answerMcpConsent } = await import("@rakazo/auth/mcp-oauth");
+      const { answerMcpConsent } = await import("@pingo/auth/mcp-oauth");
       const result = await answerMcpConsent(deps.auth, context.browserSessionCookie, input);
       if (input.accept) await notify(context.actor.userId);
       return result;

@@ -1,5 +1,5 @@
-import type { MessageReaction } from "@rakazo/contracts";
-import type { ThreadSnapshotEvent } from "@rakazo/core/live-thread";
+import type { MessageReaction } from "@pingo/contracts";
+import type { ThreadSnapshotEvent } from "@pingo/core/live-thread";
 import {
   applyThreadSendReceipt,
   mergeThreadSnapshot,
@@ -7,8 +7,8 @@ import {
   prependThreadHistoryPage,
   reduceThreadSnapshot,
   rememberTerminalRun,
-} from "@rakazo/core/live-thread";
-import { MESSAGE_REACTIONS } from "@rakazo/core/thread-cards";
+} from "@pingo/core/live-thread";
+import { MESSAGE_REACTIONS } from "@pingo/core/thread-cards";
 import type { Overlay, Result, Sources, Store } from "../../app.contract.d.ts";
 import type { LiveEnd } from "../api/client.ts";
 import { ApiError, Refusal, reply, rethrowBake, rpc, rpcStream } from "../api/client.ts";

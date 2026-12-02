@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { ProtectedBrowserError } from "@rakazo/adapters";
-import { ClientError, deadlineSignal } from "@rakazo/core";
+import { ProtectedBrowserError } from "@pingo/adapters";
+import { ClientError, deadlineSignal } from "@pingo/core";
 import {
   assertLeaseHeld,
   LeaseHeldError,
@@ -11,8 +11,8 @@ import {
   Prisma,
   runAsSystem,
   withLease,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { bestEffort, getLogger } from "@pingo/logging";
 import type { RouterContext } from "./context.js";
 
 class InvalidOrganizationLoginAgentsError extends ClientError {

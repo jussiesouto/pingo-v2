@@ -1,18 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { SignupSurvey as SignupSurveyAnswers } from "@rakazo/contracts";
+import type { SignupSurvey as SignupSurveyAnswers } from "@pingo/contracts";
 import {
   SIGNUP_SURVEY_TEAM_SIZES,
   signupSurveyAsksTeamSize,
   signupSurveyTeamSizeLabel,
-} from "@rakazo/contracts";
-import {
-  Button,
-  Input,
-  OptionSelect,
-  Textarea,
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@pingo/contracts";
+import { Button, Input, OptionSelect, Textarea, ToggleGroup, ToggleGroupItem } from "@pingo/ui-web";
 import { useId, useState } from "react";
 import { rpc } from "../../lib/query/rpc";
 

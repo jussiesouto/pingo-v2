@@ -69,7 +69,7 @@ describePostgres("model connections (PostgreSQL)", () => {
       data: {
         id: userId,
         name: "Connections",
-        email: `${userId}@rakazo.test`,
+        email: `${userId}@pingo.test`,
         emailVerified: false,
       },
     });

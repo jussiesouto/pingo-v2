@@ -1,6 +1,6 @@
-import type { AdapterContext, ComputerRef, SandboxProvider } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, ComputerRef, SandboxProvider } from "@pingo/adapter-kit";
+import type { PrismaClient } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { DISK_NOTE_INSTRUCTION } from "./computer-disk.prompt.js";
 import { sandboxKindCapabilities } from "./sandbox/sandbox-kind-capabilities.js";
 

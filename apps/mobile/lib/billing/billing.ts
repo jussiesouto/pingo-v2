@@ -1,6 +1,6 @@
-import type { BillingStatus } from "@rakazo/contracts";
-import { MOBILE_BILLING_CALLBACK_URL } from "@rakazo/contracts";
-import { subscriptionLive } from "@rakazo/core";
+import type { BillingStatus } from "@pingo/contracts";
+import { MOBILE_BILLING_CALLBACK_URL } from "@pingo/contracts";
+import { subscriptionLive } from "@pingo/core";
 import { Linking } from "react-native";
 import type { SaveSend } from "../query/query";
 

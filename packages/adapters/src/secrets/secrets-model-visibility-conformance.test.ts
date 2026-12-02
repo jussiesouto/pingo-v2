@@ -1,6 +1,6 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { BotSecretDestination } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext } from "@pingo/adapter-kit";
+import type { BotSecretDestination } from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildApprovalAskBlock } from "../approvals/approval-ask.js";
 import { redactToolArgsForReview } from "../approvals/auto-review.js";

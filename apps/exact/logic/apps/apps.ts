@@ -1,4 +1,4 @@
-import type { Connection, ConnectionCatalogItem } from "@rakazo/contracts";
+import type { Connection, ConnectionCatalogItem } from "@pingo/contracts";
 import {
   catalogItemAccounts,
   catalogItemKey,
@@ -6,7 +6,7 @@ import {
   connectedAppMarks,
   isCatalogItemConnected,
   nextCatalogAccountLabel,
-} from "@rakazo/core/app-catalog";
+} from "@pingo/core/app-catalog";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rpc } from "../api/client.ts";
 import { initial } from "../common/initial.ts";

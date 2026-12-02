@@ -1,9 +1,9 @@
 import { ph, t } from "@lingui/core/macro";
-import type { ComputerStatus as ContractComputerStatus } from "@rakazo/contracts";
-import { isLocalhostOrLoopbackIp, isPrivateNetworkHost } from "@rakazo/contracts";
-import type { ScreenPageState } from "@rakazo/core";
-import { isRetryableError, SCREEN_PAGE_STATES } from "@rakazo/core";
-import { computerLabel } from "@rakazo/i18n/computer-usage";
+import type { ComputerStatus as ContractComputerStatus } from "@pingo/contracts";
+import { isLocalhostOrLoopbackIp, isPrivateNetworkHost } from "@pingo/contracts";
+import type { ScreenPageState } from "@pingo/core";
+import { isRetryableError, SCREEN_PAGE_STATES } from "@pingo/core";
+import { computerLabel } from "@pingo/i18n/computer-usage";
 
 /**
  * Computer lifecycle calls create, start or stop a container (booting, switching between the
@@ -179,7 +179,7 @@ export function controlLabel(computer: ComputerStatus | null, name: string) {
 
 /**
  * The connection state a screen page posted to the WebView, or null. Only the exact
- * `{"rakazoScreen": <state>}` shape counts; anything else is the keyboard bridge's or no one's.
+ * `{"pingoScreen": <state>}` shape counts; anything else is the keyboard bridge's or no one's.
  */
 export function screenPageState(data: string): ScreenPageState | null {
   let message: unknown;
@@ -190,8 +190,8 @@ export function screenPageState(data: string): ScreenPageState | null {
   }
   if (!message || typeof message !== "object" || Array.isArray(message)) return null;
   const keys = Object.keys(message);
-  const state = (message as { rakazoScreen?: unknown }).rakazoScreen;
-  if (keys.length !== 1 || keys[0] !== "rakazoScreen") return null;
+  const state = (message as { pingoScreen?: unknown }).pingoScreen;
+  if (keys.length !== 1 || keys[0] !== "pingoScreen") return null;
   return (SCREEN_PAGE_STATES as readonly unknown[]).includes(state)
     ? (state as ScreenPageState)
     : null;

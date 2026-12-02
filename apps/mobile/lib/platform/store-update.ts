@@ -1,10 +1,10 @@
-import { IOS_APP_STORE_URL } from "@rakazo/contracts";
+import { IOS_APP_STORE_URL } from "@pingo/contracts";
 import { useQuery } from "@tanstack/react-query";
 import * as Application from "expo-application";
 import { Linking, Platform } from "react-native";
 import { queryClient } from "../query/query";
 
-export const OFFICIAL_BUNDLE_ID = "com.rakazo.app";
+export const OFFICIAL_BUNDLE_ID = "app.pingoai.v2.mobile";
 const STORE_LOOKUP_URL = "https://itunes.apple.com/lookup";
 
 /** True when dotted version `latest` is ahead of `current`; false when either is unreadable. */
@@ -45,7 +45,7 @@ function validStoreUrl(value: unknown): string | null {
 }
 
 function listingUrl(bundleId: string | null, listing?: StoreListing | null): string | null {
-  return listing?.url ?? (bundleId === OFFICIAL_BUNDLE_ID ? IOS_APP_STORE_URL : null);
+  return listing?.url ?? (bundleId === OFFICIAL_BUNDLE_ID ? IOS_APP_STORE_URL || null : null);
 }
 
 /** The listing Apple currently offers for this bundle, or null when it cannot say. */

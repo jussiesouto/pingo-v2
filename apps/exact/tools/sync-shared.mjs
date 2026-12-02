@@ -2,13 +2,13 @@
 //
 // Exact type-checks a data module against `.d.ts` files only, and traces every import it
 // resolves, so the packages' source (hundreds of modules) is turned into a few files:
-//   live-thread.js    the live-thread reducers of `@rakazo/core`, bundled, with live-thread.d.ts
-//   avatar-art.js     the still bot avatar and chat colours of `@rakazo/core`, with avatar-art.d.ts
-//   app-catalog.js    the app catalog's ordering, state and naming of `@rakazo/core`, with app-catalog.d.ts
-//   thread-cards.js   how `@rakazo/core` reads questions, tool work, failed runs and message actions, with thread-cards.d.ts
-//   routine-presets.js  the routine schedule presets of `@rakazo/core`, with routine-presets.d.ts
-//   network-host.js  the server address validation from `@rakazo/contracts`
-//   contracts.d.ts    the types of `@rakazo/contracts` (types only: import them with `import type`)
+//   live-thread.js    the live-thread reducers of `@pingo/core`, bundled, with live-thread.d.ts
+//   avatar-art.js     the still bot avatar and chat colours of `@pingo/core`, with avatar-art.d.ts
+//   app-catalog.js    the app catalog's ordering, state and naming of `@pingo/core`, with app-catalog.d.ts
+//   thread-cards.js   how `@pingo/core` reads questions, tool work, failed runs and message actions, with thread-cards.d.ts
+//   routine-presets.js  the routine schedule presets of `@pingo/core`, with routine-presets.d.ts
+//   network-host.js  the server address validation from `@pingo/contracts`
+//   contracts.d.ts    the types of `@pingo/contracts` (types only: import them with `import type`)
 // Every declaration points into types.d.ts, where each source module is one ambient module.
 // Run it with `bun run shared` after a change under packages/contracts or packages/core.
 import { spawnSync } from "node:child_process";
@@ -20,7 +20,7 @@ const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packages = resolve(app, "../../packages");
 const out = resolve(app, "shared");
 const declarations = join(out, ".declarations");
-const SCOPE = "rakazo-shared";
+const SCOPE = "pingo-shared";
 const TYPES_ONLY = { contracts: "contracts/src/index" };
 const CODE = {
   "network-host": "contracts/src/clients/network-host",
@@ -47,8 +47,8 @@ for (const file of globSync("{contracts,core}/src/**/*.d.ts", { cwd: packages })
 
 /** The ambient module a specifier written in `from` names, or the specifier itself for an installed package. */
 function moduleId(from, specifier) {
-  if (specifier === "@rakazo/contracts") return `${SCOPE}/${ENTRIES.contracts}`;
-  if (specifier === "@rakazo/contracts/network-host") return `${SCOPE}/${CODE["network-host"]}`;
+  if (specifier === "@pingo/contracts") return `${SCOPE}/${ENTRIES.contracts}`;
+  if (specifier === "@pingo/contracts/network-host") return `${SCOPE}/${CODE["network-host"]}`;
   if (!specifier.startsWith(".")) return specifier;
   return `${SCOPE}/${posix.join(posix.dirname(from), specifier).replace(/\.(js|ts)$/, "")}`;
 }

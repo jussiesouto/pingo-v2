@@ -1,7 +1,7 @@
-import type { AppBootstrap, LabFeature, Me } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES, attachmentMaxBytes, parseLabs } from "@rakazo/contracts";
-import { displayIdentityResult } from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
+import type { AppBootstrap, LabFeature, Me } from "@pingo/contracts";
+import { ATTACHMENT_MAX_BYTES, attachmentMaxBytes, parseLabs } from "@pingo/contracts";
+import { displayIdentityResult } from "@pingo/core";
+import { identityLabels } from "@pingo/i18n/identity-display";
 import { initialBootstrapTarget } from "./bootstrap-target";
 import { markOnce } from "./platform/performance";
 import { rpc, selectedSpaceId } from "./query/rpc";
@@ -39,7 +39,7 @@ let primedBootstrap: {
 
 const initialTarget = initialBootstrapTarget(
   window.location.pathname,
-  Boolean(window.rakazoDesktop),
+  Boolean(window.pingoDesktop),
 );
 if (initialTarget) {
   const { botId, groupId } = initialTarget;

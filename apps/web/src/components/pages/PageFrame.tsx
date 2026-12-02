@@ -1,5 +1,5 @@
-import { useExternalLinkOpener } from "@rakazo/chat-ui/web";
-import type { PageSectionAnchor, PageState } from "@rakazo/contracts";
+import { useExternalLinkOpener } from "@pingo/chat-ui/web";
+import type { PageSectionAnchor, PageState } from "@pingo/contracts";
 import {
   pageAskAnswer,
   pageAskRequest,
@@ -8,7 +8,7 @@ import {
   pageLinkRequest,
   pageReviewSections,
   pageStateRequest,
-} from "@rakazo/core";
+} from "@pingo/core";
 import type { CSSProperties } from "react";
 import { useCallback, useRef, useState } from "react";
 import { writeClipboard } from "../../lib/copy-text";
@@ -62,7 +62,7 @@ export function PageFrame({
         text?: unknown;
         gesture?: unknown;
       };
-      if (message.type === "rakazo-page:height" && typeof message.height === "number") {
+      if (message.type === "pingo-page:height" && typeof message.height === "number") {
         const height = pageFrameHeight(message.height);
         if (interactive && box.current) {
           setDrawnAt({
@@ -105,7 +105,7 @@ export function PageFrame({
       if (!fresh) return;
       const copy = pageCopyRequest(data);
       const url = copy ? null : pageLinkRequest(data);
-      const reply = !copy && !url && message.type === "rakazo-page:reply" && onReply;
+      const reply = !copy && !url && message.type === "pingo-page:reply" && onReply;
       if (!copy && !url && !reply) return;
       usedGesture.current = gesture;
       if (copy) void writeClipboard(copy.text).then((ok) => answer(pageCopyResult(copy.id, ok)));

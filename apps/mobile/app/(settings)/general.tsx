@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { AccountChatPreferencesPatch } from "@rakazo/contracts";
-import { APP_LOCALE_LABELS } from "@rakazo/core";
-import { appIconLabel } from "@rakazo/i18n/app-icon";
+import type { AccountChatPreferencesPatch } from "@pingo/contracts";
+import { APP_LOCALE_LABELS } from "@pingo/core";
+import { appIconLabel } from "@pingo/i18n/app-icon";
 import * as Notifications from "expo-notifications";
 import { useFocusEffect, useIsFocused, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -266,7 +266,7 @@ export default function General() {
               onChange={updateBotStyle}
               options={[
                 { value: "organic", label: t`Original` },
-                { value: "rakazo", label: t`Rakazo` },
+                { value: "pingo", label: t`Pingo` },
               ]}
               value={(botStyle.pending ? botStyle.input : me.botAvatarSet) ?? ""}
             />

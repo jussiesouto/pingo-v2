@@ -4,8 +4,8 @@ import type {
   Connection,
   ConnectionCatalogItem,
   McpSourcePreset,
-} from "@rakazo/contracts";
-import type { CatalogConnectionTarget } from "@rakazo/core";
+} from "@pingo/contracts";
+import type { CatalogConnectionTarget } from "@pingo/core";
 import {
   catalogConnectionBegin,
   catalogItemAccounts,
@@ -14,9 +14,9 @@ import {
   connectCatalogItem,
   connectedAppMarks,
   isCatalogItemConnected,
-} from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@pingo/core";
+import { fetchFresh, writeSaved } from "@pingo/core/query";
+import { bestEffort } from "@pingo/logging/best-effort";
 import { queryOptions, skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { optionalCatalogFeedProbe } from "../../lib/integrations/optional-catalog-feed";
@@ -184,7 +184,7 @@ export function usePluginConnections({
         const result = await connectCatalogItem(item, connections, {
           begin: catalogConnectionBegin(item, target, client.connections),
           complete: (input) => client.connections.complete(input),
-          openUrl: (url) => window.open(url, "rakazo-plugin-connect", "noopener,noreferrer"),
+          openUrl: (url) => window.open(url, "pingo-plugin-connect", "noopener,noreferrer"),
           signal: controller.signal,
         });
         if (result.status === "connected" && activeBotId)

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@pingo/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createLocaleHandler,
@@ -26,11 +26,11 @@ const srcDir = path.resolve(import.meta.dirname, "..");
 /** Product and vendor names the setup page shows as they are. */
 const UNTRANSLATED = new Set([
   "Pingo v2",
-  "Rakazo Cloud",
+  "Pingo Cloud",
   "Docker Desktop",
   "OrbStack",
   "Docker Engine",
-  "https://rakazo.example.com",
+  "https://pingo.example.com",
 ]);
 
 /** Literal `t("…")` ids; the formatter keeps every string double-quoted. */
@@ -213,7 +213,7 @@ describe("desktop language", () => {
   it.each(["es-AR", "pl-PL"])(
     "opens the next launch in the reported language %s",
     async (locale) => {
-      const userData = await mkdtemp(path.join(tmpdir(), "rakazo-locale-"));
+      const userData = await mkdtemp(path.join(tmpdir(), "pingo-locale-"));
       try {
         await expect(readUiLocale(userData)).resolves.toBeNull();
         const handle = createLocaleHandler(

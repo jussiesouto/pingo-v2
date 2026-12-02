@@ -1,15 +1,15 @@
 import { ORPCError } from "@orpc/server";
-import type { Actor, PageAppView, PageAskEvent } from "@rakazo/contracts";
+import type { Actor, PageAppView, PageAskEvent } from "@pingo/contracts";
 import {
   PAGE_APP_API_PATH,
   PAGE_STATE_MAX_BYTES,
   PageAppAbilitiesBodySchema,
   PageAppStateBodySchema,
   PageAskInputSchema,
-} from "@rakazo/contracts";
-import { abortableDelay, ClientError } from "@rakazo/core";
-import { IsolationError, pageChangesScope, runAsTenant } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@pingo/contracts";
+import { abortableDelay, ClientError } from "@pingo/core";
+import { IsolationError, pageChangesScope, runAsTenant } from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 import type { Context, Hono } from "hono";
 import { clientErrorStatus } from "../client-error-status.js";
 import { readBoundedBody } from "../http/http-body.js";

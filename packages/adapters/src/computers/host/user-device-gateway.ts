@@ -1,11 +1,11 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
-import type { UserDeviceSummary } from "@rakazo/contracts";
-import { USER_DEVICE_CONNECT_PATH } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { UserDeviceSummary } from "@pingo/contracts";
+import { USER_DEVICE_CONNECT_PATH } from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
+import { runAsSystem } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { WebSocketServer } from "ws";
 import { revokeSignedOut } from "../../devices/registry/paired-device-session-revocation.js";
 import type { UserDeviceRoute } from "../../devices/transport/desktop-forwarding.js";
@@ -38,7 +38,7 @@ export {
   validUserDeviceForwardSecret,
 } from "../../devices/transport/desktop-forwarding.js";
 
-const REVOKED_MESSAGE = "This computer was disconnected from Rakazo.";
+const REVOKED_MESSAGE = "This computer was disconnected from Pingo.";
 export const USER_DEVICE_LIMIT = 10;
 const PING_INTERVAL_MS = 25_000;
 /** A connection row older than this has lost its holding process. */

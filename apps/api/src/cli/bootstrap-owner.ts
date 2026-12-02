@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { createAuth } from "@rakazo/auth";
-import { bootstrapUserSpace, createDb, runAsSystem } from "@rakazo/db";
+import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@pingo/adapters";
+import { createAuth } from "@pingo/auth";
+import { bootstrapUserSpace, createDb, runAsSystem } from "@pingo/db";
 
 function required(name: string): string {
   const value = process.env[name];

@@ -1,7 +1,7 @@
 import "./zod-config";
 import "./monitoring-bootstrap";
-import { rememberSignupAttribution } from "@rakazo/core/signup-attribution";
-import { BotAvatarActivityProvider, Toaster, TooltipProvider } from "@rakazo/ui-web";
+import { rememberSignupAttribution } from "@pingo/core/signup-attribution";
+import { BotAvatarActivityProvider, Toaster, TooltipProvider } from "@pingo/ui-web";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode, useEffect, useLayoutEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -17,12 +17,19 @@ import { clientUpdates } from "./lib/platform/client-update";
 import { reportCaughtReactError } from "./lib/platform/monitoring";
 import { markAfterPaint, markOnce } from "./lib/platform/performance";
 import { installPreloadRecovery } from "./lib/platform/preload-recovery";
+import { migrateBrowserStorage } from "./lib/preferences/migrate-storage";
 import { applyUiAppearance, watchSystemAppearance } from "./lib/preferences/ui-appearance";
 import { queryClient } from "./lib/query/query";
 import { registerServiceWorker } from "./pwa/register";
 import { lockStandaloneZoom } from "./pwa/standalone";
 import "./styles.css";
 
+try {
+  migrateBrowserStorage(window.localStorage);
+  migrateBrowserStorage(window.sessionStorage);
+} catch (error) {
+  if (!(error instanceof DOMException)) throw error;
+}
 markOnce("rk:renderer:module-evaluated");
 installPreloadRecovery();
 clientUpdates().install();

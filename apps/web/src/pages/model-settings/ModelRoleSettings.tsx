@@ -7,13 +7,13 @@ import type {
   ModelRoleSettings as ModelRoleSettingsValue,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   connectedBackupOptions,
   MAX_MODEL_BACKUPS,
   modelConnectionNames,
   modelRoleChoiceKey,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   catalogEntryFor,
   connectionForModelChoice,
@@ -22,9 +22,9 @@ import {
   modelSettingsEditable,
   modelThinkingLevels,
   sameModelRoleChoice,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@pingo/core";
+import { localizeModelEntry } from "@pingo/i18n/model-provider";
+import { thinkingLevelLabel } from "@pingo/i18n/thinking-level";
 import {
   Button,
   DropdownMenu,
@@ -38,7 +38,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   SectionHeading,
-} from "@rakazo/ui-web";
+} from "@pingo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { GripVertical, MoreHorizontal, Plus } from "lucide-react";
 import type { ReactNode } from "react";
@@ -210,7 +210,7 @@ export function ModelRoleSettings({
       billing: "",
     }),
     creditOfferingId: choice.creditOfferingId,
-    providerName: choice.creditOfferingId ? t`Rakazo credits` : choice.connectionName,
+    providerName: choice.creditOfferingId ? t`Pingo credits` : choice.connectionName,
     ...(choice.credentialId ? { credentialId: choice.credentialId } : {}),
   }));
   // A pinned row runs on its connection; others on the provider's newest.
@@ -223,7 +223,7 @@ export function ModelRoleSettings({
       : [];
   const providerName = (choice: ModelRoleChoice) => {
     const named =
-      (choice.creditOfferingId ? t`Rakazo credits` : undefined) ||
+      (choice.creditOfferingId ? t`Pingo credits` : undefined) ||
       (choice.credentialId &&
         options.find((option) => option.credentialId === choice.credentialId)?.providerName);
     if (named) return named;

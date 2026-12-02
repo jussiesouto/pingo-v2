@@ -1,5 +1,5 @@
-import type { McpServer, McpServerConfigInput } from "@rakazo/contracts";
-import { mcpEditedHeaderName, mcpOAuthClientInput, mcpServerHeaders } from "@rakazo/core";
+import type { McpServer, McpServerConfigInput } from "@pingo/contracts";
+import { mcpEditedHeaderName, mcpOAuthClientInput, mcpServerHeaders } from "@pingo/core";
 
 /** What the edit screen can change on a remote server; secrets start blank and blank keeps them. */
 export type RemoteMcpServerEdit = {

@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import type { RoutineEmailSenders } from "@rakazo/contracts";
-import { RoutineEmailSendersSchema } from "@rakazo/contracts";
-import { messagingProviderName, messagingProviderNamed } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext, SecretStore } from "@pingo/adapter-kit";
+import type { RoutineEmailSenders } from "@pingo/contracts";
+import { RoutineEmailSendersSchema } from "@pingo/contracts";
+import { messagingProviderName, messagingProviderNamed } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
 
 export const EMAIL_NOT_RECEIVED = "This server doesn't receive email.";
 

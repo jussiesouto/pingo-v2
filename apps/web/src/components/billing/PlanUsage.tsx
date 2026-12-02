@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import type { PlanLimitWindow } from "@rakazo/contracts";
-import { modelCreditsUsd, planUsagePercent } from "@rakazo/contracts";
-import { formatTimeUntil } from "@rakazo/core";
-import { Progress } from "@rakazo/ui-web";
+import type { PlanLimitWindow } from "@pingo/contracts";
+import { modelCreditsUsd, planUsagePercent } from "@pingo/contracts";
+import { formatTimeUntil } from "@pingo/core";
+import { Progress } from "@pingo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useSpaceQueries } from "../../lib/query/query";
 import { useBilling } from "./SubscriptionGate";

@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { McpServer, PluginPart } from "@rakazo/contracts";
-import { mcpServerConnection, mcpServerNeedsSignIn, PluginPreviewSchema } from "@rakazo/contracts";
+import type { McpServer, PluginPart } from "@pingo/contracts";
+import { mcpServerConnection, mcpServerNeedsSignIn, PluginPreviewSchema } from "@pingo/contracts";
 import {
   canShareWithOrganization,
   catalogItemKey,
@@ -12,7 +12,7 @@ import {
   pluginInstallIsReadOnly,
   pluginInstallScope,
   selectPluginInstall,
-} from "@rakazo/core";
+} from "@pingo/core";
 import { useQuery } from "@tanstack/react-query";
 import {
   Redirect,

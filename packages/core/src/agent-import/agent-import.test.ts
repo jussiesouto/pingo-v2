@@ -1,6 +1,6 @@
-import type { AgentImportFile } from "@rakazo/contracts";
-import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@rakazo/contracts";
-import { expectLinearTime } from "@rakazo/contracts/test-timing";
+import type { AgentImportFile } from "@pingo/contracts";
+import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@pingo/contracts";
+import { expectLinearTime } from "@pingo/contracts/test-timing";
 import { describe, expect, it } from "vitest";
 import { parseSkillMd } from "../skills/agent-skill.js";
 import {

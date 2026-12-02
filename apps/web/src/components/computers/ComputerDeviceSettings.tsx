@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { RakazoDesktop, UserDeviceSummary } from "@rakazo/contracts";
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
-import { Button, Label, Switch } from "@rakazo/ui-web";
+import type { PingoDesktop, UserDeviceSummary } from "@pingo/contracts";
+import { secureHttpOrigin } from "@pingo/contracts/network-host";
+import { Button, Label, Switch } from "@pingo/ui-web";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { useId } from "react";
@@ -14,9 +14,7 @@ import { SettingsGroup, SettingsRow } from "../settings/SettingsRows";
 type ThisComputer = { allowed: boolean; setAllowed: (allowed: boolean) => Promise<unknown> };
 
 /** A remote server pairs this computer; the app-managed local stack runs bots on it directly. */
-async function thisComputerAccess(
-  desktop: RakazoDesktop | undefined,
-): Promise<ThisComputer | null> {
+async function thisComputerAccess(desktop: PingoDesktop | undefined): Promise<ThisComputer | null> {
   const device = desktop?.device;
   const paired = await device?.state().catch(() => null);
   if (device && paired) return { allowed: paired.allowed, setAllowed: device.setAllowed };
@@ -34,7 +32,7 @@ async function thisComputerAccess(
  * A private-LAN HTTP page never becomes the paired computer. `select` drops that origin, so a
  * switch here would call `setAllowed` and do nothing.
  */
-function plainHttpDesktop(desktop: RakazoDesktop | undefined): boolean {
+function plainHttpDesktop(desktop: PingoDesktop | undefined): boolean {
   if (!desktop?.device || typeof window === "undefined") return false;
   return secureHttpOrigin(window.location.origin) === null;
 }

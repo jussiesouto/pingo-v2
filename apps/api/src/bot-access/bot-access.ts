@@ -1,20 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { createRouterClient, ORPCError, onError } from "@orpc/server";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { taskCallbackJob } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@pingo/adapter-kit";
+import { taskCallbackJob } from "@pingo/adapter-kit";
 import {
   apiKeyStillGrants,
   assertCallbackUrl,
   readPublicTask,
   taskCallbackSecret,
-} from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { McpOAuthGrant } from "@rakazo/auth/mcp-oauth";
-import type { Actor, PublicBot, PublicTask } from "@rakazo/contracts";
-import { taskSettled } from "@rakazo/contracts";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem, runAsTenant } from "@rakazo/db";
+} from "@pingo/adapters";
+import type { Auth } from "@pingo/auth";
+import type { McpOAuthGrant } from "@pingo/auth/mcp-oauth";
+import type { Actor, PublicBot, PublicTask } from "@pingo/contracts";
+import { taskSettled } from "@pingo/contracts";
+import { ClientError, deadlineSignal } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { runAsSystem, runAsTenant } from "@pingo/db";
 import { clientErrorStatus } from "../client-error-status.js";
 import type { createRouter } from "../router.js";
 import { handleRpcError } from "../rpc-errors.js";

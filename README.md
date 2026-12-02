@@ -2,25 +2,27 @@
 
 <img src="apps/web/public/icon-192.png" width="96" alt="Pingo">
 
-Edição open source do Pingo baseada no [Rakazo](https://github.com/elie222/rakazo). O Pingo reúne agentes de IA, conversas e computadores de trabalho. Esta edição aplica a identidade visual do Pingo à base do Rakazo.
+O Pingo Open Source permite criar agentes de IA com memória, rotinas e um computador de trabalho. Você pode conversar com eles no navegador, no desktop ou no celular e conectar o provedor de modelos da sua escolha.
 
-## Executar o código do fork
+## Executar localmente
 
-Com Node e pnpm nas versões indicadas em `package.json`, rode na raiz do repositório:
+Instale Node.js 24.15 ou superior na linha 24, ou Node.js 26 ou superior. Use a versão do pnpm indicada em `package.json`. O ambiente de desenvolvimento usa Docker ou um PostgreSQL local.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Abra o endereço local indicado no terminal. Para testar no Electron, mantenha esse servidor em execução e abra outro terminal na raiz:
+Abra o endereço mostrado no terminal. Para usar o Electron com esse mesmo servidor, execute em outro terminal, ajustando a porta se necessário.
 
 ```sh
-RAKAZO_WEB_URL=http://127.0.0.1:5173 pnpm --filter @rakazo/desktop dev
+PINGO_WEB_URL=http://127.0.0.1:5173 pnpm --filter @pingo/desktop dev
 ```
 
-A [documentação da base](./README.rakazo.md) descreve os pré-requisitos, a configuração dos modelos e as plataformas. Os serviços, imagens de instalação e downloads citados nela pertencem ao projeto Rakazo.
+## Documentação
+
+Comece pelo [primeiro agente](./docs/getting-started.md), veja como configurar [modelos](./docs/models.md) e como os [agentes trabalham em grupo](./docs/groups.md). Para instalar a edição open source em um servidor, consulte o [guia de hospedagem](./docs/self-host.md). O [guia em inglês](./README.en.md) contém as instruções de desenvolvimento.
 
 ## Licença
 
-O código da base é distribuído sob a [Apache License 2.0](./LICENSE). Os [avisos de atribuição](./NOTICE) acompanham esta distribuição.
+Esta distribuição inclui a [licença Apache 2.0](./LICENSE) e os [avisos de autoria e de terceiros](./NOTICE).

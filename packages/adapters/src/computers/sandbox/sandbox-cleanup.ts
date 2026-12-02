@@ -1,6 +1,6 @@
-import type { UnreferencedMachine, UnreferencedMachineRecords } from "@rakazo/adapter-kit";
-import { deadlineSignal, retry, withAbort } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { UnreferencedMachine, UnreferencedMachineRecords } from "@pingo/adapter-kit";
+import { deadlineSignal, retry, withAbort } from "@pingo/core";
+import { bestEffort, getLogger } from "@pingo/logging";
 
 const ATTEMPTS = 4;
 /**

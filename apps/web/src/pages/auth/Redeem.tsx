@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { formatBillingAmount } from "@rakazo/i18n/billing";
-import { Button, cn, Field, FieldLabel, Input } from "@rakazo/ui-web";
+import { formatBillingAmount } from "@pingo/i18n/billing";
+import { Button, cn, Field, FieldLabel, Input } from "@pingo/ui-web";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

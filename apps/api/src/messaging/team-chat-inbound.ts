@@ -1,8 +1,8 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import type { TeamChat } from "@rakazo/adapters";
-import { toTeamChatInbound } from "@rakazo/adapters";
-import { SpaceDeletionInProgressError } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { MessagingInboundMessage } from "@pingo/adapter-kit";
+import type { TeamChat } from "@pingo/adapters";
+import { toTeamChatInbound } from "@pingo/adapters";
+import { SpaceDeletionInProgressError } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import type { MessagingInboundDeps } from "./messaging-inbound.js";
 import { teamChatSenderCanWakeMessageRoutines, wakeMessageRoutines } from "./messaging-inbound.js";
 import type { TeamChatBridge } from "./team-chat-bridge.js";

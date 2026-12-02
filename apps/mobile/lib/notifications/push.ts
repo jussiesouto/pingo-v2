@@ -1,11 +1,11 @@
-import { newClientId } from "@rakazo/core";
+import { newClientId } from "@pingo/core";
 import Constants from "expo-constants";
 import { requireOptionalNativeModule } from "expo-modules-core";
 import * as Notifications from "expo-notifications";
-import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { currentApiBase, rpc, selectedSpaceId } from "../api/api";
 import { currentSessionGeneration, loadSessionToken } from "../api/session";
+import * as SecureStore from "../native/secure-storage";
 import { resumeLiveNotifications } from "./live-notifications";
 
 async function notificationsAllowed() {
@@ -47,7 +47,7 @@ export async function registerPushToken() {
       token,
       ...(Platform.OS === "android" &&
       nativeSession &&
-      requireOptionalNativeModule<{ supportsSenderAvatars?: boolean }>("RakazoNotifications")
+      requireOptionalNativeModule<{ supportsSenderAvatars?: boolean }>("PingoNotifications")
         ?.supportsSenderAvatars
         ? { presentation: "android_sender" as const }
         : {}),
@@ -69,10 +69,10 @@ let registeredKey: string | undefined;
 let deviceIdPromise: Promise<string> | undefined;
 async function installationId() {
   deviceIdPromise ??= (async () => {
-    const stored = await SecureStore.getItemAsync("rakazo.call-device");
+    const stored = await SecureStore.getItemAsync("pingo.call-device");
     if (stored) return stored;
     const id = newClientId();
-    await SecureStore.setItemAsync("rakazo.call-device", id);
+    await SecureStore.setItemAsync("pingo.call-device", id);
     return id;
   })();
   const pending = deviceIdPromise;
@@ -85,7 +85,7 @@ async function installationId() {
 }
 /** Builds without native call handling keep the account's ordinary push for incoming calls. */
 const nativeCalls = Boolean(
-  requireOptionalNativeModule<{ incomingState?: unknown }>("RakazoNotifications")?.incomingState,
+  requireOptionalNativeModule<{ incomingState?: unknown }>("PingoNotifications")?.incomingState,
 );
 
 export async function registerCallPushToken(tokens: { expoToken?: string; voipToken?: string }) {

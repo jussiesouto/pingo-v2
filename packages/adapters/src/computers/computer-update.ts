@@ -1,4 +1,4 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@pingo/adapter-kit";
 import {
   computerControlExpireJobKey,
   isSandboxProviderOutage,
@@ -6,13 +6,13 @@ import {
   SandboxUnavailableError,
   SandboxUnresponsiveError,
   WorkspaceTooLargeError,
-} from "@rakazo/adapter-kit";
-import type { ComputerUpdate } from "@rakazo/contracts";
-import { ComputerUpdateSchema } from "@rakazo/contracts";
-import { ACTIVE_RUN_STATUSES, computerUsingRuns } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { draftRecordingsOfLeaseInTransaction, spaceTakesWork } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import type { ComputerUpdate } from "@pingo/contracts";
+import { ComputerUpdateSchema } from "@pingo/contracts";
+import { ACTIVE_RUN_STATUSES, computerUsingRuns } from "@pingo/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@pingo/db";
+import { draftRecordingsOfLeaseInTransaction, spaceTakesWork } from "@pingo/db";
+import { bestEffort, getLogger } from "@pingo/logging";
 import { announceUnsavedHome, scheduleComputerSleep } from "./computer-idle.js";
 import {
   ComputerBusyError,

@@ -1,11 +1,11 @@
-import type { ConnectorTool, ToolBatch } from "@rakazo/adapter-kit";
-import type { AskReceipt, MessageBlock, RoutineUpdateApproval } from "@rakazo/contracts";
+import type { ConnectorTool, ToolBatch } from "@pingo/adapter-kit";
+import type { AskReceipt, MessageBlock, RoutineUpdateApproval } from "@pingo/contracts";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   draftBatchEntry,
   OutgoingDraft,
   TEAM_CHAT_RULES_MAX_LENGTH,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   batchActions,
   CARD_TITLE_ESCAPED_CHARACTERS,
@@ -16,8 +16,8 @@ import {
   sanitizeMessagingLabel,
   sliceWellFormed,
   toolRequiresExplicitApproval,
-} from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+} from "@pingo/core";
+import { urlSite } from "@pingo/core/egress";
 import {
   USER_COMPUTER_SCREEN_TOOLS,
   userComputerAppName,

@@ -1,0 +1,9 @@
+# Optional drop-in: /etc/systemd/system/pingo-backup.service.d/alerts.conf
+[Unit]
+OnFailure=pingo-backup-alert.service
+
+[Service]
+ExecStartPost=-/usr/local/sbin/pingo-host-alert backup-failure ""
+ReadWritePaths=/var/lib/pingo/alerts
+StateDirectory=pingo/alerts
+StateDirectoryMode=0700

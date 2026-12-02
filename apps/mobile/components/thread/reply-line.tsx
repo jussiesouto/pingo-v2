@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
-import type { ReplyPreview } from "@rakazo/contracts";
-import { isPageOriginReply, replyLabel } from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+import type { ReplyPreview } from "@pingo/contracts";
+import { isPageOriginReply, replyLabel } from "@pingo/core";
+import { typeScale } from "@pingo/ui-tokens";
 import { Pressable, Text } from "react-native";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import type { MobileArtifactTarget } from "../../lib/artifacts/artifact-open";

@@ -1,14 +1,10 @@
-import {
-  disabledBuiltinToolSet,
-  FLEET_TOOL_NAMES,
-  FLEET_WRITE_TOOL_NAMES,
-} from "@rakazo/contracts";
+import { disabledBuiltinToolSet, FLEET_TOOL_NAMES, FLEET_WRITE_TOOL_NAMES } from "@pingo/contracts";
 import {
   approvalCardExpires,
   BACKGROUND_HELPER_TRIGGER,
   isBackgroundRunTrigger,
   isOwnerStartedRun,
-} from "@rakazo/core";
+} from "@pingo/core";
 import { selectCloudAgentTools } from "../../cloud-agents/cloud-agent-tools-select.js";
 import { READ_MEETING_TRANSCRIPT } from "../../meetings/meeting-chat.tool-definition.js";
 import { selectMemoryTools } from "../../memory/memory-tools.js";

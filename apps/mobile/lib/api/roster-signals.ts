@@ -1,6 +1,6 @@
-import type { SpaceChangeKind } from "@rakazo/contracts";
-import { CAPABILITY_READ_PATHS } from "@rakazo/contracts";
-import { abortableDelay, isRetryableError, reconnectDelayMs, retryDelayMs } from "@rakazo/core";
+import type { SpaceChangeKind } from "@pingo/contracts";
+import { CAPABILITY_READ_PATHS } from "@pingo/contracts";
+import { abortableDelay, isRetryableError, reconnectDelayMs, retryDelayMs } from "@pingo/core";
 import { useEffect, useRef } from "react";
 import { computerUpdates } from "../computers/computer-updates";
 import { invalidateWatchChat } from "../notifications/watch-chat";

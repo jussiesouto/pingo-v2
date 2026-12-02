@@ -1,15 +1,15 @@
-import type { MessageAuthor, ThreadMessage, ThreadMessagePage } from "@rakazo/contracts";
-import { MessageBlock as MessageBlockSchema } from "@rakazo/contracts";
+import type { MessageAuthor, ThreadMessage, ThreadMessagePage } from "@pingo/contracts";
+import { MessageBlock as MessageBlockSchema } from "@pingo/contracts";
 import {
   BACKGROUND_RUN_TRIGGERS,
   callIdFromClientNonce,
   isBackgroundInputBlock,
   isBackgroundRunTrigger,
   isPeerReceiptBlocks,
-} from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { loadMessageAuthors, storedMessageBlocks } from "@rakazo/db";
+} from "@pingo/core";
+import { messageReplyPreview } from "@pingo/core/message-quote";
+import type { Prisma, PrismaClient } from "@pingo/db";
+import { loadMessageAuthors, storedMessageBlocks } from "@pingo/db";
 
 type MessageDb = PrismaClient | Prisma.TransactionClient;
 

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { CalendarOperation } from "@rakazo/contracts";
-import { NATIVE_CALENDAR_WINDOW_MS } from "@rakazo/contracts";
+import type { CalendarOperation } from "@pingo/contracts";
+import { NATIVE_CALENDAR_WINDOW_MS } from "@pingo/contracts";
 import {
   asSystem,
   contentEncryptionStatus,
@@ -10,7 +10,7 @@ import {
   LocalKeyProvider,
   provisionMessagingIdentity,
   runAsTenant,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { InMemoryRealtimeFanout } from "../notifications/realtime.js";
 import {

@@ -1,8 +1,7 @@
 ---
-import { ANDROID_APP_STORE_URL } from "@rakazo/contracts/client-build";
+
 import Button from "./Button.astro";
 import Footer from "./Footer.astro";
-import ProductHuntBadge from "./ProductHuntBadge.astro";
 import GetStartedActions from "./GetStartedActions.astro";
 import Header from "./Header.astro";
 import { LandingBotAvatar } from "./LandingBotAvatar";
@@ -47,13 +46,16 @@ import {
 import {
   DESKTOP_PLATFORMS,
   desktopDownloadHref,
+  fetchDesktopDownloads,
   fetchRecentChanges,
   githubStarsLabel,
 } from "../github";
+import { marketing } from "../marketing-site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { homeStructuredData } from "../structured-data";
 import {
   APP_URL,
+  DESKTOP_SETUP_URL,
   GITHUB_URL,
   IOS_APP_URL,
   SELF_HOST_GUIDE_PATH,
@@ -72,12 +74,13 @@ const availableLanguages = LOCALES.map((supportedLocale) =>
   getHomeCopy(supportedLocale).availableLanguage
 );
 const homeHref = localeHomePath(locale);
-const [starsLabel, recentChanges] = await Promise.all([
+const [starsLabel, recentChanges, downloads] = await Promise.all([
   githubStarsLabel(),
   fetchRecentChanges(5),
+  fetchDesktopDownloads(),
 ]);
-const setupAgentPrompt = `Set up Rakazo for me. Follow the setup prompt at ${SETUP_PROMPT_URL}`;
-const desktopPlatforms = DESKTOP_PLATFORMS;
+const setupAgentPrompt = `Set up Pingo for me. Follow the setup prompt at ${SETUP_PROMPT_URL}`;
+const desktopPlatforms = DESKTOP_PLATFORMS.filter((platform) => downloads[platform]);
 const PLATFORM_NAMES = { mac: "macOS", windows: "Windows", linux: "Linux" } as const;
 const PROVIDER_LOGOS: Record<string, string> = {
   Claude: claudeLogo,
@@ -94,7 +97,8 @@ const CHANNEL_LOGOS: Record<(typeof HOME_CHANNELS)[number]["id"], string> = {
   whatsapp: whatsappLogo,
   telegram: telegramLogo,
 };
-const selfHostOnlyHref = `${SELF_HOST_GUIDE_PATH}#self-host-only`;
+const selfHostGuideHref = marketing.integration ? SELF_HOST_GUIDE_PATH : "/docs/self-host/";
+const selfHostOnlyHref = selfHostGuideHref;
 const pageUrl = `${SITE_URL}${homeHref === "/" ? "/" : homeHref}`;
 
 const structuredData = homeStructuredData({
@@ -149,7 +153,6 @@ const structuredData = homeStructuredData({
       </script>
 
       <section class="hero">
-        <ProductHuntBadge class="hero__badge" />
         <h1>{copy.hero.heading}</h1>
         <p class="lead">
           {copy.hero.lead}
@@ -179,11 +182,12 @@ const structuredData = homeStructuredData({
         </div>
         <nav class="hero__platforms" aria-label={copy.platforms.heading}>
           <a href={APP_URL}>{copy.platforms.web}</a>
+          {desktopPlatforms.length === 0 && <a href={DESKTOP_SETUP_URL}>{copy.platforms.desktop}</a>}
           {desktopPlatforms.map((platform) => (
             <a href={desktopDownloadHref(platform)}>{PLATFORM_NAMES[platform]}</a>
           ))}
           <a href={IOS_APP_URL}>iOS</a>
-          <a href={ANDROID_APP_STORE_URL}>Android</a>
+          <a href={IOS_APP_URL}>Android</a>
         </nav>
       </section>
 
@@ -293,64 +297,11 @@ const structuredData = homeStructuredData({
         </div>
       </section>
 
-      <section id="testimonials" class="section testimonials" aria-labelledby="testimonials-heading">
-        <div class="section-intro testimonials__heading">
-          <h2 id="testimonials-heading" class="section-heading">{copy.testimonials.heading}</h2>
-          <button
-            class="testimonial-pause"
-            type="button"
-            aria-label={copy.testimonials.pause}
-            title={copy.testimonials.pause}
-            data-testimonial-pause
-            data-pause-label={copy.testimonials.pause}
-            data-play-label={copy.testimonials.play}
-          >
-            <svg class="testimonial-pause__pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.5" height="10" rx="1" /><rect x="9.5" y="3" width="2.5" height="10" rx="1" /></svg>
-            <svg class="testimonial-pause__play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.8.8 0 0 0 1.2.7l7.4-4.6a.8.8 0 0 0 0-1.4L6.2 2.7A.8.8 0 0 0 5 3.4Z" /></svg>
-          </button>
-        </div>
-        <div
-          class="testimonial-viewport"
-          data-testimonial-marquee
-          tabindex="0"
-          role="region"
-          aria-labelledby="testimonials-heading"
-        >
-          <div class="testimonial-track">
-            {
-              [false, true].map((clone) => (
-                <div
-                  class="testimonial-group"
-                  aria-hidden={clone ? "true" : undefined}
-                  inert={clone ? true : undefined}
-                  data-testimonial-clone={clone ? "" : undefined}
-                >
-                  {copy.testimonials.items.map((item, index) => (
-                    <figure class="testimonial-card" lang="en">
-                      <blockquote>
-                        <p>{item.quote}</p>
-                      </blockquote>
-                      <figcaption>
-                        <LandingBotAvatar
-                          color={copy.roster.bots[index % copy.roster.bots.length].color}
-                          size={32}
-                          className="testimonial-avatar"
-                        />
-                        <span>{item.attribution}</span>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </section>
 
       <section id="selfhost" class="section">
         <div class="selfhost__intro">
           <div class="section-intro">
-            <h2 class="section-heading"><a href={SELF_HOST_GUIDE_PATH}>{copy.selfHost.heading}</a></h2>
+            <h2 class="section-heading"><a href={selfHostGuideHref}>{copy.selfHost.heading}</a></h2>
             <p class="section-copy">
               {copy.selfHost.copy}
             </p>
@@ -406,6 +357,7 @@ const structuredData = homeStructuredData({
               </svg>
               <h3>{copy.platforms.desktop}</h3>
               <div class="platform-card__links">
+                {desktopPlatforms.length === 0 && <a href={DESKTOP_SETUP_URL}>{copy.hero.getStarted}</a>}
                 {desktopPlatforms.map((platform) => (
                   <a href={desktopDownloadHref(platform)}>{PLATFORM_NAMES[platform]}</a>
                 ))}
@@ -419,7 +371,7 @@ const structuredData = homeStructuredData({
               <h3>{copy.platforms.mobile}</h3>
               <div class="platform-card__links">
                 <a href={IOS_APP_URL}>iPhone and iPad</a>
-                <a href={ANDROID_APP_STORE_URL}>Android</a>
+                <a href={IOS_APP_URL}>Android</a>
               </div>
             </article>
           </div>
@@ -469,13 +421,13 @@ const structuredData = homeStructuredData({
           <GetStartedActions
             class="cta-actions"
             copy={copy.hero}
-            desktop
+            desktopPlatforms={desktopPlatforms}
             placement="cta"
           />
         </div>
         <div class="stats-grid">
           {
-            copy.cta.stats.map((stat) => (
+            copy.cta.stats.filter((stat) => stat.value !== "stars" || starsLabel).map((stat) => (
               <div>
                 <div class="stat-value">
                   {stat.value === "stars"
@@ -528,127 +480,4 @@ const structuredData = homeStructuredData({
     }
   });
 
-  const marquee = document.querySelector<HTMLElement>("[data-testimonial-marquee]");
-  const marqueeGroup = marquee?.querySelector<HTMLElement>(".testimonial-group");
-  if (marquee && marqueeGroup) {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const pixelsPerSecond = 18;
-    let frame = 0;
-    let last = 0;
-    let offset = 0;
-    const pauseButton = document.querySelector<HTMLButtonElement>("[data-testimonial-pause]");
-    const pauseLabel = pauseButton?.dataset.pauseLabel ?? "Pause";
-    const playLabel = pauseButton?.dataset.playLabel ?? "Play";
-    let hovering = false;
-    let focused = false;
-    let touching = false;
-    let held = false;
-    let onScreen = typeof IntersectionObserver === "undefined";
-
-    const reduced = () => motion.matches;
-    const paused = () => reduced() || held || !onScreen || hovering || focused || touching;
-
-    const loopWidth = () => marqueeGroup.offsetWidth;
-
-    const normalize = (value: number) => {
-      const width = loopWidth();
-      if (width <= 0) return 0;
-      const next = value % width;
-      return next < 0 ? next + width : next;
-    };
-
-    const stop = () => {
-      if (!frame) return;
-      window.cancelAnimationFrame(frame);
-      frame = 0;
-    };
-
-    const tick = (now: number) => {
-      if (paused()) {
-        stop();
-        return;
-      }
-      const delta = last === 0 ? 0 : Math.min(48, now - last);
-      last = now;
-      offset = normalize(offset + (pixelsPerSecond * delta) / 1000);
-      marquee.scrollLeft = offset;
-      frame = window.requestAnimationFrame(tick);
-    };
-
-    const resume = () => {
-      offset = normalize(marquee.scrollLeft);
-      if (frame || paused()) return;
-      last = 0;
-      frame = window.requestAnimationFrame(tick);
-    };
-
-    const sync = () => {
-      const animate = !reduced();
-      marquee.classList.toggle("is-animated", animate);
-      if (!animate) {
-        stop();
-        offset = 0;
-        marquee.scrollLeft = 0;
-        return;
-      }
-      resume();
-    };
-
-    marquee.addEventListener("pointerenter", () => {
-      hovering = true;
-      stop();
-    });
-    marquee.addEventListener("pointerleave", () => {
-      hovering = false;
-      touching = false;
-      resume();
-    });
-    marquee.addEventListener("pointerdown", () => {
-      touching = true;
-      stop();
-    });
-    marquee.addEventListener("pointerup", () => {
-      touching = false;
-      resume();
-    });
-    marquee.addEventListener("pointercancel", () => {
-      touching = false;
-      resume();
-    });
-    marquee.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-      const card = marquee.querySelector<HTMLElement>(".testimonial-card");
-      const step = (card?.offsetWidth ?? 280) + 16;
-      event.preventDefault();
-      marquee.scrollLeft += event.key === "ArrowRight" ? step : -step;
-      offset = normalize(marquee.scrollLeft);
-    });
-    marquee.addEventListener("focusin", () => {
-      focused = true;
-      stop();
-    });
-    marquee.addEventListener("focusout", () => {
-      focused = false;
-      resume();
-    });
-    pauseButton?.addEventListener("click", () => {
-      held = !held;
-      pauseButton.classList.toggle("is-paused", held);
-      pauseButton.setAttribute("aria-label", held ? playLabel : pauseLabel);
-      pauseButton.title = held ? playLabel : pauseLabel;
-      if (held) stop();
-      else resume();
-    });
-    motion.addEventListener("change", sync);
-    const section = document.getElementById("testimonials");
-    if (section && typeof IntersectionObserver !== "undefined") {
-      const observer = new IntersectionObserver((entries) => {
-        onScreen = entries.some((entry) => entry.isIntersecting);
-        if (onScreen) resume();
-        else stop();
-      });
-      observer.observe(section);
-    }
-    sync();
-  }
 </script>

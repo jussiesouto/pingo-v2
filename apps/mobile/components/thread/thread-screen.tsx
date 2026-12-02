@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
+import type { AgentSkillCatalogEntry } from "@pingo/contracts";
 import {
   buildComposerMentionOptions,
   channelMessageSender,
@@ -14,8 +14,8 @@ import {
   otherAuthor,
   displayName as safeDisplayName,
   workingRoutineName,
-} from "@rakazo/core";
-import { cronLabels } from "@rakazo/i18n/cron";
+} from "@pingo/core";
+import { cronLabels } from "@pingo/i18n/cron";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { useCallback, useContext, useMemo, useRef, useState } from "react";

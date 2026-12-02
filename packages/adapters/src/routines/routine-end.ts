@@ -5,9 +5,9 @@ import {
   wallClock,
   zonedDateTime,
   zonedEndDateTime,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@pingo/core";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 import { postRoutineNotice } from "./routine-notice.js";
 
 type RoutineTiming = { crons: string[]; watch: unknown };

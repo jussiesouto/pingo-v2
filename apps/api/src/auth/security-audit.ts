@@ -1,5 +1,5 @@
-import type { SecurityEventInput, SecurityEventType } from "@rakazo/db";
-import { recordSecurityEvent } from "@rakazo/db";
+import type { SecurityEventInput, SecurityEventType } from "@pingo/db";
+import { recordSecurityEvent } from "@pingo/db";
 
 type AuditedProcedure = {
   type: SecurityEventType;

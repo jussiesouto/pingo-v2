@@ -1,5 +1,5 @@
-import type { PageAppView } from "@rakazo/contracts";
-import { pageAskAnswer } from "@rakazo/core";
+import type { PageAppView } from "@pingo/contracts";
+import { pageAskAnswer } from "@pingo/core";
 import { describe, expect, it, vi } from "vitest";
 import type { PageAppApi } from "../page-app-api.js";
 import { PageAppRequestError } from "../page-app-api.js";
@@ -42,7 +42,7 @@ async function askRefused(status: number) {
   await vi.waitFor(() => expect(host.show).toHaveBeenCalled());
   const shown = controller.screen() as { frame: string; gestureKey: string };
   const answer = await controller.message(
-    { type: "rakazo-page:ask", id: "q1", text: "How many?", gesture: `${shown.gestureKey}:1` },
+    { type: "pingo-page:ask", id: "q1", text: "How many?", gesture: `${shown.gestureKey}:1` },
     shown.frame,
   );
   return { answer, shown, controller, host };

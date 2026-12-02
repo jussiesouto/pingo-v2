@@ -1,9 +1,9 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@pingo/adapter-kit";
+import { SecretStoreUnavailableError } from "@pingo/adapter-kit";
+import { ClientError } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { runAsSystem } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { modelProviderDefinition } from "../models/model-provider-registry.js";
 import { parseModelSecret, secretValuesToRedact } from "../models/model-secret.js";
 import { connectionModelSettings } from "../models/model-settings.js";

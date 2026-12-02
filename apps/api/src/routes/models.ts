@@ -3,8 +3,8 @@ import {
   isSignInRetryRequest,
   isTransientModelError,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { CatalogReads, PiOAuthPersist } from "@rakazo/adapters";
+} from "@pingo/adapter-kit";
+import type { CatalogReads, PiOAuthPersist } from "@pingo/adapters";
 import {
   assertModelProviderAllowed,
   compatibleEndpointPreset,
@@ -24,17 +24,17 @@ import {
   storedOpenAiCompatibleProbeKey,
   subscriptionSignInChoice,
   UNAVAILABLE_MODEL_FOR_AUTH_MESSAGE,
-} from "@rakazo/adapters";
-import type { Actor, ModelCredential, ThinkingLevel } from "@rakazo/contracts";
+} from "@pingo/adapters";
+import type { Actor, ModelCredential, ThinkingLevel } from "@pingo/contracts";
 import {
   backupChoiceKey,
   ConnectionSetupError,
   canonicalPiProviderId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,
-} from "@rakazo/contracts";
-import { ClientError, clampCatalogThinkingLevel } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@pingo/contracts";
+import { ClientError, clampCatalogThinkingLevel } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
 import {
   appliedModelRole,
   defaultModelCredentialCandidates,
@@ -50,9 +50,9 @@ import {
   updateModelRole,
   withTransactionRetry,
   writeModelRole,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@pingo/db";
+import { getLogger } from "@pingo/logging";
+import { markExpectedFailure } from "@pingo/logging/hono";
 import {
   assertCompatibleDefaultChange,
   disconnectedModelChoices,

@@ -9,23 +9,23 @@ import type {
   SandboxProvider,
   SemanticMemoryProvider,
   WebProvider,
-} from "@rakazo/adapter-kit";
+} from "@pingo/adapter-kit";
 import type {
   AttachmentImageMimeType,
   ComputerMode,
   MessageBlock,
   ReplyMode,
   ToolStepCall,
-} from "@rakazo/contracts";
-import type { ToolStepOutcome } from "@rakazo/core";
-import { createStreamingRedactor, toolResultTaintsRun } from "@rakazo/core";
+} from "@pingo/contracts";
+import type { ToolStepOutcome } from "@pingo/core";
+import { createStreamingRedactor, toolResultTaintsRun } from "@pingo/core";
 import {
   isToolEffectIdempotencyKey,
   toolEffectIdempotencyKey,
-} from "@rakazo/core/node/approval-effect-key";
-import type { Bot, Computer, effectiveMemoryScope, Run, Task, Thread } from "@rakazo/db";
-import { dropRunTurnCheckpoint, saveRunTurnCheckpoint } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/core/node/approval-effect-key";
+import type { Bot, Computer, effectiveMemoryScope, Run, Task, Thread } from "@pingo/db";
+import { dropRunTurnCheckpoint, saveRunTurnCheckpoint } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import type {
   ApprovalPausedToolResult,
   ApprovedEffectReplayQueue,

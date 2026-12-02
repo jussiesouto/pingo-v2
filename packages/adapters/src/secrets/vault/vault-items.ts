@@ -1,10 +1,10 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
+import type { SecretStore } from "@pingo/adapter-kit";
 import type {
   CardSecretValue,
   LoginSecretValue,
   VaultPolicy,
   VaultPreview,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   BotSecretAuth,
   cardExpiry,
@@ -13,10 +13,10 @@ import {
   decodeCardSecret,
   decodeContactSecret,
   decodeLoginSecret,
-} from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/contracts";
+import { mapConcurrent } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import {
   botSecretToolView,
   canonicalSecretValue,

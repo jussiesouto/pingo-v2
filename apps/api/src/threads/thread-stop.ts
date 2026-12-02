@@ -1,17 +1,13 @@
-import type { SandboxProvider } from "@rakazo/adapter-kit";
+import type { SandboxProvider } from "@pingo/adapter-kit";
 import {
   cancelComputerRunWork,
   returnHelperOutcome,
   screenLeaseIdForRun,
   toComputerRef,
-} from "@rakazo/adapters";
-import type { Actor, MessageBlock } from "@rakazo/contracts";
-import {
-  ACTIVE_RUN_STATUSES,
-  BACKGROUND_HELPER_TRIGGER,
-  parseMessagingCommand,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@pingo/adapters";
+import type { Actor, MessageBlock } from "@pingo/contracts";
+import { ACTIVE_RUN_STATUSES, BACKGROUND_HELPER_TRIGGER, parseMessagingCommand } from "@pingo/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@pingo/db";
 import {
   appendEventInTransaction,
   clearEndedRunState,
@@ -20,8 +16,8 @@ import {
   expireComputerExecutionLeases,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   transientRunEventsWhere,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import type { ThreadTarget } from "./thread-target.js";
 
 /** A bare "stop" or "stop now" with nothing attached: the owner's Stop, sent as text. */

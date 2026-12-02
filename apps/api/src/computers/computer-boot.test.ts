@@ -1,12 +1,12 @@
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import { SandboxDamagedError } from "@rakazo/adapter-kit";
-import type * as Adapters from "@rakazo/adapters";
-import { ComputerBusyError, ComputerRecoveryRequiredError } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { Prisma } from "@rakazo/db";
+import { SandboxDamagedError } from "@pingo/adapter-kit";
+import type * as Adapters from "@pingo/adapters";
+import { ComputerBusyError, ComputerRecoveryRequiredError } from "@pingo/adapters";
+import type { Actor } from "@pingo/contracts";
+import { deferred } from "@pingo/core/test-async";
+import type { PrismaClient } from "@pingo/db";
+import { Prisma } from "@pingo/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -19,7 +19,7 @@ const lifecycle = vi.hoisted(() => ({
   releaseComputerExecutionLease: vi.fn(),
 }));
 
-vi.mock("@rakazo/adapters", async (original) => {
+vi.mock("@pingo/adapters", async (original) => {
   const adapters = await original<typeof Adapters>();
   lifecycle.realAcquire = adapters.acquireComputerExecutionLease;
   return {
@@ -51,7 +51,7 @@ function routerDeps(prisma: PrismaClient, publishSpaceChange: PublishSpaceChange
       screenProxySecret: "fake-test-secret",
       sandboxProvider: "fake",
     },
-    dataDir: "/tmp/rakazo-router-test",
+    dataDir: "/tmp/pingo-router-test",
   } as unknown as RouterDeps;
 }
 

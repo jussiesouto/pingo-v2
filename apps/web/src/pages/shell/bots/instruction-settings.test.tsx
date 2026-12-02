@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { Bot } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { Bot } from "@pingo/contracts";
+import { deferred } from "@pingo/core/test-async";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";

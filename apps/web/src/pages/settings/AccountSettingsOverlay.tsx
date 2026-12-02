@@ -4,7 +4,7 @@ import type {
   AccountSecurity,
   BotAvatarSet,
   SignInProvider,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   APP_LOCALE_LABELS,
   accountDisplay,
@@ -13,7 +13,7 @@ import {
   MAX_PASSWORD_LENGTH,
   MIN_PASSWORD_LENGTH,
   sameTimeZone,
-} from "@rakazo/core";
+} from "@pingo/core";
 import {
   Button,
   Field,
@@ -24,7 +24,7 @@ import {
   Switch,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@pingo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import { AccountAccess, LinkSsoRow } from "../../components/account/AccountAccess";
@@ -351,8 +351,8 @@ export function GeneralSettingsPanels({
                   <ToggleGroupItem value="organic">
                     <Trans>Original</Trans>
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="rakazo">
-                    <Trans>Rakazo</Trans>
+                  <ToggleGroupItem value="pingo">
+                    <Trans>Pingo</Trans>
                   </ToggleGroupItem>
                 </ToggleGroup>
                 {botStyleError ? (

@@ -1,6 +1,6 @@
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { retryWhileDatabaseUnavailable, runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
+import { retryWhileDatabaseUnavailable, runAsSystem } from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 
 export async function signalOrganizationCapabilities(
   prisma: PrismaClient,

@@ -1,0 +1,11 @@
+[Unit]
+Description=Notify operators when a production backup fails
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pingo-host-alert backup-failure "Nightly backup failed. Inspect pingo-backup.service on the server."
+StateDirectory=pingo/alerts
+StateDirectoryMode=0700
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pingo/alerts
+PrivateTmp=true

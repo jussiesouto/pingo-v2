@@ -10,23 +10,23 @@ import {
   PushSessionEndedError,
   settleCallRequest,
   validateCreditOfferingChoice,
-} from "@rakazo/adapters";
+} from "@pingo/adapters";
 import type {
   ActionApprovalRule,
   Actor,
   Me,
   SettingsScope,
   SpaceChangeKind,
-} from "@rakazo/contracts";
-import { parseLabs } from "@rakazo/contracts";
+} from "@pingo/contracts";
+import { parseLabs } from "@pingo/contracts";
 import {
   abortableDelay,
   approvalModeFromPreference,
   approvalPreferenceFromMode,
   ClientError,
   callRequestClientNonce,
-} from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+} from "@pingo/core";
+import { urlSite } from "@pingo/core/egress";
 import {
   accountPreferencesChangesScope,
   auditLogAccess,
@@ -54,8 +54,8 @@ import {
   selectVoicePreference,
   voicePreferenceTarget,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { bestEffort, getLogger } from "@pingo/logging";
 import { aiConsentStatus, allowAiConsent } from "../account/ai-consent.js";
 import { createAccessGrant, listAccessGrants, revokeAccessGrant } from "../auth/access-grants.js";
 import { requireAdmin } from "../auth/admins.js";

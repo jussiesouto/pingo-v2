@@ -1,13 +1,13 @@
-import type { ConnectorProvider, JobPublisher, SecretStore } from "@rakazo/adapter-kit";
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
-import type { ChatPreferencesPatch, RoutineWatch } from "@rakazo/contracts";
+import type { ConnectorProvider, JobPublisher, SecretStore } from "@pingo/adapter-kit";
+import { routineJobKey, routineWakeupJob } from "@pingo/adapter-kit";
+import type { ChatPreferencesPatch, RoutineWatch } from "@pingo/contracts";
 import {
   ROUTINE_NAME_MAX_LENGTH,
   ROUTINE_WATCH_MIN_MINUTES,
   RoutineEmailSendersSchema,
   RoutineWatchSchema,
   TimeZoneSchema,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   cronFromPreset,
   isOneShotRoutineCron,
@@ -18,10 +18,10 @@ import {
   unevenInterval,
   wallClock,
   zonedDateTime,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { Prisma, runAsSystemInTransaction } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/core";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
+import { Prisma, runAsSystemInTransaction } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import {
   newRoutineEnd,
   routineEndError,

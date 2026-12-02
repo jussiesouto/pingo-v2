@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { LoginFieldInput } from "@rakazo/contracts";
-import { loginCardFields, normalizeOneTimeCode, vaultKind } from "@rakazo/contracts";
-import { siteHost } from "@rakazo/core";
-import { secretAnswerErrorText } from "@rakazo/i18n/vault";
-import { Button, Input } from "@rakazo/ui-web";
+import { ChatMarkdown } from "@pingo/chat-ui/web";
+import type { LoginFieldInput } from "@pingo/contracts";
+import { loginCardFields, normalizeOneTimeCode, vaultKind } from "@pingo/contracts";
+import { siteHost } from "@pingo/core";
+import { secretAnswerErrorText } from "@pingo/i18n/vault";
+import { Button, Input } from "@pingo/ui-web";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { useEventListener } from "../../lib/use-event-listener";

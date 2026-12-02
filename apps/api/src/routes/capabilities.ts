@@ -9,17 +9,17 @@ import {
   prepareGraphqlInstall,
   previewPluginInstall,
   verifyMcpInstall,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
+} from "@pingo/adapters";
+import type { Actor } from "@pingo/contracts";
+import { ConnectionSetupError } from "@pingo/contracts";
 import {
   ClientError,
   comparePlugins,
   containsSecret,
   matchesPluginQuery,
   mcpSourcePresetsFor,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@pingo/core";
+import type { Prisma } from "@pingo/db";
 import {
   AVAILABILITY_SELECT,
   itemSecretIn,
@@ -27,7 +27,7 @@ import {
   OrganizationAdminRequiredError,
   personalOrOrganizationItemIn,
   spaceAvailability,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { requireAdmin } from "../auth/admins.js";
 import { searchIntegrationCatalog } from "../integrations/integration-catalog.js";
 import { assertMcpRemoteEndpoint, mayUsePrivateEndpoint } from "../integrations/mcp-servers.js";

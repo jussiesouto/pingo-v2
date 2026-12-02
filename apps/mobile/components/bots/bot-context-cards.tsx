@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { isEmptyBotMemory } from "@rakazo/contracts";
-import { shownOpenWork } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+import { isEmptyBotMemory } from "@pingo/contracts";
+import { shownOpenWork } from "@pingo/core";
+import { writeSaved } from "@pingo/core/query";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";

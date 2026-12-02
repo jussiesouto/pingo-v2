@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { AppIcon } from "@rakazo/contracts";
-import { APP_ICONS, isAppIcon } from "@rakazo/contracts";
-import { appIconLabel } from "@rakazo/i18n/app-icon";
-import { ToggleGroup, ToggleGroupItem } from "@rakazo/ui-web";
+import type { AppIcon } from "@pingo/contracts";
+import { APP_ICONS, isAppIcon } from "@pingo/contracts";
+import { appIconLabel } from "@pingo/i18n/app-icon";
+import { ToggleGroup, ToggleGroupItem } from "@pingo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId } from "react";
 import { SettingsRow } from "../../components/settings/SettingsRows";
-import type { RakazoDesktop } from "../../lib/platform/desktop";
+import type { PingoDesktop } from "../../lib/platform/desktop";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useSave } from "../../lib/query/query";
 
@@ -19,7 +19,7 @@ export function AppIconPicker() {
   return bridge ? <DesktopAppIconPicker bridge={bridge} /> : null;
 }
 
-function DesktopAppIconPicker({ bridge }: { bridge: NonNullable<RakazoDesktop["appIcon"]> }) {
+function DesktopAppIconPicker({ bridge }: { bridge: NonNullable<PingoDesktop["appIcon"]> }) {
   const { t } = useLingui();
   const labelId = useId();
   const queryClient = useQueryClient();

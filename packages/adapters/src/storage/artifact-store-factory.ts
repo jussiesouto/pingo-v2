@@ -1,19 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
 import { buffer } from "node:stream/consumers";
-import type {
-  AdapterContext,
-  ArtifactPut,
-  ArtifactStore,
-  ObjectStorage,
-} from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import {
-  ContentDecryptionError,
-  contentEncryptionOf,
-  openArtifact,
-  sealArtifact,
-} from "@rakazo/db";
+import type { AdapterContext, ArtifactPut, ArtifactStore, ObjectStorage } from "@pingo/adapter-kit";
+import type { PrismaClient } from "@pingo/db";
+import { ContentDecryptionError, contentEncryptionOf, openArtifact, sealArtifact } from "@pingo/db";
 import {
   MEETING_TRANSCRIPT_STORAGE_PREFIX,
   meetingTranscriptText,

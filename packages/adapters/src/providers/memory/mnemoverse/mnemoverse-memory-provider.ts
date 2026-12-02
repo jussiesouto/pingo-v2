@@ -9,8 +9,9 @@ import type {
   SemanticMemoryResponse,
   SemanticMemoryResult,
   SemanticMemorySaveRequest,
-} from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import { storageNamespace } from "@pingo/core/node/storage-namespace";
+import { getLogger } from "@pingo/logging";
 import type { MnemoverseConnectionConfig } from "./mnemoverse-client.js";
 import {
   boundedLimit,
@@ -65,11 +66,11 @@ function domainName(prefix: string, id: string): string {
 }
 
 function isolatedDomain(botId: string): string {
-  return domainName("rakazo:bot:", botId);
+  return domainName(`${storageNamespace}:bot:`, botId);
 }
 
 function sharedDomain(spaceId: string): string {
-  return domainName("rakazo:space:", spaceId);
+  return domainName(`${storageNamespace}:space:`, spaceId);
 }
 
 /** Where a save goes: the Space's own domain when shared, the bot's otherwise. */
@@ -154,7 +155,7 @@ export class MnemoverseMemoryProvider implements SemanticMemoryProvider {
     request: SemanticMemorySaveRequest,
     context: AdapterContext,
   ): Promise<SemanticMemoryResponse> {
-    // Compaction summaries stay in Rakazo; Mnemoverse holds durable facts only.
+    // Compaction summaries stay in Pingo; Mnemoverse holds durable facts only.
     if (request.source.kind === "history") return { ok: true, value: undefined };
     return writeMnemoverse(
       this.connection,

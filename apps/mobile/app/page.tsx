@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { useNativeLinkConfirm } from "@rakazo/chat-ui/native";
-import type { PageDetail } from "@rakazo/contracts";
+import { useNativeLinkConfirm } from "@pingo/chat-ui/native";
+import type { PageDetail } from "@pingo/contracts";
 import {
   pageAskAnswer,
   pageAskRequest,
@@ -9,8 +9,8 @@ import {
   pageLinkRequest,
   pageReplyText,
   pageStateRequest,
-} from "@rakazo/core";
-import { webTokensForAppearance } from "@rakazo/ui-tokens";
+} from "@pingo/core";
+import { webTokensForAppearance } from "@pingo/ui-tokens";
 import * as Clipboard from "expo-clipboard";
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -133,7 +133,7 @@ export default function PageScreen() {
         return;
       }
       if (!allowed) return;
-      const reply = message?.type === "rakazo-page:reply" ? pageReplyText(message.text) : null;
+      const reply = message?.type === "pingo-page:reply" ? pageReplyText(message.text) : null;
       const chat = reply && page ? pageChat(page) : null;
       const url = pageLinkRequest(message);
       const copy = pageCopyRequest(message);

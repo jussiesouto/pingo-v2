@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { IntegrationCatalogSurface, McpSourcePreset } from "@rakazo/contracts";
-import { Button, Field, FieldDescription, FieldLabel, Input, OptionSelect } from "@rakazo/ui-web";
+import type { IntegrationCatalogSurface, McpSourcePreset } from "@pingo/contracts";
+import { Button, Field, FieldDescription, FieldLabel, Input, OptionSelect } from "@pingo/ui-web";
 import { useState } from "react";
 import { ViewTitle } from "./parts";
 
@@ -179,7 +179,7 @@ export function SourceFormView({
             />
             {unreviewed ? (
               <FieldDescription>
-                <Trans>Not reviewed by Rakazo. Only add it if you trust this address.</Trans>
+                <Trans>Not reviewed by Pingo. Only add it if you trust this address.</Trans>
               </FieldDescription>
             ) : null}
           </Field>

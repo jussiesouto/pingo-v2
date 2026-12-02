@@ -1,16 +1,16 @@
 import { createHmac } from "node:crypto";
-import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@rakazo/adapters";
-import { createUserDeviceToken, hashUserDeviceToken, USER_DEVICE_LIMIT } from "@rakazo/adapters";
-import type { UserDeviceList, UserDevicePairResponse } from "@rakazo/contracts";
+import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@pingo/adapters";
+import { createUserDeviceToken, hashUserDeviceToken, USER_DEVICE_LIMIT } from "@pingo/adapters";
+import type { UserDeviceList, UserDevicePairResponse } from "@pingo/contracts";
 import {
   USER_DEVICE_CONNECT_PATH,
   USER_DEVICE_PAIR_PATH,
   USER_DEVICE_PATH,
   USER_DEVICE_SESSION_PATH,
   userDevicePairRequest,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { lockOwner, recordSecurityEvent, runAsSystem } from "@rakazo/db";
+} from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
+import { lockOwner, recordSecurityEvent, runAsSystem } from "@pingo/db";
 import type { Hono } from "hono";
 import { mountUserDeviceForwardingRoutes } from "../devices/desktop-forwarding.js";
 import { parseJson, readBoundedBody } from "../http/http-body.js";

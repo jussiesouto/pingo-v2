@@ -1,7 +1,7 @@
 import { createRouterClient } from "@orpc/server";
-import type { Actor } from "@rakazo/contracts";
-import { IDENTITY_CONFIRMATION_REQUIRED } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@pingo/contracts";
+import { IDENTITY_CONFIRMATION_REQUIRED } from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router-test-support.js";
@@ -10,7 +10,7 @@ import { MAX_API_KEYS_PER_ACCOUNT } from "./api-key-routes.js";
 const actor = {
   spaceId: "space-1",
   userId: "user-1",
-  email: "user@rakazo.test",
+  email: "user@pingo.test",
   isDeploymentOwner: false,
 } satisfies Actor;
 
@@ -20,9 +20,9 @@ function setup({ confirmed = true, existing = 0 } = {}) {
   }));
   const createApiKey = vi.fn(async (_userId: string, name: string) => ({
     id: "key-2",
-    key: "rkz_secret",
+    key: "pingo_secret",
     name,
-    start: "rkz_se",
+    start: "pingo_se",
     createdAt: new Date("2026-11-25T00:00:00Z"),
   }));
   const deps = {
@@ -52,7 +52,7 @@ describe("API key procedures", () => {
     await expect(client.apiKeys.create({ name: "laptop" })).resolves.toMatchObject({
       id: "key-2",
       name: "laptop",
-      key: "rkz_secret",
+      key: "pingo_secret",
       lastUsedAt: null,
     });
     expect(createApiKey).toHaveBeenCalledWith(actor.userId, "laptop");

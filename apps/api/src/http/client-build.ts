@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { MinimumClientBuilds } from "@rakazo/contracts";
+import type { MinimumClientBuilds } from "@pingo/contracts";
 import {
   CLIENT_BUILD_HEADER,
   CLIENT_UPDATE_REQUIRED,
@@ -7,7 +7,7 @@ import {
   clientUpdateRequired,
   isBuildId,
   SERVER_BUILD_HEADER,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import type { MiddlewareHandler } from "hono";
 
 /**
@@ -31,7 +31,12 @@ export function clientBuildMiddleware(options: {
   minimums: MinimumClientBuilds;
 }): MiddlewareHandler {
   return async (c, next) => {
-    if (clientUpdateRequired(c.req.header(CLIENT_BUILD_HEADER), options.minimums)) {
+    if (
+      clientUpdateRequired(
+        c.req.header(CLIENT_BUILD_HEADER) ?? c.req.header("x-rakazo-client-build"),
+        options.minimums,
+      )
+    ) {
       // The oRPC error shape, so web and mobile clients read it like any other RPC failure.
       return c.json(
         {
@@ -45,11 +50,16 @@ export function clientBuildMiddleware(options: {
         CLIENT_UPDATE_REQUIRED_STATUS,
         {
           "cache-control": "no-store",
-          ...(options.webBuild ? { [SERVER_BUILD_HEADER]: options.webBuild } : {}),
+          ...(options.webBuild
+            ? { [SERVER_BUILD_HEADER]: options.webBuild, "x-rakazo-build": options.webBuild }
+            : {}),
         },
       );
     }
     await next();
-    if (options.webBuild) c.header(SERVER_BUILD_HEADER, options.webBuild);
+    if (options.webBuild) {
+      c.header(SERVER_BUILD_HEADER, options.webBuild);
+      c.header("x-rakazo-build", options.webBuild);
+    }
   };
 }

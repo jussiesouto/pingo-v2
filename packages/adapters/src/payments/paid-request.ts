@@ -3,11 +3,11 @@ import type {
   AdapterContext,
   HttpPaymentAuthorization,
   PaymentWalletProvider,
-} from "@rakazo/adapter-kit";
-import { PaidRequestInput } from "@rakazo/contracts";
-import { stableJsonValue } from "@rakazo/core/node/approval-effect-key";
-import type { Purchase } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import { PaidRequestInput } from "@pingo/contracts";
+import { stableJsonValue } from "@pingo/core/node/approval-effect-key";
+import type { Purchase } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { redactConnectorPayload } from "../integrations/connector-safety.js";
 import type { SecretCleanup } from "../secrets/secret-cleanup.js";
 import { cleanUpUnsavedSecret, purchaseRequestRecordId } from "../secrets/secret-cleanup.js";

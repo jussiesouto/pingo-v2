@@ -1,7 +1,7 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "../native/secure-storage";
 
 /** Persisted Codex-style recency mode for home activity sections. Default off. */
-export const ACTIVITY_MODE_KEY = "rakazo.activity-mode";
+export const ACTIVITY_MODE_KEY = "pingo.activity-mode";
 
 export async function loadActivityMode(): Promise<boolean> {
   try {

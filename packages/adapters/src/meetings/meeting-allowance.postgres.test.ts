@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { createDb, createThreadEvents, runAsSystem } from "@rakazo/db";
+import type { JobPublisher } from "@pingo/adapter-kit";
+import { createDb, createThreadEvents, runAsSystem } from "@pingo/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MeetingEmulator } from "../providers/meeting/emulator/meeting-emulator.js";
 import {

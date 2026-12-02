@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MessageBlock } from "@rakazo/contracts";
-import { artifactPreviewKind } from "@rakazo/contracts";
-import { formatFileSize } from "@rakazo/core";
+import type { MessageBlock } from "@pingo/contracts";
+import { artifactPreviewKind } from "@pingo/contracts";
+import { formatFileSize } from "@pingo/core";
 import type { ComponentProps } from "react";
 import { Alert, Pressable, Text } from "react-native";
 import { errorText } from "../../lib/api/user-error";

@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { BillingStatus, PlanLimits, UsageSummary } from "@rakazo/contracts";
-import { hasLab, modelCreditsUsd } from "@rakazo/contracts";
-import { accountDisplay, formatTimeUntil } from "@rakazo/core";
+import type { BillingStatus, PlanLimits, UsageSummary } from "@pingo/contracts";
+import { hasLab, modelCreditsUsd } from "@pingo/contracts";
+import { accountDisplay, formatTimeUntil } from "@pingo/core";
 import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { ComponentProps } from "react";
@@ -438,7 +438,7 @@ export default function Account() {
               <SettingsRow
                 accessibilityRole="button"
                 leading={icon({ ios: "heart", android: "heart-outline" })}
-                title={t`Support Rakazo`}
+                title={t`Community support`}
                 onPress={showSelfHostedSupport}
               />
             ) : null}
@@ -446,7 +446,7 @@ export default function Account() {
               <SettingsRow
                 accessibilityRole="button"
                 leading={icon({ ios: "star", android: "star-outline" })}
-                title={t`Rate Rakazo`}
+                title={t`Rate Pingo`}
                 onPress={openWriteReview}
               />
             ) : null}

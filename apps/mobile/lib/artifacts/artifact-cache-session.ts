@@ -1,6 +1,6 @@
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "../native/secure-storage";
 
-const KEY = "rakazo.artifact-cache-session";
+const KEY = "pingo.artifact-cache-session";
 let revision = 0;
 let writes: Promise<unknown> = Promise.resolve();
 type Entry = {

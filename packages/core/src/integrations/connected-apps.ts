@@ -1,4 +1,4 @@
-import type { Connection, ConnectionCatalogItem } from "@rakazo/contracts";
+import type { Connection, ConnectionCatalogItem } from "@pingo/contracts";
 import { matchFeaturedConnectorId } from "./featured-connectors.js";
 
 function isFamiliarApp(item: ConnectionCatalogItem) {

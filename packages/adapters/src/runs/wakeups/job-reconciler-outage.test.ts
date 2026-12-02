@@ -1,8 +1,8 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { DatabaseOutage } from "@rakazo/db";
-import type { LogEvent } from "@rakazo/logging";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { JobPublisher } from "@pingo/adapter-kit";
+import type { PrismaClient } from "@pingo/db";
+import { DatabaseOutage } from "@pingo/db";
+import type { LogEvent } from "@pingo/logging";
+import { createLogger, createTestSink, getLogger, installLogger } from "@pingo/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createJobReconciler } from "./job-reconciler.js";
 

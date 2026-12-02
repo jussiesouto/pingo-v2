@@ -1,13 +1,13 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { EmailRecipientRejectedError } from "@rakazo/adapter-kit";
+import type { TransactionalEmailProvider } from "@pingo/adapter-kit";
+import { EmailRecipientRejectedError } from "@pingo/adapter-kit";
 import {
   configuredBotEmailProvider,
   EmailEmulator,
   configuredEmailProvider as providerFor,
-} from "@rakazo/adapters";
-import { emailCopyAvailable } from "@rakazo/auth";
-import { isLocalhostOrLoopbackIp, LIFECYCLE_EMAIL_KINDS } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/adapters";
+import { emailCopyAvailable } from "@pingo/auth";
+import { isLocalhostOrLoopbackIp, LIFECYCLE_EMAIL_KINDS } from "@pingo/contracts";
+import { getLogger } from "@pingo/logging";
 import type { AppEnv } from "../env.js";
 
 export function configuredEmailProvider(

@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const ALLOWLIST_FILE = "scripts/checks/import-boundaries.allowlist.json";
 const SOURCE_FILE = /\.(?:[cm]?[jt]sx?|astro)$/;
-const SCOPE = "@rakazo/";
+const SCOPE = "@pingo/";
 
 const LEAF_PACKAGES = ["packages/contracts", "packages/logging", "packages/ui-tokens"];
 const CORE = "packages/core";
@@ -48,7 +48,7 @@ const BROWSER_CODE = [
   "packages/ui-web",
 ];
 // Core's Node-only modules, kept out of its main barrel.
-const SERVER_SUBPATH = /^@rakazo\/core\/node(?:\/|$)/;
+const SERVER_SUBPATH = /^@pingo\/core\/node(?:\/|$)/;
 // The desktop build bundles workspace code into its output, and the packager copies every
 // package under "dependencies" into the app, so bundled packages belong in devDependencies.
 const BUNDLED = ["apps/desktop"];
@@ -98,7 +98,7 @@ const RULES = {
   },
   server: {
     title: "UI packages and client apps never import server packages",
-    fix: "Client code reaches this through the API: add it in apps/api and call it over RPC, with shared types in @rakazo/contracts.",
+    fix: "Client code reaches this through the API: add it in apps/api and call it over RPC, with shared types in @pingo/contracts.",
   },
   vendor: {
     title: "a provider's folder never imports another provider's folder",
@@ -475,7 +475,7 @@ test("resolves specifiers to packages and reports each rule", () => {
         scoped("db"),
         scoped("core"),
         "../../../packages/contracts/src/index.ts",
-        "@rakazo-other/unrelated",
+        "@pingo-other/unrelated",
       ],
     },
     { file: "apps/web/e2e/seed.spec.ts", specifiers: [scoped("db")] },
@@ -509,25 +509,25 @@ test("resolves specifiers to packages and reports each rule", () => {
       .map((violation) => `${violation.rule}: ${entry(violation)}`)
       .sort(),
     [
-      "app: packages/db/src/index.ts -> @rakazo/api",
-      "app: packages/testkit/src/browser.ts -> @rakazo/web",
+      "app: packages/db/src/index.ts -> @pingo/api",
+      "app: packages/testkit/src/browser.ts -> @pingo/web",
       "app: packages/testkit/src/index.ts -> ../../../apps/api/src/app.ts",
-      "bundled: apps/desktop/package.json -> @rakazo/contracts",
-      "core: packages/core/src/index.ts -> @rakazo/db",
-      "exports: apps/web/src/app.tsx -> @rakazo/ui-web/src/internal",
-      "leaf: packages/contracts/src/index.ts -> @rakazo/core",
+      "bundled: apps/desktop/package.json -> @pingo/contracts",
+      "core: packages/core/src/index.ts -> @pingo/db",
+      "exports: apps/web/src/app.tsx -> @pingo/ui-web/src/internal",
+      "leaf: packages/contracts/src/index.ts -> @pingo/core",
       "relative: apps/web/src/app.tsx -> ../../../packages/contracts/src/index.ts",
       "relative: packages/testkit/src/index.ts -> ../../../apps/api/src/app.ts",
       "relative: scripts/build.mjs -> ../packages/core/src/index.ts",
       "runtime: apps/desktop/src/preload/preload.cjs -> ../main/ipc.js",
       "runtime: apps/web/src/page.tsx -> ../server/proxy.js",
-      "runtime: apps/web/src/page.tsx -> @rakazo/core/node/screen",
-      "server: apps/desktop/src/preload/bridge.cjs -> @rakazo/db",
-      "server: apps/web/src/app.tsx -> @rakazo/db",
-      "testkit: apps/api/src/index.ts -> @rakazo/testkit",
-      "undeclared: apps/desktop/package.json -> @rakazo/db",
-      "undeclared: apps/web/package.json -> @rakazo/core",
-      "unused: packages/ui-web/package.json -> @rakazo/contracts",
+      "runtime: apps/web/src/page.tsx -> @pingo/core/node/screen",
+      "server: apps/desktop/src/preload/bridge.cjs -> @pingo/db",
+      "server: apps/web/src/app.tsx -> @pingo/db",
+      "testkit: apps/api/src/index.ts -> @pingo/testkit",
+      "undeclared: apps/desktop/package.json -> @pingo/db",
+      "undeclared: apps/web/package.json -> @pingo/core",
+      "unused: packages/ui-web/package.json -> @pingo/contracts",
       "vendor: packages/adapters/src/providers/computer/one/one-sandbox.ts -> ../two/two-sandbox.js",
     ],
   );

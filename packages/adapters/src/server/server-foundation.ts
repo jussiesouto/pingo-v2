@@ -4,9 +4,9 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { resolveMeetingSigningKey } from "@rakazo/core/node/secrets-guard";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@pingo/adapter-kit";
+import { resolveMeetingSigningKey } from "@pingo/core/node/secrets-guard";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
 import {
   createThreadEvents,
   describeRowSecurity,
@@ -17,8 +17,8 @@ import {
   rowSecurityWarning,
   timeZoneWarning,
   verifyContentKeys,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { bestEffort, getLogger } from "@pingo/logging";
 import { createProductAnalytics } from "../analytics/product-analytics.js";
 import type { ApnsVoipConfig } from "../calls/apns-voip.js";
 import { createApnsActivityProvider, createApnsVoipProvider } from "../calls/apns-voip-config.js";

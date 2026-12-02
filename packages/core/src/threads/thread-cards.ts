@@ -3,7 +3,7 @@
  * failed run) and act on its messages (copy, reply, react) the way every client does, without
  * loading the rest of core.
  */
-export { canReactToThreadMessage, MESSAGE_REACTIONS } from "@rakazo/contracts";
+export { canReactToThreadMessage, MESSAGE_REACTIONS } from "@pingo/contracts";
 export { answerableAskMessageIds, resolveAskChoice } from "../asks/answerable-ask.js";
 export { askOptionLetter, isSecretAskBlock } from "../asks/ask-kind.js";
 export { separateAskAnswers } from "../asks/ask-replies.js";

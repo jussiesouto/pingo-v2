@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { PageAbility, PageAppView, PageState } from "@rakazo/contracts";
+import type { PageAbility, PageAppView, PageState } from "@pingo/contracts";
 import {
   abortableDelay,
   deadlineSignal,
@@ -8,8 +8,8 @@ import {
   pageViewerDocument,
   retry,
   withSandboxedArtifactCsp,
-} from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@pingo/core";
+import { bestEffort, getLogger } from "@pingo/logging";
 import { desktopLocale, t } from "../../i18n.js";
 import type { PageAppApi } from "../page-app-api.js";
 import { PageAppRequestError } from "../page-app-api.js";
@@ -49,7 +49,7 @@ export type PageAppHost = {
  * key in a closure, so a page can report no click or key the person did not make.
  */
 function gestureGuard(key: string): string {
-  return `<script>(() => { const up = parent, key = ${JSON.stringify(key).replace(/</g, "\\u003c")}; document.currentScript.remove(); const apply = Reflect.apply, repeat = Object.getOwnPropertyDescriptor(KeyboardEvent.prototype, "repeat").get; const tell = () => up.postMessage({ type: "rakazo-page:gesture", key }, "*"); addEventListener("pointerup", (event) => { if (event.isTrusted) tell(); }, true); addEventListener("keydown", (event) => { if (event.isTrusted && !apply(repeat, event, [])) tell(); }, true); })();</script>`;
+  return `<script>(() => { const up = parent, key = ${JSON.stringify(key).replace(/</g, "\\u003c")}; document.currentScript.remove(); const apply = Reflect.apply, repeat = Object.getOwnPropertyDescriptor(KeyboardEvent.prototype, "repeat").get; const tell = () => up.postMessage({ type: "pingo-page:gesture", key }, "*"); addEventListener("pointerup", (event) => { if (event.isTrusted) tell(); }, true); addEventListener("keydown", (event) => { if (event.isTrusted && !apply(repeat, event, [])) tell(); }, true); })();</script>`;
 }
 
 /** JSON with object keys sorted, since the database keeps its own key order. */

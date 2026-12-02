@@ -1,23 +1,23 @@
-import type * as Adapters from "@rakazo/adapters";
-import { destroyBot } from "@rakazo/adapters";
-import { deferred } from "@rakazo/core/test-async";
-import type * as Db from "@rakazo/db";
+import type * as Adapters from "@pingo/adapters";
+import { destroyBot } from "@pingo/adapters";
+import { deferred } from "@pingo/core/test-async";
+import type * as Db from "@pingo/db";
 import {
   claimOrganizationForDeletion,
   deleteClaimedSpace,
   recordAuditEvent,
   releaseOrganizationDeletionClaim,
   setOrganizationDeletionLease,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { deleteOrganization } from "./account-deletion.js";
 
-vi.mock("@rakazo/adapters", async (importOriginal) => ({
+vi.mock("@pingo/adapters", async (importOriginal) => ({
   ...(await importOriginal<typeof Adapters>()),
   destroyBot: vi.fn(),
 }));
 
-vi.mock("@rakazo/db", async (importOriginal) => ({
+vi.mock("@pingo/db", async (importOriginal) => ({
   ...(await importOriginal<typeof Db>()),
   assertOrganizationOwner: vi.fn(async () => undefined),
   claimOrganizationForDeletion: vi.fn(),

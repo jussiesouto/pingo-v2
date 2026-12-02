@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH, resolveBotAvatarSet } from "@rakazo/contracts";
+import type { BotAvatarSet } from "@pingo/contracts";
+import { BOT_NAME_MAX_LENGTH, resolveBotAvatarSet } from "@pingo/contracts";
 import {
   botLookState,
   newBotLook,
   newBotLookInput,
   newBotPreviewIdentity,
   ORGANIC_PREVIEW_IDENTITIES,
-} from "@rakazo/core";
+} from "@pingo/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, BackHandler, ScrollView, Text, TextInput, View } from "react-native";
@@ -97,7 +97,7 @@ export default function NewBot() {
 
   // The logo has no studio shapes; drop one picked while the Original set was shown.
   useEffect(() => {
-    if (currentSet === "rakazo")
+    if (currentSet === "pingo")
       setLook((current) => ({ ...current, color: botLookState(current.color).color }));
   }, [currentSet]);
 

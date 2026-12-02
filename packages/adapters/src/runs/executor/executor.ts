@@ -1,7 +1,7 @@
-import { DEFAULT_CONTEXT_STRATEGY } from "@rakazo/adapter-kit";
-import type { ThreadEvents } from "@rakazo/db";
-import { retryWhileDatabaseUnavailable } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { DEFAULT_CONTEXT_STRATEGY } from "@pingo/adapter-kit";
+import type { ThreadEvents } from "@pingo/db";
+import { retryWhileDatabaseUnavailable } from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 import { createBrowserProvider } from "../../browser/browser-provider-factory.js";
 import { createMediaGenerationProvider } from "../../media/media-generation-factory.js";
 import { createPaidServiceProvider } from "../../payments/paid-services-factory.js";

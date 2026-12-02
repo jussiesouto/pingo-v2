@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { Actor } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@pingo/contracts";
+import { deferred } from "@pingo/core/test-async";
+import type { PrismaClient } from "@pingo/db";
 import {
   appendEvent,
   asSystem,
@@ -12,7 +12,7 @@ import {
   runAsSystem,
   runAsTenant,
   sendUserMessage,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { destroyBot } from "../../../../packages/adapters/src/bots/child-bots.js";
 import { publishMessage } from "../../../../packages/adapters/src/runs/assembly/run-messages.js";

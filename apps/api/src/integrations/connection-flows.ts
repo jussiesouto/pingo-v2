@@ -3,9 +3,9 @@ import type {
   AdapterContext,
   BackgroundJobPayloads,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
-import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@rakazo/adapter-kit";
-import type { ConnectionOwner } from "@rakazo/adapters";
+} from "@pingo/adapter-kit";
+import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@pingo/adapter-kit";
+import type { ConnectionOwner } from "@pingo/adapters";
 import {
   advisoryLock,
   authorizationInUse,
@@ -24,19 +24,19 @@ import {
   providerScopeKey,
   readHostedSignIn,
   settleRevokedHostedSignIn,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, connectionLabelFrom, matchFeaturedConnectorId } from "@rakazo/core";
-import { normalizedHttpUrl } from "@rakazo/core/egress";
-import type { Prisma } from "@rakazo/db";
+} from "@pingo/adapters";
+import type { Actor } from "@pingo/contracts";
+import { ClientError, connectionLabelFrom, matchFeaturedConnectorId } from "@pingo/core";
+import { normalizedHttpUrl } from "@pingo/core/egress";
+import type { Prisma } from "@pingo/db";
 import {
   IsolationError,
   lockOrganizationSpaces,
   ProviderTransactionBusyError,
   recordSecurityEvent,
   runAsSystem,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import type { RouterDeps } from "../router.js";
 import {

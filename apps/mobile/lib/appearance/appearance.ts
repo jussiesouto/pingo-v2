@@ -1,13 +1,13 @@
-import type { AppearancePreference, ResolvedAppearance } from "@rakazo/ui-tokens";
+import type { AppearancePreference, ResolvedAppearance } from "@pingo/ui-tokens";
 import {
   normalizeAppearancePreference,
   resolveAppearance,
   tokensForAppearance,
   UI_APPEARANCE_STORAGE_KEY,
-} from "@rakazo/ui-tokens";
-import * as SecureStore from "expo-secure-store";
+} from "@pingo/ui-tokens";
 import type { ColorSchemeName } from "react-native";
 import { Appearance } from "react-native";
+import * as SecureStore from "../native/secure-storage";
 
 export type { AppearancePreference, ResolvedAppearance };
 

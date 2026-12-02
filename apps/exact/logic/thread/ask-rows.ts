@@ -1,10 +1,10 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@pingo/contracts";
 import {
   askOptionLetter,
   isApprovalAskBlock,
   isSecretAskBlock,
   resolveAskChoice,
-} from "@rakazo/core/thread-cards";
+} from "@pingo/core/thread-cards";
 import type { Result } from "../../app.contract.d.ts";
 
 type Row = Result<"thread">["rows"][number];
@@ -65,11 +65,7 @@ export function askRow(block: AskBlock, answerable: boolean, answerShown: boolea
     return {
       ...base,
       state: "closed",
-      note: answered
-        ? block.dismissed
-          ? "Dismissed"
-          : "Answered"
-        : "Answer in another Rakazo app",
+      note: answered ? (block.dismissed ? "Dismissed" : "Answered") : "Answer in another Pingo app",
     };
   }
   if (isApprovalAskBlock(block) || block.instructionUpdate) {

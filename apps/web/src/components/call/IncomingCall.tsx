@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { Bot } from "@rakazo/contracts";
-import { nextIncomingCall, respondToIncomingCall } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { BotAvatar, Button, defaultBotAvatarValue } from "@rakazo/ui-web";
+import { useTimeout } from "@pingo/chat-ui/hooks";
+import type { Bot } from "@pingo/contracts";
+import { nextIncomingCall, respondToIncomingCall } from "@pingo/core";
+import { bestEffort } from "@pingo/logging/best-effort";
+import { BotAvatar, Button, defaultBotAvatarValue } from "@pingo/ui-web";
 import { Phone, PhoneOff } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { callAutoLanguage } from "../../lib/calls/call-language-preference";

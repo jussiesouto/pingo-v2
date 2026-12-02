@@ -1,5 +1,5 @@
-import { validateModelAuthAvailability } from "@rakazo/adapters";
-import { ClientError } from "@rakazo/core";
+import { validateModelAuthAvailability } from "@pingo/adapters";
+import { ClientError } from "@pingo/core";
 import {
   accountPreferencesChangesScope,
   lockOrganizationMembers,
@@ -9,7 +9,7 @@ import {
   Prisma,
   runAsSystem,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { createModelConnector } from "../models/model-credentials.js";
 import type { RouterContext } from "./context.js";
 

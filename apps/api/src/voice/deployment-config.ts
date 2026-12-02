@@ -3,7 +3,7 @@ import {
   voiceDeploymentConnectionSupported,
   voiceDeploymentModelSupported,
   voiceTranscriptionUsageUnit,
-} from "@rakazo/adapters";
+} from "@pingo/adapters";
 import { z } from "zod";
 
 const price = z

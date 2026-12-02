@@ -1,6 +1,6 @@
 import type { Server } from "node:http";
 import { createServer } from "node:http";
-import type { RakazoDesktopOAuthCallback } from "@rakazo/contracts";
+import type { PingoDesktopOAuthCallback } from "@pingo/contracts";
 import { t } from "../i18n.js";
 import type { IpcHandler } from "../ipc/ipc.js";
 import { LOOPBACK_HOSTS, mcpLoopbackRefusalFrom } from "./oauth-callback.js";
@@ -11,7 +11,7 @@ export async function openBrowserAuth(
   options: {
     signal: AbortSignal;
     openExternal: (url: string) => Promise<unknown>;
-    onCallback: (callback: RakazoDesktopOAuthCallback) => void;
+    onCallback: (callback: PingoDesktopOAuthCallback) => void;
     onClose?: () => void;
   },
 ): Promise<void> {
@@ -94,7 +94,9 @@ export async function openBrowserAuth(
             !code ||
             target.searchParams.has("error")
           ) {
-            response.writeHead(400).end(t("Sign-in callback rejected. Return to Pingo v2 to retry."));
+            response
+              .writeHead(400)
+              .end(t("Sign-in callback rejected. Return to Pingo v2 to retry."));
             return;
           }
           consumed = true;

@@ -5,7 +5,7 @@ import {
   organicAvatarPath,
   parseBotAvatarValue,
   resolvePersonaColorDef,
-} from "@rakazo/core/avatar-art";
+} from "@pingo/core/avatar-art";
 import type { Result } from "../../app.contract.d.ts";
 
 type BotAvatar = Result<"newBotLook">["avatar"];

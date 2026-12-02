@@ -1,8 +1,8 @@
-import type { DurableMemoryScope, SecretStore, SemanticMemoryProvider } from "@rakazo/adapter-kit";
-import type { MemoryProviderDescriptor } from "@rakazo/contracts";
-import { settingsFieldProblem, visibleSettingsFields } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { DurableMemoryScope, SecretStore, SemanticMemoryProvider } from "@pingo/adapter-kit";
+import type { MemoryProviderDescriptor } from "@pingo/contracts";
+import { settingsFieldProblem, visibleSettingsFields } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import type { MemoryProviderDefinition } from "./memory-provider-descriptor.js";
 import { knownMemoryProvider, memoryProviders } from "./memory-providers.js";
 

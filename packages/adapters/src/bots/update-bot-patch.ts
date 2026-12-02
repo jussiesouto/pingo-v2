@@ -4,8 +4,8 @@ import {
   ComputerModeSchema,
   DisabledBuiltinToolsSchema,
   UpdateBotInput,
-} from "@rakazo/contracts";
-import { argumentGiven } from "@rakazo/core";
+} from "@pingo/contracts";
+import { argumentGiven } from "@pingo/core";
 import * as z from "zod";
 
 export type UpdateBotPatch = {

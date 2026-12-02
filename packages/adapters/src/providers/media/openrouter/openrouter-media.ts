@@ -4,11 +4,11 @@ import type {
   MediaGenerationInput,
   MediaGenerationProvider,
   MediaVideoJob,
-} from "@rakazo/adapter-kit";
-import { MediaGenerationError } from "@rakazo/adapter-kit";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
-import { deadlineSignal, ResponseTooLargeError } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import { MediaGenerationError } from "@pingo/adapter-kit";
+import { ATTACHMENT_MAX_BYTES } from "@pingo/contracts";
+import { deadlineSignal, ResponseTooLargeError } from "@pingo/core";
+import { bestEffort } from "@pingo/logging";
 import { z } from "zod";
 import {
   checkMediaModelId,

@@ -6,8 +6,8 @@ import {
   ResponseBodyTooLargeError,
   readBoundedJsonResponse,
   retry,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/core";
+import { getLogger } from "@pingo/logging";
 import { oauthCredentialAccountId } from "./model-auth-resolution.js";
 
 const AUTH_BASE_URL = "https://auth.openai.com";

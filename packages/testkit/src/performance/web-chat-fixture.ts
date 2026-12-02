@@ -1,6 +1,6 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { createThreadMessage, runAsSystem } from "@rakazo/db";
+import type { MessageBlock } from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
+import { createThreadMessage, runAsSystem } from "@pingo/db";
 
 const TOPICS = [
   "the onboarding funnel",

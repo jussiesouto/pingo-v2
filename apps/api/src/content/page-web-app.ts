@@ -1,15 +1,15 @@
-import { renderPageAppIconPng } from "@rakazo/adapters";
-import type { Actor, PageSummary, PageWebAppIcon } from "@rakazo/contracts";
+import { renderPageAppIconPng } from "@pingo/adapters";
+import type { Actor, PageSummary, PageWebAppIcon } from "@pingo/contracts";
 import {
   PAGE_WEB_APP_ICONS,
   PAGE_WEB_APP_SPACE_PARAM,
   pageWebAppIconUrl,
   pageWebAppPath,
   pageWebAppUrl,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, runAsTenant } from "@rakazo/db";
-import { webDarkTokens } from "@rakazo/ui-tokens";
+} from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
+import { IsolationError, runAsTenant } from "@pingo/db";
+import { webDarkTokens } from "@pingo/ui-tokens";
 import type { Context, Hono } from "hono";
 import { windowCounter } from "../http/window-counter.js";
 import { getPageSummary } from "./pages.js";

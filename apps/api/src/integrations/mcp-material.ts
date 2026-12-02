@@ -1,4 +1,4 @@
-import type { McpServerConfigInput } from "@rakazo/contracts";
+import type { McpServerConfigInput } from "@pingo/contracts";
 
 type McpOAuthClient = {
   client_id: string;

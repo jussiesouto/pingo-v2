@@ -1,4 +1,4 @@
-import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@rakazo/contracts";
+import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@pingo/contracts";
 import { describe, expect, it } from "vitest";
 import { browseMcpPresets, mcpSourcePresetsFor, signInMcpServers } from "./integration-catalog.js";
 
@@ -81,10 +81,10 @@ describe("mcpSourcePresetsFor", () => {
   const ids = (webOrigin: string) => mcpSourcePresetsFor(webOrigin).map(({ id }) => id);
 
   it("offers a service that limits sign-in origins only where it signs in", () => {
-    expect(ids("https://app.rakazo.com")).toContain("postiz");
+    expect(ids("https://hosted.example.test")).not.toContain("postiz");
     expect(ids("http://127.0.0.1:5173")).toContain("postiz");
-    expect(ids("https://rakazo.self-hosted.example")).not.toContain("postiz");
-    expect(ids("https://rakazo.self-hosted.example")).toContain("linear");
+    expect(ids("https://pingo.self-hosted.example")).not.toContain("postiz");
+    expect(ids("https://pingo.self-hosted.example")).toContain("linear");
   });
 });
 

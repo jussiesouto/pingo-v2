@@ -5,7 +5,8 @@ import {
   CLIENT_BUILD_HEADER,
   formatClientBuild,
   IOS_APP_STORE_URL,
-} from "@rakazo/contracts";
+  MOBILE_SETUP_URL,
+} from "@pingo/contracts";
 import * as Updates from "expo-updates";
 import type { AppStateStatus } from "react-native";
 import { Alert, AppState, Linking, Platform } from "react-native";
@@ -52,9 +53,9 @@ export async function applyRequiredUpdate(): Promise<void> {
   } catch {
     // An unreachable update server falls through to the store.
   }
-  await Linking.openURL(Platform.OS === "ios" ? IOS_APP_STORE_URL : ANDROID_APK_URL).catch(
-    () => undefined,
-  );
+  await Linking.openURL(
+    Platform.OS === "ios" ? IOS_APP_STORE_URL || MOBILE_SETUP_URL : ANDROID_APK_URL,
+  ).catch(() => undefined);
 }
 
 let prompting = false;

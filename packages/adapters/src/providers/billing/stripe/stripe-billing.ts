@@ -10,22 +10,22 @@ import type {
   BillingProvider,
   BillingSubscriptionSnapshot,
   BillingSubscriptionStatus,
-} from "@rakazo/adapter-kit";
+} from "@pingo/adapter-kit";
 import {
   BillingCheckoutCompletedError,
   BillingCustomerNotFoundError,
   BillingNoMonthlyCreditsError,
   BillingPaymentNotCompletedError,
-} from "@rakazo/adapter-kit";
-import type { BillingCancellationReason, ByokTier } from "@rakazo/contracts";
+} from "@pingo/adapter-kit";
+import type { BillingCancellationReason, ByokTier } from "@pingo/contracts";
 import {
   BILLING_CANCELLATION_REASONS,
   BYOK_TIERS,
   ByokTierSchema,
   HeldCreditAmountSchema,
   ModelCreditAmountSchema,
-} from "@rakazo/contracts";
-import { readBoundedJsonResponse } from "@rakazo/core";
+} from "@pingo/contracts";
+import { readBoundedJsonResponse } from "@pingo/core";
 import { z } from "zod";
 import { stripeInvoiceRefund } from "./stripe-invoice-refund.js";
 
@@ -238,7 +238,7 @@ export class StripeBillingProvider implements BillingProvider {
       )
         throw new BillingCheckoutCompletedError();
     }
-    const metadata = { rakazo_credit_cents: String(input.amountCents) };
+    const metadata = { pingo_credit_cents: String(input.amountCents) };
     const session = checkoutSessionSchema.parse(
       await this.request("POST", "/v1/checkout/sessions", {
         customer: input.customerId,
@@ -252,9 +252,9 @@ export class StripeBillingProvider implements BillingProvider {
             ? {
                 quantity: 1,
                 price: await this.recurringPrice(
-                  `rakazo_monthly_credits_${input.amountCents}`,
+                  `pingo_monthly_credits_${input.amountCents}`,
                   input.amountCents,
-                  "Rakazo monthly model credits",
+                  "Pingo monthly model credits",
                 ),
               }
             : {
@@ -262,7 +262,7 @@ export class StripeBillingProvider implements BillingProvider {
                 price_data: {
                   currency: "usd",
                   unit_amount: input.amountCents,
-                  product_data: { name: "Rakazo model credits" },
+                  product_data: { name: "Pingo model credits" },
                 },
               },
         ],
@@ -282,11 +282,13 @@ export class StripeBillingProvider implements BillingProvider {
       throw new Error("Invalid credit amount");
     const subscription = (await this.listSubscriptions(customerId)).find(
       (s) =>
-        creditAmount(s.metadata?.rakazo_credit_cents) &&
+        creditAmount(s.metadata?.pingo_credit_cents ?? s.metadata?.rakazo_credit_cents) &&
         holdsBillingSubscription(mapStripeSubscriptionStatus(s.status)),
     );
     const item = subscription?.items.data[0];
-    const previousAmount = creditAmount(subscription?.metadata?.rakazo_credit_cents);
+    const previousAmount = creditAmount(
+      subscription?.metadata?.pingo_credit_cents ?? subscription?.metadata?.rakazo_credit_cents,
+    );
     if (!subscription || !item || !previousAmount) throw new BillingNoMonthlyCreditsError();
     if (amountCents === previousAmount) return;
     const upgrading = amountCents > previousAmount;
@@ -295,14 +297,14 @@ export class StripeBillingProvider implements BillingProvider {
         {
           id: item.id,
           price: await this.recurringPrice(
-            `rakazo_monthly_credits_${amountCents}`,
+            `pingo_monthly_credits_${amountCents}`,
             amountCents,
-            "Rakazo monthly model credits",
+            "Pingo monthly model credits",
           ),
           quantity: 1,
         },
       ],
-      metadata: { rakazo_credit_cents: String(amountCents) },
+      metadata: { pingo_credit_cents: String(amountCents) },
       proration_behavior: upgrading ? "always_invoice" : "none",
       payment_behavior: "error_if_incomplete",
     }).catch(rethrowUncharged);
@@ -375,7 +377,11 @@ export class StripeBillingProvider implements BillingProvider {
       (item.price.recurring.interval_count ?? 1) !== 1 ||
       item.price.unit_amount !== from.amountCents ||
       byokTierOf(item.price.lookup_key) !== from.tier ||
-      subscriptions.some((s) => live(s) && creditAmount(s.metadata?.rakazo_credit_cents))
+      subscriptions.some(
+        (s) =>
+          live(s) &&
+          creditAmount(s.metadata?.pingo_credit_cents ?? s.metadata?.rakazo_credit_cents),
+      )
     )
       return false;
     // A new interval restarts the billing cycle today; either way the unused part is credited.
@@ -399,9 +405,7 @@ export class StripeBillingProvider implements BillingProvider {
         ? `${BYOK_PRICE_KEY_PREFIX}${period}_${amountCents}`
         : `${BYOK_PRICE_KEY_PREFIX}${tier}_${period}_${amountCents}`,
       amountCents,
-      tier === "standard"
-        ? "Rakazo own-key plan"
-        : `Rakazo own-key plan (${BYOK_TIERS[tier].name})`,
+      tier === "standard" ? "Pingo own-key plan" : `Pingo own-key plan (${BYOK_TIERS[tier].name})`,
       interval,
     );
   }
@@ -575,7 +579,9 @@ export class StripeBillingProvider implements BillingProvider {
     }
     const purchases: BillingCreditPurchase[] = [];
     for (const session of sessions) {
-      const amount = creditAmount(session.metadata.rakazo_credit_cents);
+      const amount = creditAmount(
+        session.metadata?.pingo_credit_cents ?? session.metadata?.rakazo_credit_cents,
+      );
       if (
         session.mode !== "payment" ||
         session.payment_status !== "paid" ||
@@ -593,7 +599,8 @@ export class StripeBillingProvider implements BillingProvider {
     }
     for (const invoice of invoices) {
       const amount = creditAmount(
-        invoice.parent?.subscription_details?.metadata.rakazo_credit_cents,
+        invoice.parent?.subscription_details?.metadata.pingo_credit_cents ??
+          invoice.parent?.subscription_details?.metadata.rakazo_credit_cents,
       );
       if (
         !amount ||
@@ -710,7 +717,8 @@ export class StripeBillingProvider implements BillingProvider {
     for (const invoice of invoices) {
       if (
         invoice.amount_paid <= 0 ||
-        invoice.parent?.subscription_details?.metadata?.[BYOK_PLAN_METADATA] !== "byok"
+        (invoice.parent?.subscription_details?.metadata?.[BYOK_PLAN_METADATA] ??
+          invoice.parent?.subscription_details?.metadata?.rakazo_plan) !== "byok"
       )
         continue;
       const tax = (invoice.total_taxes ?? []).reduce((sum, item) => sum + item.amount, 0);
@@ -790,7 +798,10 @@ export class StripeBillingProvider implements BillingProvider {
       const chosen = pickStripeSubscription(await this.listLiveSubscriptions(customerId));
       if (!chosen || !holdsBillingSubscription(chosen.status)) return;
       if (
-        creditAmount(chosen.subscription.metadata?.rakazo_credit_cents) ||
+        creditAmount(
+          chosen.subscription.metadata?.pingo_credit_cents ??
+            chosen.subscription.metadata?.rakazo_credit_cents,
+        ) ||
         isByokPlan(chosen.subscription)
       )
         return;
@@ -845,7 +856,13 @@ export class StripeBillingProvider implements BillingProvider {
       path,
       z.object({ metadata: z.record(z.string(), z.string()).nullish() }),
     );
-    if (granted.some((entry) => entry.metadata?.[BALANCE_REFERENCE_METADATA] === referenceId))
+    if (
+      granted.some(
+        (entry) =>
+          (entry.metadata?.[BALANCE_REFERENCE_METADATA] ?? entry.metadata?.rakazo_reference) ===
+          referenceId,
+      )
+    )
       return;
     // A fixed key only for this write: overlapping syncs must not both credit, and the lookup
     // above covers retries after Stripe has forgotten the key.
@@ -858,7 +875,7 @@ export class StripeBillingProvider implements BillingProvider {
         description: "Referral reward",
         metadata: { [BALANCE_REFERENCE_METADATA]: referenceId },
       },
-      `rakazo-balance-${referenceId}`,
+      `pingo-balance-${referenceId}`,
     );
   }
 
@@ -1071,7 +1088,9 @@ function toSnapshot(
       ? fromSeconds(invoice.status_transitions?.paid_at)
       : null;
   return {
-    creditAmountCents: creditAmount(subscription.metadata?.rakazo_credit_cents),
+    creditAmountCents: creditAmount(
+      subscription.metadata?.pingo_credit_cents ?? subscription.metadata?.rakazo_credit_cents,
+    ),
     subscriptionId: subscription.id,
     subscriptionItemId: item.id,
     priceId: item.price.id,
@@ -1230,22 +1249,25 @@ export function stripeBillingConfigFromEnv(env: {
   };
 }
 
-const BYOK_PLAN_METADATA = "rakazo_plan";
-const BALANCE_REFERENCE_METADATA = "rakazo_reference";
+const BYOK_PLAN_METADATA = "pingo_plan";
+const BALANCE_REFERENCE_METADATA = "pingo_reference";
 
-const BYOK_PRICE_KEY_PREFIX = "rakazo_byok_";
+const BYOK_PRICE_KEY_PREFIX = "pingo_byok_";
 
 /** The tier named in an own-key price's lookup key; Standard's keys name none. */
 export function byokTierOf(lookupKey: string | null | undefined): ByokTier {
-  const named = lookupKey?.startsWith(BYOK_PRICE_KEY_PREFIX)
-    ? lookupKey.slice(BYOK_PRICE_KEY_PREFIX.length).split("_")[0]
+  const prefix = lookupKey?.startsWith("rakazo_byok_") ? "rakazo_byok_" : BYOK_PRICE_KEY_PREFIX;
+  const named = lookupKey?.startsWith(prefix)
+    ? lookupKey.slice(prefix.length).split("_")[0]
     : undefined;
   const parsed = ByokTierSchema.safeParse(named);
   return parsed.success ? parsed.data : "standard";
 }
 
 function isByokPlan(subscription: StripeSubscription) {
-  return subscription.metadata?.[BYOK_PLAN_METADATA] === "byok";
+  return (
+    (subscription.metadata?.[BYOK_PLAN_METADATA] ?? subscription.metadata?.rakazo_plan) === "byok"
+  );
 }
 
 function creditAmount(value: string | undefined): number | undefined {

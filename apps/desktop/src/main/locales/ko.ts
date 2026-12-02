@@ -45,7 +45,7 @@ export const KO_MESSAGES: Record<string, string> = {
   Later: "나중에",
   "Could not install the update.": "업데이트를 설치할 수 없습니다.",
   "Could not check for updates.": "업데이트를 확인할 수 없습니다.",
-  "Pingo v2 is up to date.": "Rakazo가 최신 버전입니다.",
+  "Pingo v2 is up to date.": "Pingo가 최신 버전입니다.",
   "Version {version}": "버전 {version}",
   "Automatic updates are turned off for this install.":
     "이 설치에서는 자동 업데이트가 꺼져 있습니다.",
@@ -54,10 +54,10 @@ export const KO_MESSAGES: Record<string, string> = {
   "No desktop releases are published for this build yet.":
     "이 빌드용 데스크톱 릴리스가 아직 게시되지 않았습니다.",
   "Move Pingo v2 to Applications to install updates.":
-    "업데이트를 설치하려면 Rakazo를 응용 프로그램 폴더로 옮기세요.",
+    "업데이트를 설치하려면 Pingo를 응용 프로그램 폴더로 옮기세요.",
   "Free up disk space to install updates.": "업데이트를 설치하려면 디스크 공간을 확보하세요.",
   "This update could not be verified. Reinstall Pingo v2 from a trusted download.":
-    "이 업데이트를 확인할 수 없습니다. 신뢰할 수 있는 다운로드에서 Rakazo를 다시 설치하세요.",
+    "이 업데이트를 확인할 수 없습니다. 신뢰할 수 있는 다운로드에서 Pingo를 다시 설치하세요.",
   "The update could not be completed. Try again later.":
     "업데이트를 완료할 수 없습니다. 나중에 다시 시도하세요.",
   "Could not reach the update server.": "업데이트 서버에 연결할 수 없습니다.",
@@ -77,12 +77,12 @@ export const KO_MESSAGES: Record<string, string> = {
   "Could not open browser sign-in. Close other sign-in attempts and retry.":
     "브라우저 로그인을 열 수 없습니다. 다른 로그인 시도를 닫고 다시 시도하세요.",
   "Sign-in callback rejected. Return to Pingo v2 to retry.":
-    "로그인 응답이 거부되었습니다. Rakazo로 돌아가 다시 시도하세요.",
-  "You can close this tab and return to Pingo v2.": "이 탭을 닫고 Rakazo로 돌아가세요.",
+    "로그인 응답이 거부되었습니다. Pingo로 돌아가 다시 시도하세요.",
+  "You can close this tab and return to Pingo v2.": "이 탭을 닫고 Pingo로 돌아가세요.",
   "Set up Pingo v2": "Pingo v2 설정",
   "Quit Pingo v2": "Pingo v2 종료",
-  "Welcome to Pingo v2": "Rakazo에 오신 것을 환영합니다",
-  "Choose where Pingo v2 runs.": "Rakazo를 실행할 위치를 선택하세요.",
+  "Welcome to Pingo v2": "Pingo에 오신 것을 환영합니다",
+  "Choose where Pingo v2 runs.": "Pingo를 실행할 위치를 선택하세요.",
   Instance: "인스턴스",
   "This computer": "이 컴퓨터",
   "Existing instance": "기존 인스턴스",
@@ -98,12 +98,12 @@ export const KO_MESSAGES: Record<string, string> = {
   "Downloading Pingo v2…": "Pingo v2 다운로드 중…",
   "Starting Pingo v2…": "Pingo v2 시작 중…",
   "Almost ready…": "거의 완료…",
-  "Pingo v2 is ready.": "Rakazo가 준비되었습니다.",
+  "Pingo v2 is ready.": "Pingo가 준비되었습니다.",
   "{size} downloaded": "{size} 다운로드됨",
   "{done} of {total}": "{total} 중 {done}",
   "Connecting…": "연결 중…",
   "Checking…": "확인 중…",
-  "Pingo v2 answered at {url}.": "Rakazo가 {url}에서 응답했습니다.",
+  "Pingo v2 answered at {url}.": "Pingo가 {url}에서 응답했습니다.",
   "Enter a server address first.": "먼저 서버 주소를 입력하세요.",
   "Could not save that address.": "해당 주소를 저장할 수 없습니다.",
   "Could not save that address. Try again.": "해당 주소를 저장할 수 없습니다. 다시 시도하세요.",
@@ -113,7 +113,7 @@ export const KO_MESSAGES: Record<string, string> = {
   "Could not run the connection check. Try again.": "연결을 확인할 수 없습니다. 다시 시도하세요.",
   "Setup bridge unavailable.": "설정 브리지를 사용할 수 없습니다.",
   "Setup could not start. Quit Pingo v2 and try again.":
-    "설정을 시작할 수 없습니다. Rakazo를 종료하고 다시 시도하세요.",
+    "설정을 시작할 수 없습니다. Pingo를 종료하고 다시 시도하세요.",
   "Enter a server address.": "서버 주소를 입력하세요.",
   "Enter a valid http:// or https:// address.": "올바른 http:// 또는 https:// 주소를 입력하세요.",
   "Enter a valid server address. Public servers require HTTPS; a new local instance must use localhost.":
@@ -196,14 +196,14 @@ export const KO_MESSAGES: Record<string, string> = {
   Help: "도움말",
   "Keyboard Shortcuts": "키보드 단축키",
   "Downloading Pingo v2 failed. Check the internet connection, then retry.":
-    "Rakazo를 다운로드하지 못했습니다. 인터넷 연결을 확인한 다음 다시 시도하세요.",
+    "Pingo를 다운로드하지 못했습니다. 인터넷 연결을 확인한 다음 다시 시도하세요.",
   "Could not move your data from Docker. Check the output below, then retry.":
     "Docker에서 데이터를 옮기지 못했습니다. 아래 출력을 확인한 다음 다시 시도하세요.",
   "The computer runtime already running is too old. Update or quit it, then retry.":
     "이미 실행 중인 컴퓨터 런타임이 너무 오래되었습니다. 업데이트하거나 종료한 다음 다시 시도하세요.",
   "Your Pingo v2 data is in a different computer runtime. Quit the one running, then retry.":
     "Pingo v2 데이터가 다른 컴퓨터 런타임에 있습니다. 실행 중인 런타임을 종료한 다음 다시 시도하세요.",
-  "Run Pingo v2 without Docker?": "Docker 없이 Rakazo를 실행할까요?",
+  "Run Pingo v2 without Docker?": "Docker 없이 Pingo를 실행할까요?",
   "Your bots and data move over. Docker is stopped, not removed.":
     "봇과 데이터가 함께 옮겨집니다. Docker는 삭제되지 않고 중지됩니다.",
   Move: "옮기기",
@@ -213,11 +213,11 @@ export const KO_MESSAGES: Record<string, string> = {
   "Connect to a server you or your team already run.":
     "나 또는 팀이 이미 운영 중인 서버에 연결합니다.",
   "Pingo v2 needs Docker Desktop to run on this computer.":
-    "이 컴퓨터에서 Rakazo를 실행하려면 Docker Desktop이 필요합니다.",
+    "이 컴퓨터에서 Pingo를 실행하려면 Docker Desktop이 필요합니다.",
   "Pingo v2 needs Docker to run on this computer.":
-    "이 컴퓨터에서 Rakazo를 실행하려면 Docker가 필요합니다.",
+    "이 컴퓨터에서 Pingo를 실행하려면 Docker가 필요합니다.",
   "Docker Desktop is a free app that runs Pingo v2 in the background. Install it and open it once.":
-    "Docker Desktop은 Rakazo를 백그라운드에서 실행하는 무료 앱입니다. 설치하고 한 번 여세요.",
+    "Docker Desktop은 Pingo를 백그라운드에서 실행하는 무료 앱입니다. 설치하고 한 번 여세요.",
   "Install Docker Engine and start it.": "Docker Engine을 설치하고 시작하세요.",
   "Download Docker Desktop": "Docker Desktop 다운로드",
   "Install Docker": "Docker 설치",
@@ -226,19 +226,19 @@ export const KO_MESSAGES: Record<string, string> = {
   "Starting {app}…": "{app} 시작 중…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker가 설치되어 있지만 실행 중이 아닙니다. 계속하려면 Docker 서비스를 시작하세요.",
-  "Pingo v2 stopped unexpectedly.": "Rakazo가 예기치 않게 중단되었습니다.",
+  "Pingo v2 stopped unexpectedly.": "Pingo가 예기치 않게 중단되었습니다.",
   Reload: "다시 로드",
   "Mac app control": "Mac 앱 제어",
   "Set up Mac app control": "Mac 앱 제어 설정",
   "Commands already work. To use apps, allow Accessibility and Screen Recording for Pingo v2 in System Settings, then restart Pingo v2.":
-    "명령은 이미 사용할 수 있습니다. 앱을 사용하려면 시스템 설정에서 Rakazo의 손쉬운 사용 및 화면 기록을 허용한 다음 Rakazo를 재시동하세요.",
+    "명령은 이미 사용할 수 있습니다. 앱을 사용하려면 시스템 설정에서 Pingo의 손쉬운 사용 및 화면 기록을 허용한 다음 Pingo를 재시동하세요.",
   "Open System Settings": "시스템 설정 열기",
   "Restart Pingo v2": "Pingo v2 재시동",
   "Not Now": "나중에",
-  "Restart Pingo v2 to finish setup": "Rakazo를 재시동하여 설정 완료",
+  "Restart Pingo v2 to finish setup": "Pingo를 재시동하여 설정 완료",
   // Page apps
   "Keep on Top": "항상 위에 표시",
-  "Open in Pingo v2": "Rakazo에서 열기",
+  "Open in Pingo v2": "Pingo에서 열기",
   "Uninstall…": "제거…",
   "Uninstall {name}?": "{name}을(를) 제거하시겠습니까?",
   Uninstall: "제거",

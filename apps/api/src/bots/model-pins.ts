@@ -1,17 +1,17 @@
 import { ORPCError } from "@orpc/server";
-import type { CodexLiveCatalog, parseModelSecret } from "@rakazo/adapters";
+import type { CodexLiveCatalog, parseModelSecret } from "@pingo/adapters";
 import {
   assertModelProviderAllowed,
   findConnectedModelCredential,
   validateConnectedModelChoice,
-} from "@rakazo/adapters";
-import type { Actor, ModelDisconnectPreview } from "@rakazo/contracts";
+} from "@pingo/adapters";
+import type { Actor, ModelDisconnectPreview } from "@pingo/contracts";
 import {
   MAX_MODEL_DISCONNECT_NAMES,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,
-} from "@rakazo/contracts";
-import { modelCredentialProviderFilter, modelRoleTarget, runAsSystem } from "@rakazo/db";
+} from "@pingo/contracts";
+import { modelCredentialProviderFilter, modelRoleTarget, runAsSystem } from "@pingo/db";
 import type { RouterDeps } from "../router.js";
 
 /**

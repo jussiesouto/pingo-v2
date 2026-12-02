@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { transcriptTime } from "@rakazo/i18n/meeting";
-import { Button } from "@rakazo/ui-web";
+import { transcriptTime } from "@pingo/i18n/meeting";
+import { Button } from "@pingo/ui-web";
 import type { QueryKey } from "@tanstack/react-query";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -102,7 +102,7 @@ export function MeetingTranscript({
         <ConfirmDialog
           title={t`Delete this transcript?`}
           confirmLabel={t`Delete transcript`}
-          description={t`The transcript will be removed from Rakazo.`}
+          description={t`The transcript will be removed from Pingo.`}
           busy={removal.pending}
           error={
             removal.error && errorDetails(removal.error, t`Could not delete transcript`).message

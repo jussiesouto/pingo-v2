@@ -1,6 +1,6 @@
-import type { AdapterContext, MemorySnapshot, MemoryStore } from "@rakazo/adapter-kit";
-import { MEMORY_ARCHIVE_PATH } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging";
+import type { AdapterContext, MemorySnapshot, MemoryStore } from "@pingo/adapter-kit";
+import { MEMORY_ARCHIVE_PATH } from "@pingo/contracts";
+import { bestEffort } from "@pingo/logging";
 import type { MemoryPromptDocument } from "./memory-context.prompt.js";
 import { AGENT_MEMORY_MAX_BYTES, buildAgentMemoryPrompt } from "./memory-context.prompt.js";
 import { splitEndedEntries } from "./memory-expiry.js";

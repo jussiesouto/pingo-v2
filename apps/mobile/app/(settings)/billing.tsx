@@ -1,7 +1,7 @@
 import { MenuView } from "@expo/ui/community/menu";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { BillingStatus, HeldCreditAmount } from "@rakazo/contracts";
+import type { BillingStatus, HeldCreditAmount } from "@pingo/contracts";
 import {
   ByokIntervalSchema,
   byokTierChangeOffered,
@@ -13,11 +13,11 @@ import {
   isCancelledTrial,
   MODEL_CREDIT_AMOUNTS,
   ModelCreditAmountSchema,
-} from "@rakazo/contracts";
-import { ownKeySubscriptionCents, subscribedTier, tierPriceCents } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { formatBillingAmount, formatBillingDate, formatMonthlyPrice } from "@rakazo/i18n/billing";
-import { computerUsageDetails, tierComputerDescription } from "@rakazo/i18n/computer-usage";
+} from "@pingo/contracts";
+import { ownKeySubscriptionCents, subscribedTier, tierPriceCents } from "@pingo/core";
+import { writeSaved } from "@pingo/core/query";
+import { formatBillingAmount, formatBillingDate, formatMonthlyPrice } from "@pingo/i18n/billing";
+import { computerUsageDetails, tierComputerDescription } from "@pingo/i18n/computer-usage";
 import { useIsFocused, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Alert, ScrollView, Share, StyleSheet } from "react-native";
@@ -201,7 +201,7 @@ export default function BillingScreen() {
               : plan === "byok"
                 ? t`Your subscription or API key`
                 : plan === "credits"
-                  ? t`Rakazo credits`
+                  ? t`Pingo credits`
                   : t`None`
           }
         />
@@ -442,7 +442,7 @@ export default function BillingScreen() {
           ) : null}
           {status.canManage && status.funding === "byok" && (status.balanceUsd ?? 0) > 0 ? (
             <SettingsRow
-              title={t`Use Rakazo credits`}
+              title={t`Use Pingo credits`}
               disabled={pending || !status.creditPurchasesEnabled}
               onPress={() =>
                 action(async (send) => {

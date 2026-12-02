@@ -1,6 +1,6 @@
-import type { PageState } from "@rakazo/contracts";
-import { PAGE_NOTIFY_BODY_MAX_LENGTH, PAGE_NOTIFY_TITLE_MAX_LENGTH } from "@rakazo/contracts";
-import { pageAskRequest, pageCopyRequest, pageLinkRequest, pageStateRequest } from "@rakazo/core";
+import type { PageState } from "@pingo/contracts";
+import { PAGE_NOTIFY_BODY_MAX_LENGTH, PAGE_NOTIFY_TITLE_MAX_LENGTH } from "@pingo/contracts";
+import { pageAskRequest, pageCopyRequest, pageLinkRequest, pageStateRequest } from "@pingo/core";
 
 /** What the page in the frame asked its app for, once it has been checked. */
 export type FrameRequest =
@@ -21,23 +21,23 @@ export function frameRequest(data: unknown): FrameRequest | null {
   if (!data || typeof data !== "object") return null;
   const message = data as Record<string, unknown>;
   switch (message.type) {
-    case "rakazo-page:state": {
+    case "pingo-page:state": {
       const values = pageStateRequest(data);
       return values ? { kind: "state", values } : null;
     }
-    case "rakazo-page:open-link": {
+    case "pingo-page:open-link": {
       const url = pageLinkRequest(data);
       return url ? { kind: "open-link", url } : null;
     }
-    case "rakazo-page:copy": {
+    case "pingo-page:copy": {
       const copy = pageCopyRequest(data);
       return copy ? { kind: "copy", ...copy } : null;
     }
-    case "rakazo-page:ask": {
+    case "pingo-page:ask": {
       const ask = pageAskRequest(data);
       return ask ? { kind: "ask", ...ask } : null;
     }
-    case "rakazo-page:notify": {
+    case "pingo-page:notify": {
       const title = line(message.title, PAGE_NOTIFY_TITLE_MAX_LENGTH);
       const body =
         message.body === undefined ? "" : line(message.body, PAGE_NOTIFY_BODY_MAX_LENGTH);

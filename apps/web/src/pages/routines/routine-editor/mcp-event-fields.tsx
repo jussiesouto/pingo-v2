@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { McpEventArgumentField } from "@rakazo/contracts";
-import { humanizeToolName } from "@rakazo/core";
+import type { McpEventArgumentField } from "@pingo/contracts";
+import { humanizeToolName } from "@pingo/core";
 import {
   Disclosure,
   Field,
@@ -10,7 +10,7 @@ import {
   Input,
   OptionSelect,
   Textarea,
-} from "@rakazo/ui-web";
+} from "@pingo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useId } from "react";
 import { useSpaceQueries } from "../../../lib/query/query";
@@ -45,7 +45,7 @@ export function useMcpEventCatalog(botId: string, watch: RoutineWatchDraft) {
     : events.isPending
       ? t`Loading MCP events…`
       : events.data?.length === 0
-        ? t`This server has no events Rakazo can watch`
+        ? t`This server has no events Pingo can watch`
         : watch.mcpEventName && !event
           ? t`The saved MCP event is unavailable`
           : null;

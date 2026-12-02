@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import type { LoginFieldInput } from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { LoginFieldInput } from "@pingo/contracts";
+import type { Deferred } from "@pingo/core/test-async";
+import { deferred } from "@pingo/core/test-async";
 import type { CSSProperties, ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

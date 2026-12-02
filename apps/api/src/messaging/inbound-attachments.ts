@@ -1,8 +1,8 @@
-import type { MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import { unavailableFileLine } from "@rakazo/adapters";
-import { isAttachmentAudioMimeType } from "@rakazo/contracts";
-import { AttachmentValidationError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { MessagingInboundAttachment } from "@pingo/adapter-kit";
+import { unavailableFileLine } from "@pingo/adapters";
+import { isAttachmentAudioMimeType } from "@pingo/contracts";
+import { AttachmentValidationError } from "@pingo/core";
+import { getLogger } from "@pingo/logging";
 
 type InboundArtifact = { id: string; name: string; mimeType: string; size: number };
 

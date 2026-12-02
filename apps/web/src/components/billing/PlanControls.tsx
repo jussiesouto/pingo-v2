@@ -5,16 +5,16 @@ import type {
   ByokTier,
   HeldCreditAmount,
   MODEL_CREDIT_AMOUNTS,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   ByokIntervalSchema,
   byokYearlySavingsPercent,
   creditAmountChoices,
   HeldCreditAmountSchema,
-} from "@rakazo/contracts";
-import { tierPriceCents } from "@rakazo/core";
-import { formatBillingAmount, formatBillingPrice, formatMonthlyPrice } from "@rakazo/i18n/billing";
-import { tierComputerSummary } from "@rakazo/i18n/computer-usage";
+} from "@pingo/contracts";
+import { tierPriceCents } from "@pingo/core";
+import { formatBillingAmount, formatBillingPrice, formatMonthlyPrice } from "@pingo/i18n/billing";
+import { tierComputerSummary } from "@pingo/i18n/computer-usage";
 import {
   Select,
   SelectContent,
@@ -24,7 +24,7 @@ import {
   SelectValue,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@pingo/ui-web";
 
 export type CreditAmount = (typeof MODEL_CREDIT_AMOUNTS)[number];
 

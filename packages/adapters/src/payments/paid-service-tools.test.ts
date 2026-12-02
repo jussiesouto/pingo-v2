@@ -1,15 +1,15 @@
-import type { AdapterContext, PaidServiceProvider } from "@rakazo/adapter-kit";
+import type { AdapterContext, PaidServiceProvider } from "@pingo/adapter-kit";
 import {
   organizationForMember,
   recordModelCreditReceipt,
   recordUsage,
   reserveModelCredits,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { findPaidServices, serviceCallFromTool } from "./paid-service-tools.js";
 import { FakePaidServiceProvider } from "./paid-services-factory.js";
 
-vi.mock("@rakazo/db", () => ({
+vi.mock("@pingo/db", () => ({
   organizationForMember: vi.fn(),
   reserveModelCredits: vi.fn(),
   recordModelCreditReceipt: vi.fn(),

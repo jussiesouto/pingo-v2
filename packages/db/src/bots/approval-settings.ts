@@ -1,6 +1,6 @@
-import type { EffectiveApprovalTarget, SettingsScope } from "@rakazo/contracts";
-import { APPROVAL_RULES_CHANGED } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import type { EffectiveApprovalTarget, SettingsScope } from "@pingo/contracts";
+import { APPROVAL_RULES_CHANGED } from "@pingo/contracts";
+import { ClientError } from "@pingo/core";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { lockSpaceSettings, settingsTarget } from "../spaces/space-settings.js";

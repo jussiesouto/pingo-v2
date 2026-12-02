@@ -1,6 +1,6 @@
-import type { SpaceNavigation } from "@rakazo/contracts";
-import { chatUserBubbleColors } from "@rakazo/core/avatar-art";
-import { isRunWorking } from "@rakazo/core/thread-cards";
+import type { SpaceNavigation } from "@pingo/contracts";
+import { chatUserBubbleColors } from "@pingo/core/avatar-art";
+import { isRunWorking } from "@pingo/core/thread-cards";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { isUnauthorized, KEPT, reply, rpc, rpcStream } from "../api/client.ts";
 import { botAvatar, NO_AVATAR } from "../bots/avatar.ts";

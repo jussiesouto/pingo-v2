@@ -7,7 +7,7 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
@@ -16,9 +16,9 @@ import {
   remainingVoiceDraftEdits,
   savedVoiceTranscriptionVocabulary,
   voiceConnectionForm,
-} from "@rakazo/contracts";
-import { fetchFresh } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@pingo/contracts";
+import { fetchFresh } from "@pingo/core/query";
+import { bestEffort } from "@pingo/logging/best-effort";
 import {
   Button,
   Dialog,
@@ -32,7 +32,7 @@ import {
   OptionSelect,
   Spinner,
   Switch,
-} from "@rakazo/ui-web";
+} from "@pingo/ui-web";
 import { useQueryClient } from "@tanstack/react-query";
 import { Play, XIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";

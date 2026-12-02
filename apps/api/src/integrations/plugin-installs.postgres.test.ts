@@ -5,11 +5,11 @@ import {
   previewPluginInstall,
   skillReadFromTool,
   withSecretPersistence,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { buildSkillMd } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { createDb, runAsSystem, runAsTenant } from "@rakazo/db";
+} from "@pingo/adapters";
+import type { Actor } from "@pingo/contracts";
+import { buildSkillMd } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { createDb, runAsSystem, runAsTenant } from "@pingo/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createAgentSkillsService } from "../bots/agent-skills.js";
 import type { RouterDeps } from "../router.js";

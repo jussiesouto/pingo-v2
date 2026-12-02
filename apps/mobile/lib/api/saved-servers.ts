@@ -1,8 +1,8 @@
-import { parseServerHeaders } from "@rakazo/contracts";
-import * as SecureStore from "expo-secure-store";
+import { parseServerHeaders } from "@pingo/contracts";
+import * as SecureStore from "../native/secure-storage";
 import { defaultApiBase, normalizeApiBase } from "./endpoint";
 
-const SAVED_SERVERS_KEY = "rakazo.saved_servers";
+const SAVED_SERVERS_KEY = "pingo.saved_servers";
 export const MAX_SAVED_SERVERS = 5;
 
 /** A server the device has used before, with the custom headers it was configured with. */

@@ -1,9 +1,9 @@
 import type { OAuthCredential } from "@earendil-works/pi-ai";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { ThinkingLevel } from "@rakazo/contracts";
-import { ThinkingLevelSchema } from "@rakazo/contracts";
-import { readResponseWithin } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { SecretStore } from "@pingo/adapter-kit";
+import type { ThinkingLevel } from "@pingo/contracts";
+import { ThinkingLevelSchema } from "@pingo/contracts";
+import { readResponseWithin } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
 import type { StoredModelSecret } from "../../../models/model-secret.js";
 import { parseModelSecret } from "../../../models/model-secret.js";
 import { listAvailablePiCatalog } from "./pi-catalog-availability.js";
@@ -97,7 +97,7 @@ export async function fetchCodexCatalog(
       headers: {
         authorization: `Bearer ${accessToken}`,
         "chatgpt-account-id": accountId,
-        originator: "rakazo",
+        originator: "pingo",
         accept: "application/json",
       },
       redirect: "error",

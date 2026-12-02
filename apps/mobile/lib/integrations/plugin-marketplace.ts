@@ -2,14 +2,14 @@ import type {
   CapabilityInstall,
   ConnectionCatalogItem,
   PluginMarketplaceEntry,
-} from "@rakazo/contracts";
-import { PluginPreviewSchema } from "@rakazo/contracts";
+} from "@pingo/contracts";
+import { PluginPreviewSchema } from "@pingo/contracts";
 import {
   installedPluginParts,
   installedPluginSelection,
   matchesPluginQuery,
   pluginSite,
-} from "@rakazo/core";
+} from "@pingo/core";
 
 /** What the plugin screen needs, from a catalog entry or a pasted GitHub URL. */
 export type PluginParams = {

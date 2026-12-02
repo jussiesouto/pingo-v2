@@ -1,27 +1,27 @@
-import type { AdapterContext, AgentHomeStore, ArtifactStore } from "@rakazo/adapter-kit";
-import { ObjectStorageUnavailableError, resolveBotWorkspacePath } from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
+import type { AdapterContext, AgentHomeStore, ArtifactStore } from "@pingo/adapter-kit";
+import { ObjectStorageUnavailableError, resolveBotWorkspacePath } from "@pingo/adapters";
+import type { Auth } from "@pingo/auth";
 import type {
   AccountExportExecutables,
   AccountExportManifest,
   AccountExportRecord,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import {
   ACCOUNT_EXPORT_FORMAT,
   ACCOUNT_EXPORT_MANIFEST_PATH,
   ACCOUNT_EXPORT_MAX_HOME_FILE_BYTES,
   ACCOUNT_EXPORT_VERSION,
   accountExportPaths,
-} from "@rakazo/contracts";
-import type { AccountExportSource, PrismaClient } from "@rakazo/db";
+} from "@pingo/contracts";
+import type { AccountExportSource, PrismaClient } from "@pingo/db";
 import {
   accountDeactivated,
   parseComputerMode,
   readAccountExport,
   runAsTenant,
   runGeneratorAsTenant,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { Zip, ZipDeflate } from "fflate";
 import type { Hono } from "hono";
 import { isAccountHomePath } from "./account-home-path.js";
@@ -237,7 +237,7 @@ async function* iterate<T>(items: AsyncIterable<T>): AsyncGenerator<T> {
 }
 
 export function accountExportFilename(now = new Date()): string {
-  return `rakazo-export-${now.toISOString().slice(0, 10)}.zip`;
+  return `pingo-export-${now.toISOString().slice(0, 10)}.zip`;
 }
 
 /**

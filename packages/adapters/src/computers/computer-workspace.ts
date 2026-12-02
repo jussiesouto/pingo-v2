@@ -10,13 +10,13 @@ import type {
   StreamedPortableFile,
   WorkspaceDirectoryRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { WorkspaceTooLargeError } from "@rakazo/adapter-kit";
-import type { ComputerMode } from "@rakazo/contracts";
-import { browserProfilePathForScreen } from "@rakazo/core/node/desktop-runtime";
-import { parseScreenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import { WorkspaceTooLargeError } from "@pingo/adapter-kit";
+import type { ComputerMode } from "@pingo/contracts";
+import { browserProfilePathForScreen } from "@pingo/core/node/desktop-runtime";
+import { parseScreenLeaseId } from "@pingo/core/node/screen-lease";
+import type { PrismaClient } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { createStagingDirectory, LocalAgentHomeStore } from "../storage/home.js";
 import {
   shouldSkipPortableWorkspaceFile,

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Pingo v2",
     "slug": "pingo-v2",
-    "scheme": "rakazo",
+    "scheme": "pingo",
     "version": "1.0.22",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
@@ -175,21 +175,21 @@
             "ios": {
               "appExtensions": [
                 {
-                  "targetName": "RakazoWatch",
+                  "targetName": "PingoWatch",
                   "bundleIdentifier": "app.pingoai.v2.mobile.watchkitapp",
                   "entitlements": {
                     "com.apple.security.application-groups": ["group.app.pingoai.v2.mobile"]
                   }
                 },
                 {
-                  "targetName": "RakazoWatchComplications",
+                  "targetName": "PingoWatchComplications",
                   "bundleIdentifier": "app.pingoai.v2.mobile.watchkitapp.complications",
                   "entitlements": {
                     "com.apple.security.application-groups": ["group.app.pingoai.v2.mobile"]
                   }
                 },
                 {
-                  "targetName": "RakazoWidgets",
+                  "targetName": "PingoWidgets",
                   "bundleIdentifier": "app.pingoai.v2.mobile.widgets"
                 },
                 {

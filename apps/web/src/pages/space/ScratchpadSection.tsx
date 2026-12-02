@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ScratchpadItem } from "@rakazo/contracts";
-import { shownOpenWork } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { Button, Checkbox, Input, SectionHeading } from "@rakazo/ui-web";
+import type { ScratchpadItem } from "@pingo/contracts";
+import { shownOpenWork } from "@pingo/core";
+import { writeSaved } from "@pingo/core/query";
+import { Button, Checkbox, Input, SectionHeading } from "@pingo/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Undo2, X } from "lucide-react";
 import { useState } from "react";

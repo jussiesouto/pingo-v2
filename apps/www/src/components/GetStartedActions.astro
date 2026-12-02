@@ -1,7 +1,8 @@
 ---
-import { ANDROID_APP_STORE_URL } from "@rakazo/contracts/client-build";
+
 import type { HomeCopy } from "../i18n/home";
-import { DESKTOP_PLATFORMS, desktopDownloadHref } from "../github";
+import type { DesktopDownloads } from "../github";
+import { desktopDownloadHref } from "../github";
 import {
   APP_URL,
   GITHUB_URL,
@@ -12,17 +13,17 @@ type Props = {
   class: string;
   copy: HomeCopy["hero"];
   /** Omitted where the GitHub link should stay on every platform. */
-  desktop?: boolean;
+  desktopPlatforms?: (keyof DesktopDownloads)[];
   /** PostHog `data-attr` prefix that tells this placement apart from others. */
   placement: string;
   githubLabel?: string;
 };
 
-const { class: className, copy, desktop, placement, githubLabel = copy.viewOnGithub } =
+const { class: className, copy, desktopPlatforms = [], placement, githubLabel = copy.viewOnGithub } =
   Astro.props;
 
 // `data-show` lists the platforms (set on <html> by the HomePage script) that see each action.
-const desktopDownloads = (desktop ? DESKTOP_PLATFORMS : []).map((platform) => ({
+const desktopDownloads = desktopPlatforms.map((platform) => ({
   platform,
   label: copy.download[platform],
   href: desktopDownloadHref(platform),
@@ -36,9 +37,9 @@ const githubPlatforms = ["ios", "android", "web", "mac", "windows", "linux"]
   <a class="button button--primary" href={APP_URL} data-show="mac windows linux web">
     {copy.getStarted}
   </a>
-  <a class="button button--primary" href={IOS_APP_URL} data-show="ios">{copy.download.ios}</a>
-  <a class="button button--primary" href={ANDROID_APP_STORE_URL} data-show="android">
-    {copy.download.android}
+  <a class="button button--primary" href={IOS_APP_URL} data-show="ios">{copy.getStarted}</a>
+  <a class="button button--primary" href={IOS_APP_URL} data-show="android">
+    {copy.getStarted}
   </a>
   {
     desktopDownloads.map((download) => (

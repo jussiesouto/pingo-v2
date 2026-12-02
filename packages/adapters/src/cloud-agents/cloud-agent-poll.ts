@@ -3,10 +3,10 @@ import type {
   BackgroundJobPayloads,
   CloudAgentProvider,
   CloudAgentSnapshot,
-} from "@rakazo/adapter-kit";
-import { CloudAgentRequestRejected, CloudAgentRetryLater } from "@rakazo/adapter-kit";
-import { cloudAgentHttpsUrl, deadlineSignal } from "@rakazo/core";
-import type { CloudAgent, HeldLease } from "@rakazo/db";
+} from "@pingo/adapter-kit";
+import { CloudAgentRequestRejected, CloudAgentRetryLater } from "@pingo/adapter-kit";
+import { cloudAgentHttpsUrl, deadlineSignal } from "@pingo/core";
+import type { CloudAgent, HeldLease } from "@pingo/db";
 import {
   appendEventInTransaction,
   assertLeaseHeld,
@@ -15,8 +15,8 @@ import {
   Prisma,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withLease,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { wakeRun } from "../runs/wakeups/wake-run.js";
 import { cloudAgentWakePrompt } from "../runs/wakeups/wakes.prompt.js";
 import type { CloudAgentDeps } from "./cloud-agent-service.js";

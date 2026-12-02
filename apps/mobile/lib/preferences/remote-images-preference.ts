@@ -1,6 +1,6 @@
-import type { RemoteImagesPreference } from "@rakazo/core";
-import { normalizeRemoteImagesPreference, REMOTE_IMAGES_STORAGE_KEY } from "@rakazo/core";
-import * as SecureStore from "expo-secure-store";
+import type { RemoteImagesPreference } from "@pingo/core";
+import { normalizeRemoteImagesPreference, REMOTE_IMAGES_STORAGE_KEY } from "@pingo/core";
+import * as SecureStore from "../native/secure-storage";
 
 export type { RemoteImagesPreference };
 

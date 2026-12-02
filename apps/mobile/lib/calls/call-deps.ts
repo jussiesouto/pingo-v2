@@ -8,8 +8,8 @@ import {
   reduceThreadSnapshot,
   retryDelayMs,
   speechFromBlocks,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@pingo/core";
+import { bestEffort } from "@pingo/logging/best-effort";
 import type { ApiRequestContext } from "../api/api";
 import { captureApiRequestContext, rpc } from "../api/api";
 import { subscribeThread } from "../api/api-live";

@@ -1,5 +1,5 @@
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@pingo/core/test-async";
+import { deferred } from "@pingo/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { VoiceCallStatus } from "./voice-call-entry";
 import {

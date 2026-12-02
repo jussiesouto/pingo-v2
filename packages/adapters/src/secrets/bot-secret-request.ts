@@ -1,7 +1,7 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { commandVariableName, isPrivateNetworkHost, SecretHttpRequest } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { SecretStore } from "@pingo/adapter-kit";
+import { commandVariableName, isPrivateNetworkHost, SecretHttpRequest } from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 import { combineSignals, redactConnectorPayload } from "../integrations/connector-safety.js";
 import type { RemoteTransportDependencies } from "../mcp/remote-mcp.js";
 import {

@@ -12,7 +12,7 @@ function subscribe(channel) {
   };
 }
 
-contextBridge.exposeInMainWorld("rakazoDesktop", {
+contextBridge.exposeInMainWorld("pingoDesktop", {
   platform: process.platform,
   nativeWindowFrame: process.platform === "win32",
   clipboard: {
@@ -76,7 +76,7 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
       }
     : {}),
   // Main starts the window with this argument where it can install pages as apps.
-  ...(process.argv.includes("--rakazo-page-apps")
+  ...(process.argv.includes("--pingo-page-apps")
     ? {
         pageApps: {
           install: (input) => ipcRenderer.invoke("desktop.pageApps.install", input),

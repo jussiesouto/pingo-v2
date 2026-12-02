@@ -2,14 +2,14 @@
 import type { ReactNode } from "react";
 import { act } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { RakazoDesktop } from "../../lib/platform/desktop";
+import type { PingoDesktop } from "../../lib/platform/desktop";
 import { createQueryRoot } from "../../lib/query/query-root.test-support";
 
 vi.mock("@lingui/react/macro", () => ({
   Trans: ({ children }: { children: ReactNode }) => children,
   useLingui: () => ({ t: (parts: TemplateStringsArray) => parts.join("") }),
 }));
-vi.mock("@rakazo/i18n/app-icon", () => ({ appIconLabel: (icon: string) => icon }));
+vi.mock("@pingo/i18n/app-icon", () => ({ appIconLabel: (icon: string) => icon }));
 vi.mock("../../lib/query/rpc", () => ({
   rpc: {},
   rpcForSpace: () => ({}),
@@ -31,7 +31,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
-  delete window.rakazoDesktop;
+  delete window.pingoDesktop;
   vi.unstubAllGlobals();
 });
 
@@ -41,9 +41,9 @@ function pressed() {
 
 it("goes back to the current icon when the desktop app refuses the change", async () => {
   const set = vi.fn(async () => false);
-  window.rakazoDesktop = {
+  window.pingoDesktop = {
     appIcon: { get: async () => "default", set },
-  } as unknown as RakazoDesktop;
+  } as unknown as PingoDesktop;
   await act(async () => root.render(<AppIconPicker />));
   await vi.waitFor(() => expect(pressed()).toBe("default"));
 

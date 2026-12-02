@@ -4,8 +4,8 @@ import type {
   ModelRoleSettings,
   ModelRoleView,
   SettingsScope,
-} from "@rakazo/contracts";
-import { modelRoleChoiceKey } from "@rakazo/contracts";
+} from "@pingo/contracts";
+import { modelRoleChoiceKey } from "@pingo/contracts";
 
 /** The same model on another connection is another row. */
 export function sameModelRoleChoice(left: ModelRoleChoice, right: ModelRoleChoice): boolean {

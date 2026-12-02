@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import type { AgentRunModel, AgentRuntime, SecretStore } from "@rakazo/adapter-kit";
-import { redactSecrets, savedThinkingLevel } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { findModelCredential, recordUsage } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunModel, AgentRuntime, SecretStore } from "@pingo/adapter-kit";
+import { redactSecrets, savedThinkingLevel } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { findModelCredential, recordUsage } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import {
   approvedModelCreditOffering,
   modelCreditOfferings,

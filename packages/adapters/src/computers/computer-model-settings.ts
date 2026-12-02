@@ -1,9 +1,9 @@
-import type { AgentRunModel } from "@rakazo/adapter-kit";
-import { isModelCredentialRejected } from "@rakazo/adapter-kit";
-import { modelRoleConnectionId } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { appliedModelRole } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunModel } from "@pingo/adapter-kit";
+import { isModelCredentialRejected } from "@pingo/adapter-kit";
+import { modelRoleConnectionId } from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
+import { appliedModelRole } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import {
   PINNED_PROVIDER_NOT_CONNECTED,
   UNKNOWN_PROVIDER_MODEL,

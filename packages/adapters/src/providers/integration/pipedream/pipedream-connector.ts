@@ -6,10 +6,11 @@ import type {
   ConnectorEvent,
   ConnectorTool,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
-import { readResponseWithin } from "@rakazo/core";
-import { isVitestRuntime } from "@rakazo/core/node/test-runtime";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import { readResponseWithin } from "@pingo/core";
+import { storageNamespace } from "@pingo/core/node/storage-namespace";
+import { isVitestRuntime } from "@pingo/core/node/test-runtime";
+import { getLogger } from "@pingo/logging";
 import { catalogToolPrefix } from "../../../approvals/approval-effect.js";
 import { accountIdentityFromResponse } from "../../../integrations/account-identity.js";
 import {
@@ -532,7 +533,8 @@ export class PipedreamConnector implements ManagedConnectorProvider {
 
   /** Pipedream keys connected accounts by this stateless ID; changing it orphans them. */
   private externalUserId(context: AdapterContext): string {
-    return `rkz_${createHmac("sha256", this.config.identitySecret)
+    const prefix = storageNamespace === "pingo" ? "pingo" : "rkz";
+    return `${prefix}_${createHmac("sha256", this.config.identitySecret)
       .update(
         context.organizationId
           ? `organization:${context.organizationId}`

@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { IsolationError } from "@rakazo/db";
+import type { Actor } from "@pingo/contracts";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
+import { IsolationError } from "@pingo/db";
 
 export type BotThreadDeps = {
   prisma: PrismaClient;

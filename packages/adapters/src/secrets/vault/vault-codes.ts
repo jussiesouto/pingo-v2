@@ -1,9 +1,9 @@
 import { createHmac } from "node:crypto";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { runCodeKind, runCodeSpentKind, withTransactionRetry } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@pingo/adapter-kit";
+import { resolveEncryptionKey } from "@pingo/core/node/secrets-guard";
+import type { Prisma, PrismaClient } from "@pingo/db";
+import { runCodeKind, runCodeSpentKind, withTransactionRetry } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { z } from "zod";
 import { NOT_HTTPS_CODE } from "../bot-secret-destination.js";
 import type { BotSecretScope } from "./vault-access.js";

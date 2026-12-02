@@ -1,7 +1,7 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { ACTIVE_RUN_STATUSES, ClientError, canRetryRun } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { JobPublisher } from "@pingo/adapter-kit";
+import type { Actor } from "@pingo/contracts";
+import { ACTIVE_RUN_STATUSES, ClientError, canRetryRun } from "@pingo/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@pingo/db";
 import {
   appendEventInTransaction,
   IsolationError,
@@ -11,7 +11,7 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   touchGroupUpdatedAt,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@pingo/db";
 import * as z from "zod";
 import { assertTeachingSendAllowed } from "../bots/taught-skills.js";
 import type { ThreadTarget } from "./thread-target.js";

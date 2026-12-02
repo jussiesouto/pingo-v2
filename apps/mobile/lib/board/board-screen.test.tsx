@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Ticket } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Ticket } from "@pingo/contracts";
+import { deferred, flush } from "@pingo/core/test-async";
 import type { EffectCallback, ReactNode } from "react";
 import { act, createElement, useEffect } from "react";
 import type { Root } from "react-dom/client";
@@ -19,7 +19,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = "space-1") => ({
     apiBase: "http://api.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-pingo-space-id": spaceId } : {},
   }),
 }));
 vi.mock("../api/session", () => ({ currentSessionGeneration: () => 1 }));

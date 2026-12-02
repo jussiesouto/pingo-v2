@@ -1,5 +1,5 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { humanizeToolName } from "@rakazo/core";
+import type { ConnectorTool } from "@pingo/adapter-kit";
+import { humanizeToolName } from "@pingo/core";
 import { composioOutgoingDraft, composioSessionToolBatch } from "./composio-batch.js";
 
 export function asConnectorTools(input: unknown): ConnectorTool[] {

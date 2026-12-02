@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "../native/secure-storage";
 import { resumeLiveNotifications } from "../notifications/live-notifications";
 import type { PendingSignOut } from "./api";
 import {
@@ -37,7 +37,7 @@ import {
 } from "./session";
 
 /** The Space last used in each organization on this device, by organization id. */
-const ORGANIZATION_SPACES_KEY = "rakazo.org_spaces";
+const ORGANIZATION_SPACES_KEY = "pingo.org_spaces";
 const confirmedSpaceSwitchListeners = new Set<() => void>();
 /** Fires when a selection change to another Space is confirmed durable; a
  * rollback after a failed switch, or selecting the same Space again, does not. */

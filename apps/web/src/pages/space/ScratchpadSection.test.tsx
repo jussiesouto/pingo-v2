@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { ScratchpadItem } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { ScratchpadItem } from "@pingo/contracts";
+import { deferred, flush } from "@pingo/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";

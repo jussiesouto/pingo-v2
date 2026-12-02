@@ -1,14 +1,7 @@
-import type {
-  Bot,
-  BotAvatarSet,
-  LabFeature,
-  Me,
-  Space,
-  SpaceMemoryConfig,
-} from "@rakazo/contracts";
-import { parseLabs } from "@rakazo/contracts";
-import type { connectedAppMarks } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+import type { Bot, BotAvatarSet, LabFeature, Me, Space, SpaceMemoryConfig } from "@pingo/contracts";
+import { parseLabs } from "@pingo/contracts";
+import type { connectedAppMarks } from "@pingo/core";
+import { writeSaved } from "@pingo/core/query";
 import type { RefObject } from "react";
 import { lazyOverlay } from "../../components/ErrorBoundary";
 import { setLabs } from "../../lib/bootstrap";

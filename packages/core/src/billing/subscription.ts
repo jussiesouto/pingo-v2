@@ -1,5 +1,5 @@
-import type { BillingStatus, ByokInterval } from "@rakazo/contracts";
-import { ByokTierSchema } from "@rakazo/contracts";
+import type { BillingStatus, ByokInterval } from "@pingo/contracts";
+import { ByokTierSchema } from "@pingo/contracts";
 
 type ByokTierOffer = NonNullable<BillingStatus["byokTiers"]>[number];
 

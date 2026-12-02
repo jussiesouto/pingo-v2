@@ -1,4 +1,4 @@
-import type { RakazoDesktop, RakazoSetup } from "@rakazo/contracts";
+import type { PingoDesktop, PingoSetup } from "@pingo/contracts";
 import type { PageAppShell } from "../page-apps/app/page-app-shell.js";
 
 /**
@@ -75,7 +75,7 @@ const setupPageSync = <Method extends BridgeMethod>(): IpcChannel<Method> & { sy
 
 const SETUP_NOT_ACTIVE = { ok: false, error: "Setup is not active." };
 
-type Desktop = { [Key in keyof RakazoDesktop]-?: NonNullable<RakazoDesktop[Key]> };
+type Desktop = { [Key in keyof PingoDesktop]-?: NonNullable<PingoDesktop[Key]> };
 
 /**
  * Every channel a page can call, and who may call it. Types come from the bridge contracts the
@@ -120,14 +120,14 @@ export const ipcChannels = {
   "desktop.window.toggleMaximize": ownWindow<Desktop["window"]["toggleMaximize"]>(undefined),
   "desktop.pageApp.message": pageAppShell<PageAppShell["message"]>(null),
   "desktop.pageApp.ready": pageAppShell<PageAppShell["ready"]>(null),
-  "desktop.setup.locale": setupPageSync<() => RakazoSetup["locale"]>(),
-  "desktop.setup.openLink": setupPage<RakazoSetup["openLink"]>(undefined),
-  "desktop.setup.quit": setupPage<RakazoSetup["quit"]>(undefined),
-  "desktop.setup.save": setupPage<RakazoSetup["save"]>(SETUP_NOT_ACTIVE),
-  "desktop.setup.stack.start": setupPage<RakazoSetup["stack"]["start"]>(REJECTS),
-  "desktop.setup.stack.state": setupPage<RakazoSetup["stack"]["state"]>(REJECTS),
-  "desktop.setup.state": setupPage<RakazoSetup["state"]>(REJECTS),
-  "desktop.setup.test": setupPage<RakazoSetup["test"]>(SETUP_NOT_ACTIVE),
+  "desktop.setup.locale": setupPageSync<() => PingoSetup["locale"]>(),
+  "desktop.setup.openLink": setupPage<PingoSetup["openLink"]>(undefined),
+  "desktop.setup.quit": setupPage<PingoSetup["quit"]>(undefined),
+  "desktop.setup.save": setupPage<PingoSetup["save"]>(SETUP_NOT_ACTIVE),
+  "desktop.setup.stack.start": setupPage<PingoSetup["stack"]["start"]>(REJECTS),
+  "desktop.setup.stack.state": setupPage<PingoSetup["stack"]["state"]>(REJECTS),
+  "desktop.setup.state": setupPage<PingoSetup["state"]>(REJECTS),
+  "desktop.setup.test": setupPage<PingoSetup["test"]>(SETUP_NOT_ACTIVE),
 };
 
 export type IpcChannelName = keyof typeof ipcChannels;

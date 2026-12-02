@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="pingo_call_channel">Laufender Anruf</string>
+  <string name="pingo_call_title">Pingo-Anruf</string>
+  <string name="pingo_call_text">Mikrofon ist aktiv</string>
+  <string name="pingo_call_answer">Annehmen</string>
+  <string name="pingo_call_decline">Ablehnen</string>
+</resources>

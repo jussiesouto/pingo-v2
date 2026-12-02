@@ -1,0 +1,9 @@
+{
+  "platforms": ["android", "apple"],
+  "android": {
+    "modules": ["com.pingo.filedrop.PingoFileDropModule"]
+  },
+  "apple": {
+    "modules": ["PingoFileDropModule"]
+  }
+}

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import type { RakazoDesktop, RakazoSetup } from "@rakazo/contracts";
+import type { PingoDesktop, PingoSetup } from "@pingo/contracts";
 import { describe, expect, it, vi } from "vitest";
 
 function runPreload(
@@ -41,7 +41,7 @@ describe("desktop preload bridge", () => {
     "advertises native framing only on Windows (%s)",
     (platform) => {
       const { exposeInMainWorld } = runPreload("preload.cjs", {}, platform);
-      const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+      const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
       expect(bridge.nativeWindowFrame).toBe(platform === "win32");
     },
   );
@@ -50,8 +50,8 @@ describe("desktop preload bridge", () => {
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs");
 
     expect(exposeInMainWorld).toHaveBeenCalledTimes(1);
-    const [globalName, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
-    expect(globalName).toBe("rakazoDesktop");
+    const [globalName, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
+    expect(globalName).toBe("pingoDesktop");
     expect(bridge.platform).toBe("linux");
     expect(Object.keys(bridge).sort()).toEqual([
       "appIcon",
@@ -141,7 +141,7 @@ describe("desktop preload bridge", () => {
     });
     const off = vi.fn();
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs", { on, off });
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
     const browser = bridge.mcpBrowser!;
 
     await browser.clear("clx123abc");
@@ -165,7 +165,7 @@ describe("desktop preload bridge", () => {
     const off = vi.fn();
     const { exposeInMainWorld } = runPreload("preload.cjs", { on, off });
 
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
     const received: unknown[] = [];
     const unsubscribe = bridge.oauth.onCallback((callback) => received.push(callback));
 
@@ -184,7 +184,7 @@ describe("desktop preload bridge", () => {
     });
     const off = vi.fn();
     const { exposeInMainWorld } = runPreload("preload.cjs", { on, off });
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
 
     const opened: string[] = [];
     const unsubscribe = bridge.settings!.onOpen(() => opened.push("settings"));
@@ -204,7 +204,7 @@ describe("desktop preload bridge", () => {
     });
     const off = vi.fn();
     const { exposeInMainWorld } = runPreload("preload.cjs", { on, off });
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
 
     const received: unknown[] = [];
     const unsubscribe = bridge.menu!.onCommand((command) => received.push(command));
@@ -219,19 +219,19 @@ describe("desktop preload bridge", () => {
 
   it.each(["win32", "linux"])("offers system speech only on macOS (%s)", (platform) => {
     const { exposeInMainWorld } = runPreload("preload.cjs", {}, platform);
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
     expect(bridge.speech).toBeUndefined();
   });
 
   it("offers installing pages as apps only to a window main started for it", async () => {
     const plain = runPreload("preload.cjs", {}, "darwin");
-    expect((plain.exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop])[1].pageApps).toBe(
+    expect((plain.exposeInMainWorld.mock.calls[0] as [string, PingoDesktop])[1].pageApps).toBe(
       undefined,
     );
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs", {}, "darwin", [
-      "--rakazo-page-apps",
+      "--pingo-page-apps",
     ]);
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
     await bridge.pageApps!.open("app-1");
     expect(invoke).toHaveBeenCalledWith("desktop.pageApps.open", "app-1");
   });
@@ -243,7 +243,7 @@ describe("desktop preload bridge", () => {
     });
     const off = vi.fn();
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs", { on, off }, "darwin");
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoDesktop];
     const speech = bridge.speech!;
 
     await speech.start("es-CL", 3);
@@ -288,8 +288,8 @@ describe("setup preload bridge", () => {
     const { invoke, on, exposeInMainWorld } = runPreload("setup-preload.cjs");
 
     expect(exposeInMainWorld).toHaveBeenCalledTimes(1);
-    const [globalName, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoSetup];
-    expect(globalName).toBe("rakazoSetup");
+    const [globalName, bridge] = exposeInMainWorld.mock.calls[0] as [string, PingoSetup];
+    expect(globalName).toBe("pingoSetup");
     expect(bridge.platform).toBe("linux");
     expect(Object.keys(bridge).sort()).toEqual([
       "locale",
@@ -333,13 +333,13 @@ describe("setup preload bridge", () => {
     const locale = { lang: "es", dir: "ltr", messages: { Continue: "Continuar" } };
     const sendSync = vi.fn(() => locale);
     const [, bridge] = runPreload("setup-preload.cjs", { sendSync }).exposeInMainWorld.mock
-      .calls[0] as [string, RakazoSetup];
+      .calls[0] as [string, PingoSetup];
     expect(sendSync).toHaveBeenCalledWith("desktop.setup.locale");
     expect(bridge.locale).toEqual(locale);
 
     const [, refused] = runPreload("setup-preload.cjs").exposeInMainWorld.mock.calls[0] as [
       string,
-      RakazoSetup,
+      PingoSetup,
     ];
     expect(refused.locale).toEqual({ lang: "en", dir: "ltr", messages: {} });
   });

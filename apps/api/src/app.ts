@@ -13,7 +13,7 @@ import type {
   SandboxProvider,
   TransactionalEmailProvider,
   WebProvider,
-} from "@rakazo/adapter-kit";
+} from "@pingo/adapter-kit";
 import type {
   ComposioProvider,
   ConnectorRegistry,
@@ -23,7 +23,7 @@ import type {
   RemoteConnectorDependencies,
   RunRuntimeEnv,
   UserDeviceGateway,
-} from "@rakazo/adapters";
+} from "@pingo/adapters";
 import {
   BillingEmulator,
   CodexCatalogCache,
@@ -70,16 +70,16 @@ import {
   userDeviceInternalAddress,
   verifyModelServesAgents,
   withHostComputerScreen,
-} from "@rakazo/adapters";
-import { createAuth, emailCopyAvailable, isBlockedAuthPath } from "@rakazo/auth";
-import type { ModelCredential } from "@rakazo/contracts";
+} from "@pingo/adapters";
+import { createAuth, emailCopyAvailable, isBlockedAuthPath } from "@pingo/auth";
+import type { ModelCredential } from "@pingo/contracts";
 import {
   isLocalhostOrLoopbackIp,
   PLUGIN_SUBMISSIONS_PATH,
   SERVER_BUILD_HEADER,
-} from "@rakazo/contracts";
-import { encryptionKeyWarning } from "@rakazo/core/node/secrets-guard";
-import type { Pool, PrismaClient } from "@rakazo/db";
+} from "@pingo/contracts";
+import { encryptionKeyWarning } from "@pingo/core/node/secrets-guard";
+import type { Pool, PrismaClient } from "@pingo/db";
 import {
   configureProviderTransactionPool,
   createBoardEvents,
@@ -87,17 +87,17 @@ import {
   createPool,
   parsePositiveInteger,
   runAsSystem,
-} from "@rakazo/db";
-import type { Logger } from "@rakazo/logging";
+} from "@pingo/db";
+import type { Logger } from "@pingo/logging";
 import {
   bestEffort,
   createServiceLogger,
   getLogger,
   installLogger,
   SERVICE_NAMES,
-} from "@rakazo/logging";
-import { requestLogging } from "@rakazo/logging/hono";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@pingo/logging";
+import { requestLogging } from "@pingo/logging/hono";
+import { MarkdownMemoryStore } from "@pingo/memory";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { finishStalledOrganizationDeletions } from "./account/account-deletion.js";
@@ -256,7 +256,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     ? { prisma: prismaOverride, pool: undefined }
     : createDb(env.databaseUrl, {
         poolMax,
-        applicationName: "rakazo-api",
+        applicationName: "pingo-api",
         keyProvider: contentKeyProviderFromEnv(),
         encryptContent: env.contentEncryption,
       });
@@ -292,7 +292,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
   if (!inMemoryJobs && !created.pool) {
     ownedJobPool = createPool(env.databaseUrl, {
       poolMax: parsePositiveInteger(process.env.DB_POOL_MAX, 4),
-      applicationName: "rakazo-api-jobs",
+      applicationName: "pingo-api-jobs",
     });
   }
   const jobPool = created.pool ?? ownedJobPool;
@@ -758,7 +758,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
         return isTrustedOrigin(origin, env) ? origin : "";
       },
       credentials: true,
-      exposeHeaders: [SERVER_BUILD_HEADER, "x-voice-id"],
+      exposeHeaders: [SERVER_BUILD_HEADER, "x-rakazo-build", "x-voice-id"],
     }),
   );
   const { readSession, sendRenewedCookies, requestSession, sessionActor } = requestSessions({
@@ -851,7 +851,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
       devices: userDevices,
       forwardSecret: userDeviceSecret,
       pairingSecret: createHmac("sha256", env.encryptionKey)
-        .update("rakazo:user-device-pair:v1")
+        .update("pingo:user-device-pair:v1")
         .digest("hex"),
       session: async (request) => {
         const found = await readSession(request);

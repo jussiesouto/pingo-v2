@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { McpOAuthBroker, McpOAuthSummary, McpStdioPolicy } from "@rakazo/adapters";
+import type { McpOAuthBroker, McpOAuthSummary, McpStdioPolicy } from "@pingo/adapters";
 import {
   assertNoMcpEndpointCredential,
   assertSafeRemoteUrl,
@@ -8,23 +8,23 @@ import {
   mcpStdioRefusal,
   recordMcpServerHealth,
   removeMcpServerInTransaction,
-} from "@rakazo/adapters";
-import type { Actor, McpServer, McpServerConfigInput } from "@rakazo/contracts";
+} from "@pingo/adapters";
+import type { Actor, McpServer, McpServerConfigInput } from "@pingo/contracts";
 import {
   ConnectionSetupError,
   MCP_SERVER_IN_ORGANIZATION,
   mcpOAuthEnvReferences,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { McpServer as McpServerRow, Prisma } from "@rakazo/db";
+} from "@pingo/contracts";
+import { ClientError } from "@pingo/core";
+import type { McpServer as McpServerRow, Prisma } from "@pingo/db";
 import {
   assertNameFreeWhereAvailable,
   managedOrganizationId,
   organizationServerAt,
   serverSecretIn,
   spaceAvailability,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { isAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";

@@ -9,9 +9,9 @@ import type {
   VoiceTranscribeRequest,
   VoiceUsage,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+} from "@pingo/adapter-kit";
+import { VoiceAccountError } from "@pingo/adapter-kit";
+import { deadlineSignal } from "@pingo/core";
 import {
   readVoiceAudio,
   readVoiceJson,

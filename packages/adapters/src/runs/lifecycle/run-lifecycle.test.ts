@@ -4,16 +4,16 @@ import {
   SandboxDiskTooLargeError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
+} from "@pingo/adapter-kit";
 import {
   COMPUTER_DAMAGED_ERROR,
   COMPUTER_RECOVERY_REQUIRED_ERROR,
   COMPUTER_START_FAILED_ERROR,
-} from "@rakazo/contracts";
-import { normalizeRunError } from "@rakazo/core";
-import { databaseOutage } from "@rakazo/db";
-import type { TestSink } from "@rakazo/logging";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@pingo/contracts";
+import { normalizeRunError } from "@pingo/core";
+import { databaseOutage } from "@pingo/db";
+import type { TestSink } from "@pingo/logging";
+import { createLogger, createTestSink, installLogger } from "@pingo/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ComputerBusyError,

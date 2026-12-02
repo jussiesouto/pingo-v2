@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { mcpServerConnection } from "@rakazo/contracts";
-import type { McpServerAccess } from "@rakazo/core";
-import { mcpHeaderEditValid, sameMcpServerAccess } from "@rakazo/core";
-import { mcpServerStatusLabel } from "@rakazo/i18n/plugin-catalog";
+import { mcpServerConnection } from "@pingo/contracts";
+import type { McpServerAccess } from "@pingo/core";
+import { mcpHeaderEditValid, sameMcpServerAccess } from "@pingo/core";
+import { mcpServerStatusLabel } from "@pingo/i18n/plugin-catalog";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from "react-native";

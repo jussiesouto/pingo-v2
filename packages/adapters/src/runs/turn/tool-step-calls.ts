@@ -1,9 +1,9 @@
-import type { AgentRunRequest, AgentToolCompletion } from "@rakazo/adapter-kit";
-import type { ToolStepCall } from "@rakazo/contracts";
-import { storedImageMimeType } from "@rakazo/contracts";
-import { redactSecrets } from "@rakazo/core";
-import { isForeignKeyViolation } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { AgentRunRequest, AgentToolCompletion } from "@pingo/adapter-kit";
+import type { ToolStepCall } from "@pingo/contracts";
+import { storedImageMimeType } from "@pingo/contracts";
+import { redactSecrets } from "@pingo/core";
+import { isForeignKeyViolation } from "@pingo/db";
+import { bestEffort, getLogger } from "@pingo/logging";
 import { redactToolArgsForReview } from "../../approvals/auto-review.js";
 import { sanitizeConnectorError } from "../../integrations/connector-safety.js";
 import { PICTURE_READING_TOOLS } from "../../media/tool-result-image.js";

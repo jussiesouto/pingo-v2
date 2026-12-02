@@ -7,8 +7,8 @@ import type {
   VoiceProvider,
   VoiceSynthesizeRequest,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+} from "@pingo/adapter-kit";
+import { deadlineSignal } from "@pingo/core";
 import {
   readVoiceAudio,
   readVoiceJson,

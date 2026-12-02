@@ -9,8 +9,10 @@ for tool in age pg_restore sha256sum tar; do
 done
 
 (cd "${SNAPSHOT}" && sha256sum --check --quiet SHA256SUMS)
+dump="$SNAPSHOT/pingo.dump.age"
+if [[ ! -f "$dump" && -f "$SNAPSHOT/rakazo.dump.age" ]]; then dump="$SNAPSHOT/rakazo.dump.age"; fi
 # Read each stream to its end so age authenticates every chunk.
-age --decrypt -i "${IDENTITY}" "${SNAPSHOT}/rakazo.dump.age" \
+age --decrypt -i "${IDENTITY}" "$dump" \
   | { pg_restore --list >/dev/null && cat >/dev/null; }
 age --decrypt -i "${IDENTITY}" "${SNAPSHOT}/appdata.tgz.age" \
   | { tar -tzf - >/dev/null && cat >/dev/null; }

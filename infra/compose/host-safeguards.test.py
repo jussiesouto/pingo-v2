@@ -25,6 +25,49 @@ alerts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(alerts)
 
 
+names_spec = importlib.util.spec_from_file_location("migrate_names", ROOT / "migrate-names.py")
+names = importlib.util.module_from_spec(names_spec)
+names_spec.loader.exec_module(names)
+
+
+class NamespaceUpgradeTest(unittest.TestCase):
+    def test_existing_settings_preserve_resources_and_rename_only_expansions(self):
+        old = (
+            "RAKAZO_ORIGIN=example.test\n"
+            'REF="https://${RAKAZO_ORIGIN}/\n$RAKAZO_ORIGIN"\n'
+            "LITERAL='a#$RAKAZO_ORIGIN'\n"
+            "ESCAPE=$$RAKAZO_ORIGIN # $RAKAZO_ORIGIN\n"
+            "POSTGRES_USER=previous_user\n"
+        )
+        new = names.migrate(old, "previous-project")
+        self.assertIn('REF="https://${PINGO_ORIGIN}/\n$PINGO_ORIGIN"', new)
+        self.assertIn("LITERAL='a#$RAKAZO_ORIGIN'\n", new)
+        self.assertIn("ESCAPE=$$RAKAZO_ORIGIN # $RAKAZO_ORIGIN", new)
+        self.assertIn("POSTGRES_USER=previous_user\n", new)
+        self.assertIn("POSTGRES_DB=rakazo\n", new)
+        self.assertIn("COMPOSE_PROJECT_NAME=previous-project\n", new)
+        self.assertIn("PINGO_STORAGE_NAMESPACE=rakazo\n", new)
+        self.assertEqual(new, names.migrate(new, "previous-project"))
+
+    def test_explicit_migration_of_minimal_environment_retains_named_volumes(self):
+        new = names.migrate("POSTGRES_PASSWORD='sample'\r\n", "my-stack")
+        self.assertIn("COMPOSE_PROJECT_NAME=my-stack\r\n", new)
+        self.assertIn("POSTGRES_USER=rakazo\r\n", new)
+
+    def test_conflict_leaves_file_intact_and_reports_only_setting_names(self):
+        with tempfile.TemporaryDirectory() as root:
+            env_file = Path(root) / ".env"
+            original = b"RAKAZO_TEST=old-example\nPINGO_TEST=new-example\n"
+            env_file.write_bytes(original)
+            run = subprocess.run(
+                ["python3", str(ROOT / "migrate-names.py"), str(env_file), "--compose-project", "old"],
+                capture_output=True, check=False,
+            )
+            self.assertNotEqual(run.returncode, 0)
+            self.assertNotIn(b"old-example", run.stderr)
+            self.assertEqual(env_file.read_bytes(), original)
+
+
 service_spec = importlib.util.spec_from_file_location("service_health", ROOT / "check-services.py")
 service_health = importlib.util.module_from_spec(service_spec)
 service_spec.loader.exec_module(service_health)
@@ -403,7 +446,7 @@ class AlertTests(unittest.TestCase):
             ):
                 alerts.notify("disk", "Low space", root / "absent.json", root / "state")
                 alerts.notify("disk", "Low space", root / "absent.json", root / "state")
-                self.assertEqual(output.getvalue().count("Rakazo alert: Low space"), 1)
+                self.assertEqual(output.getvalue().count("Pingo alert: Low space"), 1)
                 send.assert_not_called()
 
     def test_concurrent_calls_deliver_once(self):
@@ -488,7 +531,7 @@ class FirewallTests(unittest.TestCase):
         source = (ROOT / "firewall-change.sh").read_text()
         source = source.replace('[[ "${EUID}" == 0 ]]', "true")
         source = source.replace(
-            "STATE=/var/lib/rakazo/firewall-change", "STATE=" + str(self.state)
+            "STATE=/var/lib/pingo/firewall-change", "STATE=" + str(self.state)
         )
         source = source.replace("df -Pk /etc/ufw", "df -Pk " + str(self.etc / "ufw"))
         source = source.replace("-C /etc", "-C " + str(self.etc))
@@ -666,7 +709,7 @@ class HostCheckTests(unittest.TestCase):
             source = source.replace("/var/backups", str(backups))
             source = source.replace("/etc/ufw/user.rules", str(rules))
             audit_env = root / "audit-ship.env"
-            source = source.replace("/etc/rakazo/audit-ship.env", str(audit_env))
+            source = source.replace("/etc/pingo/audit-ship.env", str(audit_env))
             source = source.replace("/usr/sbin/sshd", str(bin_dir / "sshd"))
             reboot_required = root / "reboot-required"
             source = source.replace("/run/reboot-required", str(reboot_required))
@@ -683,7 +726,7 @@ class HostCheckTests(unittest.TestCase):
             meminfo.write_text(healthy_memory)
             source = source.replace("/proc/meminfo", str(meminfo))
             source = source.replace(
-                "/usr/local/sbin/rakazo-host-alert", str(bin_dir / "alert")
+                "/usr/local/sbin/pingo-host-alert", str(bin_dir / "alert")
             )
             script = root / "check.sh"
             script.write_text(source)
@@ -698,8 +741,8 @@ class HostCheckTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("No verified backup completed", alert_log.read_text())
             self.assertNotIn("SSH allow rule is missing", alert_log.read_text())
-            (backups / "rakazo" / "20261020T000000Z").mkdir(parents=True)
-            (backups / "rakazo" / "20261020T000000Z" / "SHA256SUMS").write_text(
+            (backups / "pingo" / "20261020T000000Z").mkdir(parents=True)
+            (backups / "pingo" / "20261020T000000Z" / "SHA256SUMS").write_text(
                 "verified"
             )
             result = subprocess.run(
@@ -707,7 +750,7 @@ class HostCheckTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             # A plaintext latest snapshot alerts until it is encrypted or explicitly allowed.
-            plaintext = backups / "rakazo" / "20261020T000000Z" / "rakazo.dump"
+            plaintext = backups / "pingo" / "20261020T000000Z" / "pingo.dump"
             plaintext.write_text("dump")
             result = subprocess.run(
                 ["bash", str(script)], env=env, capture_output=True, text=True
@@ -716,7 +759,7 @@ class HostCheckTests(unittest.TestCase):
             self.assertIn("latest backup is not encrypted", alert_log.read_text())
             result = subprocess.run(
                 ["bash", str(script)],
-                env={**env, "RAKAZO_BACKUP_ALLOW_PLAINTEXT": "1"},
+                env={**env, "PINGO_BACKUP_ALLOW_PLAINTEXT": "1"},
                 capture_output=True,
                 text=True,
             )
@@ -809,7 +852,7 @@ class HostCheckTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             result = subprocess.run(
                 ["bash", str(script)],
-                env={**env, "RAKAZO_BACKUP_REQUIRE_VOLUME": "1"},
+                env={**env, "PINGO_BACKUP_REQUIRE_VOLUME": "1"},
                 capture_output=True,
                 text=True,
             )
@@ -818,7 +861,7 @@ class HostCheckTests(unittest.TestCase):
                 "Backup volume is not mounted separately", alert_log.read_text()
             )
             # A configured audit sink alerts while its shipper is not running.
-            audit_env.write_text("RAKAZO_AUDIT_SINK_URL=https://ingest.example.com/v1\n")
+            audit_env.write_text("PINGO_AUDIT_SINK_URL=https://ingest.example.com/v1\n")
             result = subprocess.run(
                 ["bash", str(script)], env=env, capture_output=True, text=True
             )

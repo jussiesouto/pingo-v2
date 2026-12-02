@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerMode, ThinkingLevel } from "@rakazo/contracts";
+import type { ComputerMode, ThinkingLevel } from "@pingo/contracts";
 import {
   BOT_COMPUTER_MODES,
   BOT_DESCRIPTION_MAX_LENGTH,
   BUILTIN_TOOL_NAMES,
-} from "@rakazo/contracts";
-import type { ChatModelChoice } from "@rakazo/core";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
-import { Button, OptionSelect, SectionHeading, Switch, Textarea, Toggle } from "@rakazo/ui-web";
+} from "@pingo/contracts";
+import type { ChatModelChoice } from "@pingo/core";
+import { thinkingLevelLabel } from "@pingo/i18n/thinking-level";
+import { Button, OptionSelect, SectionHeading, Switch, Textarea, Toggle } from "@pingo/ui-web";
 import { X } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import { ChatModelPicker } from "../chat/chat-model-picker";

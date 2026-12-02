@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
-import { routineWakeupJob } from "@rakazo/adapter-kit";
-import type { OwnerComputerRefusal } from "@rakazo/adapters";
+import { routineWakeupJob } from "@pingo/adapter-kit";
+import type { OwnerComputerRefusal } from "@pingo/adapters";
 import {
   botEventRoutines,
   firstWatchCheck,
@@ -11,9 +11,9 @@ import {
   routineComputerFingerprint,
   routineGroupThreadId,
   routineRunModelPin,
-} from "@rakazo/adapters";
-import type { Actor, CreateRoutineInput, Routine } from "@rakazo/contracts";
-import { canonicalPiProviderId, RoutineEmailSendersSchema } from "@rakazo/contracts";
+} from "@pingo/adapters";
+import type { Actor, CreateRoutineInput, Routine } from "@pingo/contracts";
+import { canonicalPiProviderId, RoutineEmailSendersSchema } from "@pingo/contracts";
 import {
   ClientError,
   displayName,
@@ -21,9 +21,9 @@ import {
   isOneShotRoutineCrons,
   nextCronDateAcrossStrict,
   routineScheduleDelayed,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { IsolationError } from "@rakazo/db";
+} from "@pingo/core";
+import type { Prisma, PrismaClient } from "@pingo/db";
+import { IsolationError } from "@pingo/db";
 import type { RouterDeps } from "../router.js";
 import type { RouterContext } from "../routes/context.js";
 

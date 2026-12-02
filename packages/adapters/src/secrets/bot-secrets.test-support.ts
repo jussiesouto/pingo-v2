@@ -1,5 +1,5 @@
-import type { PrismaClient } from "@rakazo/db";
-import { installAuditEventStore } from "@rakazo/db";
+import type { PrismaClient } from "@pingo/db";
+import { installAuditEventStore } from "@pingo/db";
 import { vi } from "vitest";
 
 /**

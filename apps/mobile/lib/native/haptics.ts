@@ -1,8 +1,8 @@
 import * as Haptics from "expo-haptics";
-import * as SecureStore from "expo-secure-store";
 import { AppState, Platform } from "react-native";
+import * as SecureStore from "./secure-storage";
 
-const STORAGE_KEY = "rakazo.haptics";
+const STORAGE_KEY = "pingo.haptics";
 let enabled = true;
 let loaded = false;
 let changedLocally = false;

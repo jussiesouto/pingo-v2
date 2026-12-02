@@ -14,14 +14,14 @@ import {
   FakeSandboxProvider,
   UserDevices,
   userDeviceForwardSecret,
-} from "@rakazo/adapters";
-import { startUserDeviceClient } from "@rakazo/adapters/user-device-client";
-import type { AppHandles } from "@rakazo/api/app";
-import { createApp } from "@rakazo/api/app";
-import type { UserDevicePairResponse } from "@rakazo/contracts/user-devices";
-import { USER_DEVICE_PAIR_PATH } from "@rakazo/contracts/user-devices";
-import { withAbort } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
+} from "@pingo/adapters";
+import { startUserDeviceClient } from "@pingo/adapters/user-device-client";
+import type { AppHandles } from "@pingo/api/app";
+import { createApp } from "@pingo/api/app";
+import type { UserDevicePairResponse } from "@pingo/contracts/user-devices";
+import { USER_DEVICE_PAIR_PATH } from "@pingo/contracts/user-devices";
+import { withAbort } from "@pingo/core";
+import { deferred } from "@pingo/core/test-async";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { sessionCookieHeader } from "../index.js";
 
@@ -36,7 +36,7 @@ describe.skipIf(!databaseUrl)("the socket-owning API's private desktop transport
   let desktop: ReturnType<typeof startUserDeviceClient> | undefined;
 
   beforeAll(async () => {
-    dataDir = await mkdtemp(join(tmpdir(), "rakazo-desktop-forward-"));
+    dataDir = await mkdtemp(join(tmpdir(), "pingo-desktop-forward-"));
     // Bind first: the same ephemeral address must be advertised in PostgreSQL and used by HTTP and WS.
     server = serve({
       hostname: "127.0.0.1",

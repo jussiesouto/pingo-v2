@@ -1,12 +1,12 @@
-import type { ByokTier } from "@rakazo/contracts";
+import type { ByokTier } from "@pingo/contracts";
 import {
   BYOK_TIERS,
   byokTierPriceCents,
   MODEL_CREDIT_AMOUNTS,
   TRIAL_DAYS,
   TRIAL_SANDBOX_ALLOWANCE_CENTS,
-} from "@rakazo/contracts";
-import { APP_URL, SELF_HOST_GUIDE_PATH } from "./site";
+} from "@pingo/contracts";
+import { APP_URL, SELF_HOST_GUIDE_PATH, SITE_URL } from "./site";
 
 function dollars(cents: number) {
   const rounded = Math.round(cents);
@@ -21,6 +21,7 @@ const STANDARD = BYOK_TIERS.standard;
 const STANDARD_ANNUAL_CENTS = byokTierPriceCents("standard", "year");
 
 function trialHref(tier: ByokTier) {
+  if (!process.env.PUBLIC_APP_URL?.trim()) return APP_URL;
   return `${APP_URL}/app?${new URLSearchParams({ plans: tier, interval: "month" })}`;
 }
 
@@ -102,7 +103,7 @@ export const PRICING_PLANS: PricingPlan[] = [SELF_HOSTED_PLAN, OWN_MODEL_PLAN];
 
 /** The less common hosted option, shown below the main plans. */
 export const CREDITS_PLAN: PricingPlan = {
-  name: "Rakazo credits",
+  name: "Pingo credits",
   price: CREDITS_PRICE,
   note: "Model usage with no markup, plus computer hours",
   features: [
@@ -167,13 +168,13 @@ export const PRICING_COMPARISON = {
     })),
     { name: CREDITS_PLAN.name, price: CREDITS_PRICE, action: CREDITS_PLAN.action },
   ],
-  /** Most important first: what sets Rakazo apart, then the limits. */
+  /** Most important first: what sets Pingo apart, then the limits. */
   rows: [
     {
       feature: "Any model",
       cells: [
         ...included(true).slice(1),
-        { label: "Our catalog", detail: "Credits cover the models Rakazo offers" },
+        { label: "Our catalog", detail: "Credits cover the models Pingo offers" },
       ],
     },
     {
@@ -252,10 +253,10 @@ ${plan.price}${plan.note ? ` (${plan.note})` : ""}
 
 ${plan.features.map((feature) => `- ${feature}`).join("\n")}
 
-[${plan.action.label}](${new URL(plan.action.href, "https://rakazo.com").href})`;
+[${plan.action.label}](${new URL(plan.action.href, SITE_URL).href})`;
 }
 
-export const PRICING_MARKDOWN = `# Rakazo pricing
+export const PRICING_MARKDOWN = `# Pingo pricing
 
 ${[...PRICING_PLANS, CREDITS_PLAN].map(planMarkdown).join("\n\n")}
 

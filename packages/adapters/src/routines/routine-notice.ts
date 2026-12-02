@@ -1,11 +1,11 @@
-import type { RoutineEventChange } from "@rakazo/contracts";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { RoutineEventChange } from "@pingo/contracts";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 import { stableStringify } from "./routine-watch.js";
 
 export type RoutineNoticeDeps = { prisma: PrismaClient; events: Pick<ThreadEvents, "notify"> };

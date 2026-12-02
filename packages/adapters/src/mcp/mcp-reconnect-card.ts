@@ -1,13 +1,13 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { McpTransportSchema } from "@rakazo/contracts";
-import type { McpServer, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { MessageBlock } from "@pingo/contracts";
+import { McpTransportSchema } from "@pingo/contracts";
+import type { McpServer, PrismaClient, ThreadEvents } from "@pingo/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   readMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 import { McpReauthorizationRequiredError } from "./mcp-oauth.js";
 
 const RECENT_MESSAGES = 50;

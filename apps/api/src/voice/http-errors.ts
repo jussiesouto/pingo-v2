@@ -1,12 +1,12 @@
 import { ORPCError } from "@orpc/server";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { NoVoiceConfigured, VoiceProviderRefusedError } from "@rakazo/adapters";
-import type { VoiceAccountErrorCode } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { IsolationError } from "@rakazo/db";
-import { getLogContext, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+import { VoiceAccountError } from "@pingo/adapter-kit";
+import { NoVoiceConfigured, VoiceProviderRefusedError } from "@pingo/adapters";
+import type { VoiceAccountErrorCode } from "@pingo/contracts";
+import { ConnectionSetupError } from "@pingo/contracts";
+import { ClientError } from "@pingo/core";
+import { IsolationError } from "@pingo/db";
+import { getLogContext, getLogger } from "@pingo/logging";
+import { markExpectedFailure } from "@pingo/logging/hono";
 import type { Context } from "hono";
 import { clientErrorStatus } from "../client-error-status.js";
 

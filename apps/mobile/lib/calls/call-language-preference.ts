@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { callAutoLanguagePreference } from "@rakazo/core";
-import * as SecureStore from "expo-secure-store";
+import { callAutoLanguagePreference } from "@pingo/core";
+import * as SecureStore from "../native/secure-storage";
 
 export async function loadCallAutoLanguage(): Promise<boolean> {
   const { key, parse } = callAutoLanguagePreference;

@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { memberName, resolvePersonaColorDef, speechFromBlocks } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { memberName, resolvePersonaColorDef, speechFromBlocks } from "@pingo/core";
+import { bestEffort } from "@pingo/logging/best-effort";
 import { useNavigation, useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";

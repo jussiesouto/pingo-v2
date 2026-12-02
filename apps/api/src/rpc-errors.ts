@@ -8,13 +8,13 @@ import {
   SandboxUnavailableError,
   SandboxUnresponsiveError,
   VoiceAccountError,
-} from "@rakazo/adapter-kit";
-import { ComputerRecoveryRequiredError } from "@rakazo/adapters";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { databaseOutage, IsolationError, ProviderTransactionBusyError } from "@rakazo/db";
-import { enrichLogContext, getLogContext, getLogger, wasReportedError } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@pingo/adapter-kit";
+import { ComputerRecoveryRequiredError } from "@pingo/adapters";
+import { ConnectionSetupError } from "@pingo/contracts";
+import { ClientError } from "@pingo/core";
+import { databaseOutage, IsolationError, ProviderTransactionBusyError } from "@pingo/db";
+import { enrichLogContext, getLogContext, getLogger, wasReportedError } from "@pingo/logging";
+import { markExpectedFailure } from "@pingo/logging/hono";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { clientErrorStatus } from "./client-error-status.js";

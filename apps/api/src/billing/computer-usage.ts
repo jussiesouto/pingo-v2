@@ -1,20 +1,20 @@
-import type { SandboxProvider } from "@rakazo/adapter-kit";
+import type { SandboxProvider } from "@pingo/adapter-kit";
 import {
   sandboxDisplayedHourMicros,
   sandboxHourlyCostMicros,
   sandboxKindsWhere,
-} from "@rakazo/adapters";
-import type { CloudComputers, ComputerSize } from "@rakazo/contracts";
-import { ComputerSizeSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@pingo/adapters";
+import type { CloudComputers, ComputerSize } from "@pingo/contracts";
+import { ComputerSizeSchema } from "@pingo/contracts";
+import { ClientError } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
 import {
   allowedComputerSizes,
   COMPUTER_SIZE_PLAN_SELECT,
   effectiveComputerSize,
   sandboxAllowancePlan,
   sandboxRunHoursByComputer,
-} from "@rakazo/db";
+} from "@pingo/db";
 
 const sizedKinds = () => sandboxKindsWhere((capabilities) => capabilities.sizedUsage === true);
 

@@ -1,5 +1,5 @@
 (() => {
-  const bridge = window.rakazoSetup;
+  const bridge = window.pingoSetup;
   document.documentElement.dataset.platform = bridge?.platform ?? "browser";
   const lang = bridge?.locale?.lang ?? "en";
   const messages = bridge?.locale?.messages ?? {};
@@ -530,6 +530,10 @@
       if (state === null) throw new Error("Setup is not active");
       defaultLocalUrl = state.defaultLocalUrl;
       cloudUrl = state.cloudUrl;
+      const cloudChoice = document.getElementById("mode-cloud");
+      cloudChoice.closest("label").hidden = !cloudUrl;
+      cloudChoice.disabled = !cloudUrl;
+      if (cloudUrl && !state.saved) cloudChoice.checked = true;
       if (state.saved !== null) {
         const savedCloud = state.saved.mode === "existing" && state.saved.serverUrl === cloudUrl;
         const mode = savedCloud ? "cloud" : state.saved.mode;

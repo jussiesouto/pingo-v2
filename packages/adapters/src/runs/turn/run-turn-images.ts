@@ -1,11 +1,11 @@
-import type { AgentRunRequest, AgentSteeringMessage } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { AgentRunRequest, AgentSteeringMessage } from "@pingo/adapter-kit";
+import type { MessageBlock } from "@pingo/contracts";
 import {
   ATTACHMENT_MAX_BYTES,
   isAttachmentImageMimeType,
   storedImageMimeType,
-} from "@rakazo/contracts";
-import { blocksToAgentHistoryText } from "@rakazo/core";
+} from "@pingo/contracts";
+import { blocksToAgentHistoryText } from "@pingo/core";
 import { MODEL_IMAGE_MAX_RAW_BYTES, prepareImageForModel } from "../../media/tool-result-image.js";
 import { listCurrentTurnFiles } from "../../storage/thread-artifacts.js";
 import { currentTurnFilesInstruction } from "../../storage/thread-artifacts.prompt.js";

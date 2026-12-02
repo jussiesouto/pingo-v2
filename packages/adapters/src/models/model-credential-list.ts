@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { Actor, ModelCredential } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { comparePreferenceOrder, newestModelCredentialOrder } from "@rakazo/db";
+import type { SecretStore } from "@pingo/adapter-kit";
+import { SecretStoreUnavailableError } from "@pingo/adapter-kit";
+import type { Actor, ModelCredential } from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
+import { comparePreferenceOrder, newestModelCredentialOrder } from "@pingo/db";
 import { modelCredentialDto } from "./model-connect.js";
 import { modelProviderAllowed, modelProviderAllowlist } from "./model-provider-allowlist.js";
 import { resolveMemberMainModel } from "./model-roles.js";

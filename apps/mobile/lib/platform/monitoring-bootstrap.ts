@@ -1,6 +1,6 @@
-import * as SecureStore from "expo-secure-store";
 import { AppState } from "react-native";
 import { API_BASE_STORAGE_KEY, DEFAULT_API } from "../api/server-config";
+import * as SecureStore from "../native/secure-storage";
 import { configureMobileMonitoring, reportMobileError, resetMobileMonitoring } from "./monitoring";
 
 /** Independent of React: even an initial render failure must reach the collector. */

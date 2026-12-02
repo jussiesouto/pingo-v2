@@ -5,10 +5,10 @@ import {
   MAX_SKILL_FILES_BYTES,
   renameSkillInRoutines,
   signalRenamedRoutines,
-} from "@rakazo/adapters";
-import type { Actor, AgentSkill, AgentSkillSource } from "@rakazo/contracts";
-import { UpdateAgentSkillInput } from "@rakazo/contracts";
-import type { SkillSource } from "@rakazo/core";
+} from "@pingo/adapters";
+import type { Actor, AgentSkill, AgentSkillSource } from "@pingo/contracts";
+import { UpdateAgentSkillInput } from "@pingo/contracts";
+import type { SkillSource } from "@pingo/core";
 import {
   buildSkillMd,
   ClientError,
@@ -16,8 +16,8 @@ import {
   isSkillReadOnly,
   mergeBuiltinSkills,
   parseSkillMd,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@pingo/core";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -34,7 +34,7 @@ import {
   spaceAvailability,
   TransactionConflictError,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { z } from "zod";
 import { userAddedAvailability } from "../spaces/name-claims.js";
 import { signalOrganizationCapabilities } from "../spaces/organization-capabilities.js";

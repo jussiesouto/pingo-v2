@@ -1,9 +1,9 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
-import { GROK_BOT_EXPORT_MAX_LENGTH, GROK_BOT_EXPORT_PATH } from "@rakazo/contracts";
-import type { GrokBot } from "@rakazo/core";
-import { AGENT_IMPORT_NOT_FOUND, grokBotExportJson, newClientId } from "@rakazo/core";
-import { Button, Checkbox, Label } from "@rakazo/ui-web";
+import type { Bot } from "@pingo/contracts";
+import { GROK_BOT_EXPORT_MAX_LENGTH, GROK_BOT_EXPORT_PATH } from "@pingo/contracts";
+import type { GrokBot } from "@pingo/core";
+import { AGENT_IMPORT_NOT_FOUND, grokBotExportJson, newClientId } from "@pingo/core";
+import { Button, Checkbox, Label } from "@pingo/ui-web";
 import { Check, ChevronRight } from "lucide-react";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import { useMemo } from "react";

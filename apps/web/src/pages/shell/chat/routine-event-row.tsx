@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { MessageBlock } from "@rakazo/contracts";
-import { isIdentityConfirmationRequired } from "@rakazo/contracts";
-import { Button } from "@rakazo/ui-web";
+import { useTimeout } from "@pingo/chat-ui/hooks";
+import type { MessageBlock } from "@pingo/contracts";
+import { isIdentityConfirmationRequired } from "@pingo/contracts";
+import { Button } from "@pingo/ui-web";
 import { KeyRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";

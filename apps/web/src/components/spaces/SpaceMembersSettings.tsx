@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { SpaceMember } from "@rakazo/contracts";
-import { accountDisplay, spaceInvitee } from "@rakazo/core";
+import type { SpaceMember } from "@pingo/contracts";
+import { accountDisplay, spaceInvitee } from "@pingo/core";
 import {
   Badge,
   Button,
@@ -15,7 +15,7 @@ import {
   InputGroupButton,
   InputGroupInput,
   toast,
-} from "@rakazo/ui-web";
+} from "@pingo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Copy, Link, LogOut, Mail, MoreHorizontal, UserPlus } from "lucide-react";
 import { useRef, useState } from "react";

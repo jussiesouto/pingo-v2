@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import type { OrganizationModelConnectInput } from "@rakazo/contracts";
+import type { OrganizationModelConnectInput } from "@pingo/contracts";
 import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   OrganizationModelConnectInputSchema,
   organizationModelProviders,
-} from "@rakazo/contracts";
+} from "@pingo/contracts";
 import { useState } from "react";
 import { Alert, Text, TextInput, View } from "react-native";
 import { errorText } from "../../lib/api/user-error";

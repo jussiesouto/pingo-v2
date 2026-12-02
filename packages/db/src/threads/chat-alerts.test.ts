@@ -1,5 +1,5 @@
-import type { ChatAlert } from "@rakazo/contracts";
-import { flush } from "@rakazo/core/test-async";
+import type { ChatAlert } from "@pingo/contracts";
+import { flush } from "@pingo/core/test-async";
 import { describe, expect, it } from "vitest";
 import { createChatAlerts } from "./chat-alerts.js";
 

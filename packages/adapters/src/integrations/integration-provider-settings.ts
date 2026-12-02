@@ -3,11 +3,11 @@ import type {
   ConnectorCall,
   ManagedConnectorProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { IntegrationProviderConfig as SubmittedConfig } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import type { IntegrationProviderConfig as SubmittedConfig } from "@pingo/contracts";
+import { ClientError } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import * as z from "zod";
 import {
   ComposioConnector,

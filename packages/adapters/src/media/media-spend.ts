@@ -1,5 +1,5 @@
-import type { MediaModelRole } from "@rakazo/contracts";
-import type { Prisma } from "@rakazo/db";
+import type { MediaModelRole } from "@pingo/contracts";
+import type { Prisma } from "@pingo/db";
 
 /** What one generation on the owner's own key cost them, kept with the model usage. */
 export interface OwnKeyMediaSpend {

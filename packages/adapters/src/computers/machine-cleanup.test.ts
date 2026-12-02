@@ -2,10 +2,10 @@ import type {
   BackgroundJobHandlers,
   SandboxProvider,
   UnreferencedMachine,
-} from "@rakazo/adapter-kit";
-import { machineCleanupJobKey } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import { machineCleanupJobKey } from "@pingo/adapter-kit";
+import type { PrismaClient } from "@pingo/db";
+import { createLogger, createTestSink, installLogger } from "@pingo/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryJobQueue } from "../runs/wakeups/wakeup.js";
 import { machineCleanupRecords, retryMachineCleanup } from "./machine-cleanup.js";

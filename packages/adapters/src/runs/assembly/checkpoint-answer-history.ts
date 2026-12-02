@@ -1,7 +1,7 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { isQuestionAskBlock, resolveAskChoice } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
+import type { AgentRunRequest } from "@pingo/adapter-kit";
+import { isQuestionAskBlock, resolveAskChoice } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { storedMessageBlocks } from "@pingo/db";
 import { neutralizeSpeakerLabels } from "../../runtime/context/history-speakers.js";
 import { messageToAgentHistoryText } from "./reply-context.js";
 

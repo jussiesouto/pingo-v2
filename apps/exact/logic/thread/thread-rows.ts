@@ -1,6 +1,6 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { LiveThreadMessage } from "@rakazo/core/live-thread";
-import { activeThreadRuns, isActive } from "@rakazo/core/live-thread";
+import type { MessageBlock } from "@pingo/contracts";
+import type { LiveThreadMessage } from "@pingo/core/live-thread";
+import { activeThreadRuns, isActive } from "@pingo/core/live-thread";
 import {
   answerableAskMessageIds,
   canReactToThreadMessage,
@@ -15,7 +15,7 @@ import {
   projectMessageReactions,
   replyLabel,
   separateAskAnswers,
-} from "@rakazo/core/thread-cards";
+} from "@pingo/core/thread-cards";
 import type { Result } from "../../app.contract.d.ts";
 import { botAvatar, NO_AVATAR } from "../bots/avatar.ts";
 import { askRow, choiceRow } from "./ask-rows.ts";

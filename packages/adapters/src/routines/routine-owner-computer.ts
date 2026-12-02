@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { SkillRecord } from "@rakazo/core";
-import { expandSkillReferencesInPrompt } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SkillRecord } from "@pingo/core";
+import { expandSkillReferencesInPrompt } from "@pingo/core";
+import type { Prisma, PrismaClient } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { advisoryLock } from "../locks/advisory-lock.js";
 
 function promptFingerprint(text: string): string {

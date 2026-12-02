@@ -1,5 +1,5 @@
 {
-  "name": "@rakazo/exact",
+  "name": "@pingo/exact",
   "private": true,
   "scripts": {
     "parity": "node ../../scripts/feature-map/parity.mjs",
@@ -10,9 +10,9 @@
   },
   "dependencies": {
     "@orpc/contract": "1.16.2",
-    "@rakazo/contracts": "workspace:*",
-    "@rakazo/core": "workspace:*",
-    "@rakazo/ui-tokens": "workspace:*",
+    "@pingo/contracts": "workspace:*",
+    "@pingo/core": "workspace:*",
+    "@pingo/ui-tokens": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {

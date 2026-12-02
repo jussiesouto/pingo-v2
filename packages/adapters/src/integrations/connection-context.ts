@@ -1,5 +1,5 @@
-import type { AdapterContext, ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext, ManagedConnectorProvider } from "@pingo/adapter-kit";
+import type { PrismaClient } from "@pingo/db";
 import type { PluginConnectionRow } from "../providers/integration/composio/composio-connector.js";
 import {
   personalComposioConnections,

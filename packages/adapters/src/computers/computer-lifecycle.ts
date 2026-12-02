@@ -6,7 +6,7 @@ import type {
   JobPublisher,
   RealtimeFanout,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@pingo/adapter-kit";
 import {
   computerControlExpireJobKey,
   machineCleanupJobKey,
@@ -15,9 +15,9 @@ import {
   SandboxSizeUnavailableError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { ComputerSize, ComputerUpdate } from "@rakazo/contracts";
-import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@rakazo/contracts";
+} from "@pingo/adapter-kit";
+import type { ComputerSize, ComputerUpdate } from "@pingo/contracts";
+import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@pingo/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   abortableDelay,
@@ -27,9 +27,9 @@ import {
   PERSON_RUN_TRIGGERS,
   pollUntil,
   WakeLatch,
-} from "@rakazo/core";
-import { parseScreenLeaseId, screenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@pingo/core";
+import { parseScreenLeaseId, screenLeaseId } from "@pingo/core/node/screen-lease";
+import type { Prisma, PrismaClient, ThreadEvents } from "@pingo/db";
 import {
   computerLeaseTopic,
   expireComputerExecutionLeases,
@@ -40,8 +40,8 @@ import {
   recordComputerRunStart,
   spaceTakesWork,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { bestEffort, getLogger } from "@pingo/logging";
 import { resolveAgentHomePath } from "../storage/home.js";
 import { ObjectAgentHomeStore } from "../storage/home-object-store.js";
 import {

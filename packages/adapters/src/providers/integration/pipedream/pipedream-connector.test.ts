@@ -1,11 +1,11 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@pingo/adapter-kit";
 import {
   appToolApprovalKey,
   connectorToolApprovalIdentity,
   ResponseTooLargeError,
   resolveActionApprovalDetail,
-} from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
+} from "@pingo/core";
+import { deferred } from "@pingo/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ThirdPartyConnectorEmulator } from "../../../integrations/third-party-connector-emulator.js";
 import {
@@ -189,7 +189,7 @@ describe("PipedreamConnector", () => {
 
     await expect(
       connector.begin(
-        { provider: "gmail", redirectUrl: "https://rakazo.example.test/app" },
+        { provider: "gmail", redirectUrl: "https://pingo.example.test/app" },
         context,
       ),
     ).rejects.toThrow("secure HTTPS connect URL");
@@ -209,7 +209,7 @@ describe("PipedreamConnector", () => {
 
     await expect(
       connector.begin(
-        { provider: "gmail", redirectUrl: "https://rakazo.example.test/app" },
+        { provider: "gmail", redirectUrl: "https://pingo.example.test/app" },
         context,
       ),
     ).rejects.toThrow("Pipedream authentication failed: 502");
@@ -233,7 +233,7 @@ describe("PipedreamConnector", () => {
 
     await expect(
       connector.begin(
-        { provider: "gmail", redirectUrl: "https://rakazo.example.test/app" },
+        { provider: "gmail", redirectUrl: "https://pingo.example.test/app" },
         context,
       ),
     ).rejects.toThrow("Pipedream response is too large.");
@@ -272,7 +272,7 @@ describe("PipedreamConnector", () => {
 
     const rejection = expect(
       connector.begin(
-        { provider: "gmail", redirectUrl: "https://rakazo.example.test/app" },
+        { provider: "gmail", redirectUrl: "https://pingo.example.test/app" },
         { ...context, signal: abort.signal },
       ),
     ).rejects.toThrow("Pipedream response is too large.");
@@ -306,7 +306,7 @@ describe("PipedreamConnector", () => {
 
     await expect(
       connector.begin(
-        { provider: "gmail", redirectUrl: "https://rakazo.example.test/app" },
+        { provider: "gmail", redirectUrl: "https://pingo.example.test/app" },
         context,
       ),
     ).rejects.toThrow("Pipedream response is too large.");
@@ -341,13 +341,13 @@ describe("PipedreamConnector", () => {
 
     await expect(
       connector.begin(
-        { provider: "gmail", redirectUrl: "https://rakazo.example.test/app" },
+        { provider: "gmail", redirectUrl: "https://pingo.example.test/app" },
         context,
       ),
     ).rejects.toThrow("Pipedream response is too large.");
     await expect(
       connector.begin(
-        { provider: "gmail", redirectUrl: "https://rakazo.example.test/app" },
+        { provider: "gmail", redirectUrl: "https://pingo.example.test/app" },
         context,
       ),
     ).resolves.toEqual({
@@ -418,7 +418,7 @@ describe("PipedreamConnector", () => {
       }),
     ]);
     const started = await connector.begin(
-      { provider: "gmail", redirectUrl: "https://rakazo.example.test/app" },
+      { provider: "gmail", redirectUrl: "https://pingo.example.test/app" },
       context,
     );
 
@@ -432,7 +432,9 @@ describe("PipedreamConnector", () => {
     const externalId = new URL(accountUrl!).searchParams.get("external_user_id");
     // Pipedream owns accounts by this ID and nothing stores it locally, so a
     // different derivation would orphan every existing connected account.
-    expect(externalId).toBe("rkz_cf501546987d67cc9c570cd2cd628794ae730be9ab0bae106da4408a0401bf3f");
+    expect(externalId).toBe(
+      "pingo_cf501546987d67cc9c570cd2cd628794ae730be9ab0bae106da4408a0401bf3f",
+    );
     expect(externalId).not.toContain(context.userId);
     expect(externalId).not.toContain(context.spaceId);
     expect(JSON.parse(String(connectRequest?.init?.body))).toEqual(
@@ -1025,7 +1027,7 @@ describe("PipedreamConnector", () => {
     });
     const organizationId = "fixture-team";
     await connector.begin(
-      { provider: "linear", redirectUrl: "https://rakazo.example.test/app" },
+      { provider: "linear", redirectUrl: "https://pingo.example.test/app" },
       { ...context, organizationId },
     );
     const member = { ...context, userId: "fixture-member", spaceId: "another-space" };
@@ -1088,7 +1090,7 @@ describe("PipedreamConnector", () => {
     );
     await expect(
       connector.begin(
-        { provider: "linear", redirectUrl: "https://rakazo.example.test/app" },
+        { provider: "linear", redirectUrl: "https://pingo.example.test/app" },
         context,
       ),
     ).resolves.toEqual({
@@ -1158,7 +1160,7 @@ describe("oversized Pipedream answers", () => {
         identitySecret: "fake-identity-secret",
       },
       { fetch: vi.fn().mockResolvedValue(response) },
-    ).begin({ provider: "gmail", redirectUrl: "https://rakazo.example.test/app" }, context);
+    ).begin({ provider: "gmail", redirectUrl: "https://pingo.example.test/app" }, context);
 
   it("refuses a streamed answer over the cap as too large", async () => {
     const failure = begin(new Response(new Uint8Array(MAX_PIPEDREAM_RESPONSE_BYTES + 1)));

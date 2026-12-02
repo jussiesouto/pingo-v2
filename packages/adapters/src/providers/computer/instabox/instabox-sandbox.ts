@@ -1,9 +1,9 @@
 import { setTimeout as delay } from "node:timers/promises";
-import type { UnreferencedMachine, UnreferencedMachineRecords } from "@rakazo/adapter-kit";
-import { SandboxRateLimitError, SandboxSizeUnavailableError } from "@rakazo/adapter-kit";
-import type { ComputerSize } from "@rakazo/contracts";
-import { COMPUTER_SIZE_SPECS, ComputerSizeSchema } from "@rakazo/contracts";
-import { withAbort } from "@rakazo/core";
+import type { UnreferencedMachine, UnreferencedMachineRecords } from "@pingo/adapter-kit";
+import { SandboxRateLimitError, SandboxSizeUnavailableError } from "@pingo/adapter-kit";
+import type { ComputerSize } from "@pingo/contracts";
+import { COMPUTER_SIZE_SPECS, ComputerSizeSchema } from "@pingo/contracts";
+import { withAbort } from "@pingo/core";
 import type {
   CommandResult,
   CommandStartOpts,

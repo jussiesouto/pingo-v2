@@ -4,17 +4,17 @@ import {
   TemporarilyUnavailableError,
   TooManyRequestsError,
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { McpRoutineEvent } from "@rakazo/contracts";
+import type { SecretStore } from "@pingo/adapter-kit";
+import { SecretStoreUnavailableError } from "@pingo/adapter-kit";
+import type { McpRoutineEvent } from "@pingo/contracts";
 import {
   ConnectionSetupError,
   isLocalhostOrLoopbackIp,
   McpEventArgumentFieldSchema,
-} from "@rakazo/contracts";
-import { cancelResponseBody, deadlineSignal, isConnectionFailure, withAbort } from "@rakazo/core";
-import type { McpServer, Prisma, PrismaClient } from "@rakazo/db";
-import { personalOrOrganizationItemIn, serverSecretIn } from "@rakazo/db";
+} from "@pingo/contracts";
+import { cancelResponseBody, deadlineSignal, isConnectionFailure, withAbort } from "@pingo/core";
+import type { McpServer, Prisma, PrismaClient } from "@pingo/db";
+import { personalOrOrganizationItemIn, serverSecretIn } from "@pingo/db";
 import type { z } from "zod";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import { isEgressRefused } from "../../network/network-address.js";

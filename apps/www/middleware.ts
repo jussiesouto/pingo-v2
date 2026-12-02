@@ -6,8 +6,6 @@ import {
 } from "./src/agent-content.js";
 
 const VARY_HEADER = "Accept, Accept-Encoding";
-const APEX_ORIGIN = "https://rakazo.com";
-const WWW_HOST = "www.rakazo.com";
 
 export const config = {
   matcher: ["/((?!api|_astro|.*\\..*).*)", "/sitemap.xml"],
@@ -23,16 +21,8 @@ function permanentRedirect(location: string): Response {
 export default function middleware(request: Request): Response {
   const url = new URL(request.url);
 
-  if (url.hostname.toLowerCase() === WWW_HOST) {
-    // Set the path after parsing the origin so leading slashes cannot replace the host.
-    const destination = new URL(APEX_ORIGIN);
-    destination.pathname = url.pathname;
-    destination.search = url.search;
-    return permanentRedirect(destination.toString());
-  }
-
   if (url.pathname === "/sitemap.xml") {
-    const destination = new URL(`/sitemap-index.xml${url.search}`, APEX_ORIGIN);
+    const destination = new URL(`/sitemap-index.xml${url.search}`, url.origin);
     return permanentRedirect(destination.toString());
   }
 

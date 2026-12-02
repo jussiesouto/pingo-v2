@@ -1,5 +1,5 @@
-import type { ThreadMessage } from "@rakazo/contracts";
-import { truncateReplyQuote } from "@rakazo/contracts";
+import type { ThreadMessage } from "@pingo/contracts";
+import { truncateReplyQuote } from "@pingo/contracts";
 import { isPendingSendMessage } from "../composer/pending-send";
 
 /**

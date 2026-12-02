@@ -1,4 +1,4 @@
-import type { AuthCapabilities } from "@rakazo/contracts";
+import type { AuthCapabilities } from "@pingo/contracts";
 import type { Result, Sources, Storage, Store } from "../../app.contract.d.ts";
 import {
   ApiError,

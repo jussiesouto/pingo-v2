@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CronFreq, CronPreset, CronUnit } from "@rakazo/core";
+import type { CronFreq, CronPreset, CronUnit } from "@pingo/core";
 import {
   CRON_FREQS,
   clampIntervalAmount,
@@ -9,9 +9,9 @@ import {
   ROUTINE_SCHEDULE_TIMES,
   routineScheduleUsesTime,
   russianIntervalUnit,
-} from "@rakazo/core";
-import { cronUnitLabel } from "@rakazo/i18n/cron";
-import { Button, Input, OptionSelect } from "@rakazo/ui-web";
+} from "@pingo/core";
+import { cronUnitLabel } from "@pingo/i18n/cron";
+import { Button, Input, OptionSelect } from "@pingo/ui-web";
 import { Clock, X } from "lucide-react";
 import { cronFreqLabel } from "../../lib/routines/cron";
 

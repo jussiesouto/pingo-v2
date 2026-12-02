@@ -1,16 +1,16 @@
 import { randomUUID } from "node:crypto";
-import type { AgentRunRequest, AgentRuntime, AgentRuntimeEvent } from "@rakazo/adapter-kit";
-import { ModelAccountError, VoiceAccountError } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, AgentRuntime, AgentRuntimeEvent } from "@pingo/adapter-kit";
+import { ModelAccountError, VoiceAccountError } from "@pingo/adapter-kit";
 import {
   isRetiredModelCredentialError,
   NoVoiceConfigured,
   UnavailableModelForAuthError,
-} from "@rakazo/adapters";
-import { parseModelJson } from "@rakazo/adapters/model-json";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, MISSING_MODEL_RUN_ERROR, truncatePlainText } from "@rakazo/core";
-import { LeaseHeldError, LeaseLostError, recordUsage, runAsTenant, withLease } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/adapters";
+import { parseModelJson } from "@pingo/adapters/model-json";
+import type { Actor } from "@pingo/contracts";
+import { ClientError, MISSING_MODEL_RUN_ERROR, truncatePlainText } from "@pingo/core";
+import { LeaseHeldError, LeaseLostError, recordUsage, runAsTenant, withLease } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import * as z from "zod";
 import type { VoiceDeps } from "../../calls/voice.js";
 import {

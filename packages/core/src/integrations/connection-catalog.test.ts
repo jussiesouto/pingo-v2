@@ -1,5 +1,5 @@
-import type { Connection, ConnectionCatalogItem } from "@rakazo/contracts";
-import { CONNECTION_LABEL_MAX_LENGTH, ConnectionLabelSchema } from "@rakazo/contracts";
+import type { Connection, ConnectionCatalogItem } from "@pingo/contracts";
+import { CONNECTION_LABEL_MAX_LENGTH, ConnectionLabelSchema } from "@pingo/contracts";
 import { describe, expect, it, vi } from "vitest";
 import {
   catalogItemAccounts,

@@ -20,7 +20,7 @@ vi.mock("@lingui/react/macro", () => {
     String.raw({ raw: parts }, ...values);
   return { useLingui: () => ({ t }), Trans: ({ children }: { children: ReactNode }) => children };
 });
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@pingo/ui-web", () => ({
   Button: ({
     variant: _variant,
     size: _size,
@@ -57,7 +57,7 @@ afterEach(() => {
 const saved = {
   id: "key-1",
   name: "laptop",
-  start: "rkz_ab",
+  start: "pingo_ab",
   createdAt: "2026-11-25T00:00:00.000Z",
   lastUsedAt: null,
 };
@@ -71,7 +71,7 @@ function typeInto(input: HTMLInputElement, value: string) {
 it("shows a new key once, then lists and deletes it", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   rpcMock.apiKeys.list.mockResolvedValueOnce([]).mockResolvedValue([saved]);
-  rpcMock.apiKeys.create.mockResolvedValue({ ...saved, key: "rkz_abcdef" });
+  rpcMock.apiKeys.create.mockResolvedValue({ ...saved, key: "pingo_abcdef" });
   rpcMock.apiKeys.revoke.mockResolvedValue({ ok: true });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const container = document.createElement("div");
@@ -94,11 +94,11 @@ it("shows a new key once, then lists and deletes it", async () => {
   await act(async () => container.querySelector("form")!.requestSubmit());
   await vi.waitFor(() =>
     expect(container.querySelector("[data-testid='api-key-created']")?.textContent).toContain(
-      "rkz_abcdef",
+      "pingo_abcdef",
     ),
   );
   expect(rpcMock.apiKeys.create).toHaveBeenCalledWith({ name: "laptop" });
-  await vi.waitFor(() => expect(container.textContent).toContain("rkz_ab…"));
+  await vi.waitFor(() => expect(container.textContent).toContain("pingo_ab…"));
 
   await act(async () =>
     (container.querySelector("[aria-label='Delete laptop']") as HTMLButtonElement).click(),

@@ -1,8 +1,7 @@
 import { t } from "@lingui/core/macro";
-import type { AuthCapabilities } from "@rakazo/contracts";
-import { hostMatchesPasskeyRpId, passkeyOfferDismissedKey, shouldOfferPasskey } from "@rakazo/core";
+import type { AuthCapabilities } from "@pingo/contracts";
+import { hostMatchesPasskeyRpId, passkeyOfferDismissedKey, shouldOfferPasskey } from "@pingo/core";
 import Constants from "expo-constants";
-import * as SecureStore from "expo-secure-store";
 import { Alert, Platform } from "react-native";
 import type * as NativePasskeys from "react-native-passkeys";
 import { authHeaders, currentApiBase, fetchMobileJson } from "../api/api";
@@ -13,6 +12,7 @@ import {
   tokenFromAuthResponse,
 } from "../api/session";
 import { authResponseErrorText, errorText, sessionSaveErrorText } from "../api/user-error";
+import * as SecureStore from "../native/secure-storage";
 import { passwordResetCapabilities } from "./api-auth";
 
 export type MobilePasskey = { id: string; name: string | null; createdAt: string };
@@ -122,7 +122,7 @@ export function signInWithPasskey(): Promise<boolean> {
     if (!passkeys) throw new Error(t`Could not continue`);
     const options = await fetchMobileJson<RequestOptions>(
       `${flow.apiBase}/api/auth/passkey/generate-authenticate-options`,
-      { ...WITHOUT_COOKIE_JAR, headers: { origin: "rakazo://" } },
+      { ...WITHOUT_COOKIE_JAR, headers: { origin: "pingo://" } },
       {} as RequestOptions,
     );
     if (!options.response.ok || options.invalidJson)
@@ -143,7 +143,7 @@ export function signInWithPasskey(): Promise<boolean> {
       {
         ...WITHOUT_COOKIE_JAR,
         method: "POST",
-        headers: { "content-type": "application/json", origin: "rakazo://", cookie },
+        headers: { "content-type": "application/json", origin: "pingo://", cookie },
         body: JSON.stringify({ response: credential }),
       },
       {},
@@ -173,7 +173,7 @@ export function addPasskey(): Promise<boolean> {
     flow.requireCurrent();
     const options = await fetchMobileJson<CreationOptions>(
       `${flow.apiBase}/api/auth/passkey/generate-register-options`,
-      { ...WITHOUT_COOKIE_JAR, headers: { origin: "rakazo://", ...headers } },
+      { ...WITHOUT_COOKIE_JAR, headers: { origin: "pingo://", ...headers } },
       {} as CreationOptions,
     );
     if (!options.response.ok || options.invalidJson)
@@ -196,7 +196,7 @@ export function addPasskey(): Promise<boolean> {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          origin: "rakazo://",
+          origin: "pingo://",
           cookie,
           ...headers,
         },
@@ -216,7 +216,7 @@ async function passkeyRequest<T>(path: string, body?: unknown): Promise<T> {
     {
       method: body === undefined ? "GET" : "POST",
       headers: {
-        origin: "rakazo://",
+        origin: "pingo://",
         ...(body === undefined ? {} : { "content-type": "application/json" }),
         ...(await authHeaders()),
       },
@@ -264,7 +264,7 @@ async function passkeyOfferDue(userId: string): Promise<boolean> {
     session?: { createdAt?: string };
   } | null>(
     `${currentApiBase()}/api/auth/get-session`,
-    { headers: { origin: "rakazo://", ...(await authHeaders()) } },
+    { headers: { origin: "pingo://", ...(await authHeaders()) } },
     null,
   );
   if (!response.ok || body?.user?.id !== userId || !body.user.createdAt || !body.session?.createdAt)

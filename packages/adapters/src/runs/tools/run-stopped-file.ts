@@ -1,5 +1,5 @@
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { SandboxFileTooLargeError } from "@pingo/adapter-kit";
+import { bestEffort, getLogger } from "@pingo/logging";
 import { sandboxKindCapabilities } from "../../computers/sandbox/sandbox-kind-capabilities.js";
 import {
   normalizeWorkspacePath,

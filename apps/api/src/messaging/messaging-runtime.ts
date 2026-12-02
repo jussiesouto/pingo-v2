@@ -6,12 +6,12 @@ import type {
   MessagingSurface,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@rakazo/adapters";
-import { applyMessagingOutboundStatus, createMessagingTeamChatHistory } from "@rakazo/adapters";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { provisionMessagingIdentity, runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@pingo/adapters";
+import { applyMessagingOutboundStatus, createMessagingTeamChatHistory } from "@pingo/adapters";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
+import { provisionMessagingIdentity, runAsSystem } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import type { Hono } from "hono";
 import { transcribeInboundVoice } from "../calls/voice.js";
 import { storeInboundAttachment } from "../content/artifacts.js";

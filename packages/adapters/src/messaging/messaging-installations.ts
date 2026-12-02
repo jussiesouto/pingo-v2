@@ -4,11 +4,11 @@ import type {
   MessagingInstallationStore,
   MessagingInstallProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { MessagingInstallRefusedError } from "@rakazo/adapter-kit";
-import type { Actor, MessagingInstallationSummary } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, isUniqueViolation, runAsSystem } from "@rakazo/db";
+} from "@pingo/adapter-kit";
+import { MessagingInstallRefusedError } from "@pingo/adapter-kit";
+import type { Actor, MessagingInstallationSummary } from "@pingo/contracts";
+import type { PrismaClient } from "@pingo/db";
+import { IsolationError, isUniqueViolation, runAsSystem } from "@pingo/db";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import type { SecretCleanup, SecretCleanupDeps } from "../secrets/secret-cleanup.js";
 import {

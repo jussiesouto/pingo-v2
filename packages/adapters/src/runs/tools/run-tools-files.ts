@@ -1,13 +1,13 @@
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
+import { SecretStoreUnavailableError } from "@pingo/adapter-kit";
+import type { MessageBlock } from "@pingo/contracts";
+import { ATTACHMENT_MAX_BYTES } from "@pingo/contracts";
 import {
   inferAttachmentMimeType,
   isBackgroundRunTrigger,
   messageBlockForArtifact,
-} from "@rakazo/core";
-import type { Artifact, Prisma } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@pingo/core";
+import type { Artifact, Prisma } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import {
   generateMediaFromTool,

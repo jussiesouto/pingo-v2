@@ -11,15 +11,15 @@ import {
   UserDevices,
   unwrapEnvFromKeyManager,
   userDeviceForwardSecret,
-} from "@rakazo/adapters";
-import { resolveMeetingSigningKey } from "@rakazo/core/node/secrets-guard";
+} from "@pingo/adapters";
+import { resolveMeetingSigningKey } from "@pingo/core/node/secrets-guard";
 import {
   createDb,
   createThreadEvents,
   installAuditEventStore,
   installSecurityEventStore,
   runAsSystem,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { setAccountActive } from "../account/account-status.js";
 import { loadEnv } from "../env.js";
 

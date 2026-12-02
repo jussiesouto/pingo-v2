@@ -1,4 +1,4 @@
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@pingo/core/test-async";
 import type { BrowserWindow, MenuItemConstructorOptions } from "electron";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { desktop } from "../desktop-state.js";
@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   showMessageBox: vi.fn(),
 }));
 vi.mock("electron", () => ({
-  app: { name: "Rakazo" },
+  app: { name: "Pingo" },
   dialog: { showMessageBox: mocks.showMessageBox },
   Menu: {
     buildFromTemplate: (template: MenuItemConstructorOptions[]) => {

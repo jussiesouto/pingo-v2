@@ -1,10 +1,12 @@
-import type { RealtimeFanout } from "@rakazo/adapter-kit";
-import { DATABASE_KEEPALIVE } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { RealtimeFanout } from "@pingo/adapter-kit";
+import { isRecord } from "@pingo/core";
+import { DATABASE_KEEPALIVE } from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 import type { Notification } from "pg";
 import { Client } from "pg";
 
-const POSTGRES_CHANNEL = "rakazo_events";
+const POSTGRES_CHANNEL = "pingo_events";
+const PREVIOUS_CHANNEL = "rakazo_events";
 const MAX_NOTIFY_PAYLOAD_BYTES = 7_900;
 
 type Subscriber = (payload: string) => void;
@@ -48,7 +50,7 @@ export class PostgresRealtimeFanout implements RealtimeFanout {
       (() =>
         new Client({
           connectionString: options.connectionString,
-          application_name: "rakazo-realtime",
+          application_name: "pingo-realtime",
           connectionTimeoutMillis: 5_000,
           // An idle listener never writes, so without probes a failover leaves it deaf.
           ...DATABASE_KEEPALIVE,
@@ -68,11 +70,15 @@ export class PostgresRealtimeFanout implements RealtimeFanout {
   }
 
   async publish(topic: string, payload: string): Promise<void> {
-    const envelope = JSON.stringify({ topic, payload });
+    const envelope = JSON.stringify({ topic, payload, protocol: 2 });
     if (Buffer.byteLength(envelope, "utf8") > MAX_NOTIFY_PAYLOAD_BYTES) {
       throw new Error("Realtime signal exceeds the PostgreSQL NOTIFY payload limit");
     }
-    await this.options.publisher.query("SELECT pg_notify($1, $2)", [POSTGRES_CHANNEL, envelope]);
+    await this.options.publisher.query("SELECT pg_notify($1, $2), pg_notify($3, $2)", [
+      POSTGRES_CHANNEL,
+      envelope,
+      PREVIOUS_CHANNEL,
+    ]);
   }
 
   async subscribe(topic: string, onMessage: Subscriber): Promise<() => Promise<void>> {
@@ -127,6 +133,7 @@ export class PostgresRealtimeFanout implements RealtimeFanout {
     try {
       await candidate.connect();
       await candidate.query(`LISTEN ${POSTGRES_CHANNEL}`);
+      await candidate.query(`LISTEN ${PREVIOUS_CHANNEL}`);
       if (this.closed || this.subscribers.size === 0 || this.connectingClient !== candidate) {
         await this.disposeClient(candidate);
         return;
@@ -143,9 +150,12 @@ export class PostgresRealtimeFanout implements RealtimeFanout {
   }
 
   private handleNotification(notification: Notification): void {
-    if (notification.channel !== POSTGRES_CHANNEL || !notification.payload) return;
+    const previous = notification.channel === PREVIOUS_CHANNEL;
+    if ((!previous && notification.channel !== POSTGRES_CHANNEL) || !notification.payload) return;
     try {
-      const envelope = JSON.parse(notification.payload) as { topic?: unknown; payload?: unknown };
+      const envelope: unknown = JSON.parse(notification.payload);
+      if (!isRecord(envelope)) return;
+      if (previous && envelope.protocol === 2) return;
       if (typeof envelope.topic !== "string" || typeof envelope.payload !== "string") return;
       const subscribers = this.subscribers.get(envelope.topic);
       if (!subscribers) return;

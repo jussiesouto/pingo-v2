@@ -1,7 +1,7 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import { createProductAnalytics } from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
-import { organizationOwnerId } from "@rakazo/db";
+import type { ProductAnalytics } from "@pingo/adapter-kit";
+import { createProductAnalytics } from "@pingo/adapters";
+import type { PrismaClient } from "@pingo/db";
+import { organizationOwnerId } from "@pingo/db";
 import type { AdminCommand, AdminResult } from "./admin-command.js";
 import { AdminCommandError } from "./admin-command.js";
 

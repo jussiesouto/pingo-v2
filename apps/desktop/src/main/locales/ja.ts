@@ -3,7 +3,7 @@ export const JA_MESSAGES: Record<string, string> = {
   "Check for Updates…": "アップデートを確認…",
   "Computer Access…": "コンピュータへのアクセス…",
   "Revoke Local Computer Access": "ローカルコンピュータへのアクセスを取り消す",
-  "Change Pingo v2 Server…": "Rakazoサーバを変更…",
+  "Change Pingo v2 Server…": "Pingoサーバを変更…",
   "Hide {name}": "{name}を非表示",
   "Hide Others": "ほかを非表示",
   "Show All": "すべてを表示",
@@ -40,12 +40,13 @@ export const JA_MESSAGES: Record<string, string> = {
   "Downloading Update…": "アップデートをダウンロード中…",
   "Restart to Update…": "再起動してアップデート…",
   "Downloading Pingo v2 {version}…": "Pingo v2 {version}をダウンロード中…",
-  "Pingo v2 {version} is ready to install.": "Pingo v2 {version}をインストールする準備ができました。",
+  "Pingo v2 {version} is ready to install.":
+    "Pingo v2 {version}をインストールする準備ができました。",
   Restart: "再起動",
   Later: "あとで",
   "Could not install the update.": "アップデートをインストールできませんでした。",
   "Could not check for updates.": "アップデートを確認できませんでした。",
-  "Pingo v2 is up to date.": "Rakazoは最新です。",
+  "Pingo v2 is up to date.": "Pingoは最新です。",
   "Version {version}": "バージョン{version}",
   "Automatic updates are turned off for this install.":
     "このインストールでは自動アップデートがオフになっています。",
@@ -54,11 +55,11 @@ export const JA_MESSAGES: Record<string, string> = {
   "No desktop releases are published for this build yet.":
     "このビルド向けのデスクトップ版はまだ公開されていません。",
   "Move Pingo v2 to Applications to install updates.":
-    "アップデートをインストールするには、Rakazoを「アプリケーション」に移動してください。",
+    "アップデートをインストールするには、Pingoを「アプリケーション」に移動してください。",
   "Free up disk space to install updates.":
     "アップデートをインストールするには、ディスクの空き容量を増やしてください。",
   "This update could not be verified. Reinstall Pingo v2 from a trusted download.":
-    "このアップデートを検証できませんでした。信頼できるダウンロード元からRakazoを再インストールしてください。",
+    "このアップデートを検証できませんでした。信頼できるダウンロード元からPingoを再インストールしてください。",
   "The update could not be completed. Try again later.":
     "アップデートを完了できませんでした。しばらくしてからもう一度お試しください。",
   "Could not reach the update server.": "アップデートサーバに接続できませんでした。",
@@ -78,12 +79,12 @@ export const JA_MESSAGES: Record<string, string> = {
   "Could not open browser sign-in. Close other sign-in attempts and retry.":
     "ブラウザでのサインインを開けませんでした。ほかのサインインを閉じてからもう一度お試しください。",
   "Sign-in callback rejected. Return to Pingo v2 to retry.":
-    "サインインの応答が拒否されました。Rakazoに戻ってもう一度お試しください。",
-  "You can close this tab and return to Pingo v2.": "このタブを閉じてRakazoに戻ってください。",
-  "Set up Pingo v2": "Rakazoを設定",
-  "Quit Pingo v2": "Rakazoを終了",
-  "Welcome to Pingo v2": "Rakazoへようこそ",
-  "Choose where Pingo v2 runs.": "Rakazoを動かす場所を選んでください。",
+    "サインインの応答が拒否されました。Pingoに戻ってもう一度お試しください。",
+  "You can close this tab and return to Pingo v2.": "このタブを閉じてPingoに戻ってください。",
+  "Set up Pingo v2": "Pingoを設定",
+  "Quit Pingo v2": "Pingoを終了",
+  "Welcome to Pingo v2": "Pingoへようこそ",
+  "Choose where Pingo v2 runs.": "Pingoを動かす場所を選んでください。",
   Instance: "インスタンス",
   "This computer": "このコンピュータ",
   "Existing instance": "既存のインスタンス",
@@ -96,15 +97,15 @@ export const JA_MESSAGES: Record<string, string> = {
   Continue: "続ける",
   Retry: "再試行",
   "Getting ready…": "準備しています…",
-  "Downloading Pingo v2…": "Rakazoをダウンロードしています…",
-  "Starting Pingo v2…": "Rakazoを起動しています…",
+  "Downloading Pingo v2…": "Pingoをダウンロードしています…",
+  "Starting Pingo v2…": "Pingoを起動しています…",
   "Almost ready…": "まもなく完了…",
-  "Pingo v2 is ready.": "Rakazoの準備ができました。",
+  "Pingo v2 is ready.": "Pingoの準備ができました。",
   "{size} downloaded": "{size}ダウンロード済み",
   "{done} of {total}": "{done} / {total}",
   "Connecting…": "接続しています…",
   "Checking…": "確認しています…",
-  "Pingo v2 answered at {url}.": "Rakazoが{url}で応答しました。",
+  "Pingo v2 answered at {url}.": "Pingoが{url}で応答しました。",
   "Enter a server address first.": "先にサーバのアドレスを入力してください。",
   "Could not save that address.": "そのアドレスを保存できませんでした。",
   "Could not save that address. Try again.":
@@ -117,7 +118,7 @@ export const JA_MESSAGES: Record<string, string> = {
     "接続を確認できませんでした。もう一度お試しください。",
   "Setup bridge unavailable.": "設定用のブリッジを利用できません。",
   "Setup could not start. Quit Pingo v2 and try again.":
-    "設定を開始できませんでした。Rakazoを終了してからもう一度お試しください。",
+    "設定を開始できませんでした。Pingoを終了してからもう一度お試しください。",
   "Enter a server address.": "サーバのアドレスを入力してください。",
   "Enter a valid http:// or https:// address.":
     "有効なhttp://またはhttps://のアドレスを入力してください。",
@@ -125,9 +126,9 @@ export const JA_MESSAGES: Record<string, string> = {
     "有効なサーバのアドレスを入力してください。公開サーバにはHTTPSが必要です。新しいローカルインスタンスにはlocalhostを使ってください。",
   "Invalid custom headers": "カスタムヘッダーが無効です",
   "That address redirects elsewhere. Enter the final Pingo v2 server address.":
-    "そのアドレスは別の場所にリダイレクトされます。最終的なRakazoサーバのアドレスを入力してください。",
+    "そのアドレスは別の場所にリダイレクトされます。最終的なPingoサーバのアドレスを入力してください。",
   "That address did not respond like a Pingo v2 server.":
-    "そのアドレスはRakazoサーバとして応答しませんでした。",
+    "そのアドレスはPingoサーバとして応答しませんでした。",
   "The server answered with HTTP {status}.": "サーバがHTTP {status}で応答しました。",
   "Timed out reaching that address.": "そのアドレスへの接続がタイムアウトしました。",
   "Nothing is listening at that address yet.": "そのアドレスではまだ何も待ち受けていません。",
@@ -153,7 +154,7 @@ export const JA_MESSAGES: Record<string, string> = {
   "Connected, but could not save setup for the next launch. Try Continue again.":
     "接続しましたが、次回の起動用に設定を保存できませんでした。もう一度「続ける」をクリックしてください。",
   "The app-managed Pingo v2 services are not ready. Retry setup.":
-    "アプリが管理するRakazoサービスの準備ができていません。設定をやり直してください。",
+    "アプリが管理するPingoサービスの準備ができていません。設定をやり直してください。",
   "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.":
     "Dockerはインストールされていますが、Docker Composeがありません。Docker Desktopまたはdocker-compose-pluginをインストールしてください。",
   "Could not check Docker Compose. Check the output below, then retry.":
@@ -175,9 +176,9 @@ export const JA_MESSAGES: Record<string, string> = {
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Composeがありません。Docker Desktopまたはdocker-compose-pluginをインストールしてから再試行してください。",
   "Downloading Pingo v2 images failed. Check the output below, then retry.":
-    "Rakazoのイメージをダウンロードできませんでした。下の出力を確認してから再試行してください。",
+    "Pingoのイメージをダウンロードできませんでした。下の出力を確認してから再試行してください。",
   "Pingo v2 services did not start. Check the output below, then retry.":
-    "Rakazoのサービスが起動しませんでした。下の出力を確認してから再試行してください。",
+    "Pingoのサービスが起動しませんでした。下の出力を確認してから再試行してください。",
   "The stack started but the web app did not answer. Retry, and check the output below.":
     "スタックは起動しましたが、Webアプリが応答しませんでした。再試行して、下の出力を確認してください。",
   "Could not prepare the local stack. Retry.":
@@ -202,14 +203,14 @@ export const JA_MESSAGES: Record<string, string> = {
   Help: "ヘルプ",
   "Keyboard Shortcuts": "キーボードショートカット",
   "Downloading Pingo v2 failed. Check the internet connection, then retry.":
-    "Rakazoをダウンロードできませんでした。インターネット接続を確認してから、もう一度お試しください。",
+    "Pingoをダウンロードできませんでした。インターネット接続を確認してから、もう一度お試しください。",
   "Could not move your data from Docker. Check the output below, then retry.":
     "Dockerからデータを移行できませんでした。下の出力を確認してから、もう一度お試しください。",
   "The computer runtime already running is too old. Update or quit it, then retry.":
     "すでに実行中のコンピューターランタイムが古すぎます。更新するか終了してから、もう一度お試しください。",
   "Your Pingo v2 data is in a different computer runtime. Quit the one running, then retry.":
-    "Rakazoのデータは別のコンピューターランタイムにあります。実行中のものを終了してから、もう一度お試しください。",
-  "Run Pingo v2 without Docker?": "DockerなしでRakazoを実行しますか？",
+    "Pingoのデータは別のコンピューターランタイムにあります。実行中のものを終了してから、もう一度お試しください。",
+  "Run Pingo v2 without Docker?": "DockerなしでPingoを実行しますか？",
   "Your bots and data move over. Docker is stopped, not removed.":
     "ボットとデータは引き継がれます。Dockerは停止されますが、削除はされません。",
   Move: "移行",
@@ -219,11 +220,11 @@ export const JA_MESSAGES: Record<string, string> = {
   "Connect to a server you or your team already run.":
     "あなたやチームがすでに運用しているサーバーに接続します。",
   "Pingo v2 needs Docker Desktop to run on this computer.":
-    "このコンピュータでRakazoを動かすにはDocker Desktopが必要です。",
+    "このコンピュータでPingoを動かすにはDocker Desktopが必要です。",
   "Pingo v2 needs Docker to run on this computer.":
-    "このコンピュータでRakazoを動かすにはDockerが必要です。",
+    "このコンピュータでPingoを動かすにはDockerが必要です。",
   "Docker Desktop is a free app that runs Pingo v2 in the background. Install it and open it once.":
-    "Docker Desktopは、Rakazoをバックグラウンドで動かす無料のアプリです。インストールして一度開いてください。",
+    "Docker Desktopは、Pingoをバックグラウンドで動かす無料のアプリです。インストールして一度開いてください。",
   "Install Docker Engine and start it.": "Docker Engineをインストールして起動してください。",
   "Download Docker Desktop": "Docker Desktopをダウンロード",
   "Install Docker": "Dockerをインストール",
@@ -237,14 +238,14 @@ export const JA_MESSAGES: Record<string, string> = {
   "Mac app control": "Macアプリの操作",
   "Set up Mac app control": "Macアプリの操作を設定",
   "Commands already work. To use apps, allow Accessibility and Screen Recording for Pingo v2 in System Settings, then restart Pingo v2.":
-    "コマンドはすでに使用できます。アプリを操作するには、システム設定でRakazoのアクセシビリティと画面収録を許可してから、Rakazoを再起動してください。",
+    "コマンドはすでに使用できます。アプリを操作するには、システム設定でPingoのアクセシビリティと画面収録を許可してから、Pingoを再起動してください。",
   "Open System Settings": "システム設定を開く",
-  "Restart Pingo v2": "Rakazoを再起動",
+  "Restart Pingo v2": "Pingoを再起動",
   "Not Now": "今はしない",
-  "Restart Pingo v2 to finish setup": "Rakazoを再起動して設定を完了",
+  "Restart Pingo v2 to finish setup": "Pingoを再起動して設定を完了",
   // Page apps
   "Keep on Top": "常に手前に表示",
-  "Open in Pingo v2": "Rakazoで開く",
+  "Open in Pingo v2": "Pingoで開く",
   "Uninstall…": "アンインストール…",
   "Uninstall {name}?": "{name}をアンインストールしますか？",
   Uninstall: "アンインストール",

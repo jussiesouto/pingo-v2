@@ -10,24 +10,24 @@ import type {
   MessagingSurface,
   SecretStore,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import type { LabFeature } from "@rakazo/contracts";
+} from "@pingo/adapter-kit";
+import type { LabFeature } from "@pingo/contracts";
 import {
   attachmentCountFromEnv,
   availableChatApps,
   messagingProviderName,
   phoneCallSettings,
   uploadSizeFromEnv,
-} from "@rakazo/core";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@pingo/core";
+import { resolveEncryptionKey } from "@pingo/core/node/secrets-guard";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
 import {
   chatHistoryRetentionDays,
   createChatHistoryPruner,
   createRetentionPruner,
   createSecurityEventPruner,
   securityEventRetentionDays,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { cliModelRuntime } from "../../cli-models/runtime.js";
 import { reconcileCloudAgents } from "../../cloud-agents/cloud-agent-service.js";
 import { createIdleComputerSweeper } from "../../computers/computer-idle.js";

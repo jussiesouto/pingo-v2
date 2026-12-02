@@ -1,7 +1,7 @@
-import { parseTicketRef } from "@rakazo/contracts";
-import { byteLength, escapePromptData, truncateUtf8 } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { coerceTicketStatus } from "@rakazo/db";
+import { parseTicketRef } from "@pingo/contracts";
+import { byteLength, escapePromptData, truncateUtf8 } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { coerceTicketStatus } from "@pingo/db";
 
 const MAX_TICKET_CONTEXT_BYTES = 4 * 1024;
 

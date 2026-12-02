@@ -1,28 +1,28 @@
-import type { ConnectorCatalogItem } from "@rakazo/adapter-kit";
+import type { ConnectorCatalogItem } from "@pingo/adapter-kit";
 import {
   connectedContext,
   isLazyCatalogControlRoute,
   loadOrganizationReconnectCheck,
   planLiveConnectionSync,
   sanitizeIntegrationError,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { AppPermissionTool } from "@rakazo/core";
+} from "@pingo/adapters";
+import type { Actor } from "@pingo/contracts";
+import type { AppPermissionTool } from "@pingo/core";
 import {
   appToolApprovalKey,
   availableChatApps,
   deadlineSignal,
   isAvailableChatApp,
   withAbort,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@pingo/core";
+import type { Prisma } from "@pingo/db";
 import {
   connectionIn,
   IsolationError,
   managedOrganizationId,
   recordSecurityEvent,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@pingo/db";
+import { bestEffort, getLogger } from "@pingo/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import {
   completeConnection,

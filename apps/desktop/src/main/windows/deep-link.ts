@@ -1,5 +1,5 @@
-import { isBotChatRouteId, isReservedAppSegment } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { isBotChatRouteId, isReservedAppSegment } from "@pingo/core";
+import { bestEffort } from "@pingo/logging";
 import type { BrowserWindow } from "electron";
 
 export const DEEP_LINK_SCHEME = "pingo-v2";

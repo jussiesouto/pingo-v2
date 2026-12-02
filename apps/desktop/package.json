@@ -1,9 +1,9 @@
 {
-  "name": "@rakazo/desktop",
+  "name": "@pingo/desktop",
   "productName": "Pingo v2",
   "version": "0.16.0",
   "author": {
-    "name": "Rakazo"
+    "name": "Pingo"
   },
   "license": "Apache-2.0",
   "type": "module",
@@ -11,12 +11,12 @@
   "scripts": {
     "dev": "pnpm build && electron .",
     "build": "node scripts/build.mjs && node scripts/copy-static.mjs && node scripts/build-speech.mjs",
-    "pack": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --mac --win --linux",
-    "pack:dir": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --dir",
+    "pack": "pnpm --filter @pingo/web build && pnpm build && electron-builder --mac --win --linux",
+    "pack:dir": "pnpm --filter @pingo/web build && pnpm build && electron-builder --dir",
     "check": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p tsconfig.jsdom.json && tsrs --noEmit -p e2e/tsconfig.json && tsrs --noEmit -p scripts/tsconfig.json",
     "test": "vitest run --root ../.. apps/desktop/src",
     "test:e2e": "pnpm build && playwright test --config e2e/playwright.config.ts",
-    "release": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --publish never"
+    "release": "pnpm --filter @pingo/web build && pnpm build && electron-builder --publish never"
   },
   "dependencies": {
     "@sentry/electron": "8.3.0",
@@ -25,11 +25,11 @@
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
-    "@rakazo/adapters": "workspace:*",
-    "@rakazo/contracts": "workspace:*",
-    "@rakazo/core": "workspace:*",
-    "@rakazo/logging": "workspace:*",
-    "@rakazo/ui-tokens": "workspace:*",
+    "@pingo/adapters": "workspace:*",
+    "@pingo/contracts": "workspace:*",
+    "@pingo/core": "workspace:*",
+    "@pingo/logging": "workspace:*",
+    "@pingo/ui-tokens": "workspace:*",
     "electron": "45.2.3",
     "electron-builder": "26.18.1",
     "esbuild": "0.28.2",
@@ -74,7 +74,7 @@
       },
       {
         "from": "../../LICENSE",
-        "to": "licenses/Rakazo-LICENSE.txt"
+        "to": "licenses/Pingo-LICENSE.txt"
       },
       {
         "from": "../../NOTICE",
@@ -97,8 +97,8 @@
       },
       "extraResources": [
         {
-          "from": "build/speech/rakazo-speech",
-          "to": "speech/rakazo-speech"
+          "from": "build/speech/pingo-speech",
+          "to": "speech/pingo-speech"
         },
         {
           "from": "assets/es.lproj",

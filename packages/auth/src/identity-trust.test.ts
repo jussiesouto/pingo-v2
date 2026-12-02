@@ -1,7 +1,7 @@
 import { createHash, createHmac, generateKeyPairSync, randomBytes, sign } from "node:crypto";
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import type * as Db from "@rakazo/db";
-import { bootstrapUserSpace, recordSecurityEvent, SpaceDeletionInProgressError } from "@rakazo/db";
+import type { TransactionalEmail } from "@pingo/adapter-kit";
+import type * as Db from "@pingo/db";
+import { bootstrapUserSpace, recordSecurityEvent, SpaceDeletionInProgressError } from "@pingo/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AuthEnv } from "./index.js";
 import { CLIENT_IP_HEADER, createAuth } from "./index.js";
@@ -29,7 +29,7 @@ vi.mock("better-auth/adapters/prisma", async () => {
     },
   };
 });
-vi.mock("@rakazo/db", async (original) => ({
+vi.mock("@pingo/db", async (original) => ({
   ...(await original<typeof Db>()),
   bootstrapUserSpace: vi.fn(async () => ({ spaceId: "space-1" })),
   leaveInvitedSpaces: vi.fn(async () => ({ ownedOrganizationIds: [] })),
@@ -300,8 +300,8 @@ it("stores validated signup attribution once, hides it from auth responses, and 
       headers: {
         "content-type": "application/json",
         origin: "http://web.example.test",
-        cookie: `rakazo_signup_attribution=${encodeURIComponent(JSON.stringify(attribution))}`,
-        "x-rakazo-signup-surface": "android",
+        cookie: `pingo_signup_attribution=${encodeURIComponent(JSON.stringify(attribution))}`,
+        "x-pingo-signup-surface": "android",
       },
       body: JSON.stringify({
         email: "new@example.test",
@@ -350,7 +350,7 @@ it("keeps the partner link click a signup came from and reports the signup to th
       headers: {
         "content-type": "application/json",
         origin: "http://web.example.test",
-        cookie: "rakazo_partner_click=click_1",
+        cookie: "pingo_partner_click=click_1",
       },
       body: JSON.stringify({
         email: "partner@example.test",
@@ -839,7 +839,7 @@ describe("identity confirmation", () => {
     expect((await f.request("/request-identity-code", {}, token)).status).toBe(200);
     expect(f.messages.at(-1)).toMatchObject({
       to: "approved@example.test",
-      subject: "Your Rakazo confirmation code",
+      subject: "Your Pingo confirmation code",
     });
     const code = f.lastCode();
     expect(JSON.stringify(f.data.verification)).not.toContain(code);
@@ -861,7 +861,7 @@ describe("identity confirmation", () => {
     const user = f.data.user!.find((row) => row.email === "approved@example.test")!;
     user.locale = "es";
     expect((await f.request("/request-identity-code", {}, token)).status).toBe(200);
-    expect(f.messages.at(-1)).toMatchObject({ subject: "Tu código de confirmación de Rakazo" });
+    expect(f.messages.at(-1)).toMatchObject({ subject: "Tu código de confirmación de Pingo" });
   });
 
   it("binds an emailed code to the session that requested it", async () => {
@@ -908,7 +908,7 @@ describe("verification email without blocking", () => {
     expect(await f.sessionFor(token)).toMatchObject({ user: { emailVerified: false } });
     expect(bootstrapUserSpace).toHaveBeenCalledTimes(1);
     expect(f.messages).toHaveLength(1);
-    expect(f.messages[0]).toMatchObject({ subject: "Verify your Rakazo email" });
+    expect(f.messages[0]).toMatchObject({ subject: "Verify your Pingo email" });
     expect((await f.signin()).status).toBe(200);
     expect(f.messages).toHaveLength(1);
     await f.verify();
@@ -932,7 +932,7 @@ describe("email code sign-in", () => {
     expect(f.messages).toHaveLength(1);
     expect(f.messages[0]).toMatchObject({
       to: "approved@example.test",
-      subject: "Your Rakazo sign-in code",
+      subject: "Your Pingo sign-in code",
     });
     const code = f.lastCode();
     expect(JSON.stringify(f.data.verification)).not.toContain(code);
@@ -1043,7 +1043,7 @@ describe("email code sign-in", () => {
     expect((await f.signin()).status).toBe(200);
   });
 
-  it("closes the OTP routes Rakazo does not use", async () => {
+  it("closes the OTP routes Pingo does not use", async () => {
     const f = fixture();
     for (const type of ["email-verification", "forget-password", "change-email"]) {
       expect((await f.sendCode("approved@example.test", type)).status, type).toBe(404);

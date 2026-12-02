@@ -1,5 +1,5 @@
-import { bestEffort } from "@rakazo/logging/best-effort";
-import * as SecureStore from "expo-secure-store";
+import { bestEffort } from "@pingo/logging/best-effort";
+import * as SecureStore from "../native/secure-storage";
 
 export function createDeviceBooleanPreference(key: string, defaultValue: boolean) {
   let value = defaultValue;

@@ -1,13 +1,13 @@
-import { ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@pingo/contracts";
+import { bestEffort } from "@pingo/logging/best-effort";
 import * as Application from "expo-application";
 import { requireOptionalNativeModule } from "expo-modules-core";
-import * as SecureStore from "expo-secure-store";
 import { AppState, Platform } from "react-native";
+import * as SecureStore from "../native/secure-storage";
 import { openExternalUrl } from "./open-url";
 import { OFFICIAL_BUNDLE_ID } from "./store-update";
 
-const STORAGE_KEY = "rakazo.store-review";
+const STORAGE_KEY = "pingo.store-review";
 const MIN_ACTIVE_DAYS = 2;
 const MIN_COMPLETED_RUNS = 3;
 const ASK_AGAIN_AFTER_MS = 120 * 24 * 60 * 60_000;
@@ -76,6 +76,7 @@ function update(change: (current: ReviewState) => ReviewState): Promise<ReviewSt
 function officialStoreBuild(): boolean {
   return (
     (Platform.OS === "ios" || Platform.OS === "android") &&
+    Boolean(Platform.OS === "ios" ? IOS_APP_STORE_URL : ANDROID_APP_STORE_URL) &&
     Application.applicationId === OFFICIAL_BUNDLE_ID
   );
 }

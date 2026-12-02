@@ -1,17 +1,17 @@
 import { ph, t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, MarkdownLongPressContext, withBlockMentions } from "@rakazo/chat-ui/native";
-import type { LoginFieldInput, MessageBlock } from "@rakazo/contracts";
-import { isAttachmentAudioMimeType } from "@rakazo/contracts";
-import type { ChildBotBlock, PeerExchange } from "@rakazo/core";
+import { ChatMarkdown, MarkdownLongPressContext, withBlockMentions } from "@pingo/chat-ui/native";
+import type { LoginFieldInput, MessageBlock } from "@pingo/contracts";
+import { isAttachmentAudioMimeType } from "@pingo/contracts";
+import type { ChildBotBlock, PeerExchange } from "@pingo/core";
 import {
   isApprovalAskBlock,
   isQuestionAskBlock,
   messagingProviderLabel,
   resolveAskChoice,
   selectedAskActionLabel,
-} from "@rakazo/core";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+} from "@pingo/core";
+import { fontWeight, typeScale } from "@pingo/ui-tokens";
 import type { ComponentProps } from "react";
 import { memo, useContext, useMemo, useState } from "react";
 import type { TextProps } from "react-native";

@@ -43,13 +43,13 @@ allowance.
 ### Signing in instead of pasting keys
 
 A provider can offer OAuth sign-in for accounts. Once the deployment registers an app with that
-provider, the account form shows **Sign in to <provider>** in place of the key fields. Rakazo
+provider, the account form shows **Sign in to <provider>** in place of the key fields. Pingo
 keeps the tokens encrypted, refreshes them once across all processes, and ends the sign-in at the
 provider when the account switches away from it.
 
 Boat supports this. Register an app with the redirect URI `<WEB_ORIGIN>/computers/sign-in/callback`
 (`boat app create "<name>" --redirect-uri <that URI>`), then set `BOAT_OAUTH_CLIENT_ID` and
-`BOAT_OAUTH_CLIENT_SECRET` on the API and worker. Rakazo asks only for the scopes it uses, and may
+`BOAT_OAUTH_CLIENT_SECRET` on the API and worker. Pingo asks only for the scopes it uses, and may
 delete only sandboxes it created.
 
 ## Choosing a provider
@@ -59,23 +59,23 @@ The Electron desktop app is a client of the same API. Docker remains the default
 Native file reads and workspace exports are limited to 8 MiB per file. A larger workspace file fails the checkpoint and preserves the previous saved workspace; local files remain on the computer. Writes are bounded by the 12 MiB encoded request limit.
 
 - **Published images** (`docker-compose.images.yml`) default to `SANDBOX_PROVIDER=docker` with a
-  local supervisor and published `ghcr.io/elie222/rakazo/computer` image. No E2B account required.
+  local supervisor and published `ghcr.io/jussiesouto/pingo-v2/computer` image. No E2B account required.
   Optional: set `e2b`, `novita`, `daytona`, `createos`, or `boat` plus the matching API key for remote computers.
 - **Docker** is the quick-start default for published images and for a source checkout / full local
   Compose stack. Workspace bots share a persistent Team Computer by default; Private computers are
   optional. Keep the supervisor private, as the included Compose files do.
-- **E2B** runs bot computers away from the Rakazo host and is a good choice for public or multi-user
-  production deployments. Rakazo checkpoints the portable workspace and browser-profile directory to
+- **E2B** runs bot computers away from the Pingo host and is a good choice for public or multi-user
+  production deployments. Pingo checkpoints the portable workspace and browser-profile directory to
   `DATA_DIR`; the E2B disk is a runtime cache, not the durable source of truth.
 - **Daytona** provides the same remote-computer contract through Daytona sandboxes. Configure
   `DAYTONA_API_KEY` and optionally `DAYTONA_API_URL` / `DAYTONA_TARGET` / `DAYTONA_SNAPSHOT`.
 - **CreateOS** provides the same remote-computer contract through CreateOS desktop sandboxes.
   Configure `CREATEOS_SANDBOX_API_KEY` and optionally `CREATEOS_SANDBOX_BASE_URL`,
-  `CREATEOS_SANDBOX_SHAPE`, or `CREATEOS_SANDBOX_ROOTFS`. Rakazo defaults to
+  `CREATEOS_SANDBOX_SHAPE`, or `CREATEOS_SANDBOX_ROOTFS`. Pingo defaults to
   `https://api.sb.createos.sh`, `s-2vcpu-2gb`, and `desktop:1`.
 - **Boat** provides a managed Linux desktop through `BOAT_API_KEY` and optionally
-  `BOAT_API_URL`. Rakazo always creates or resumes sandboxes with `noEnv: true`, keeps the portable
-  workspace under `/home/user/rakazo-home`, and refreshes a two-hour TTL. Boat uses the shared Linux
+  `BOAT_API_URL`. Pingo always creates or resumes sandboxes with `noEnv: true`, keeps the portable
+  workspace under `/home/user/pingo-home`, and refreshes a two-hour TTL. Boat uses the shared Linux
   desktop runtime and protected port routes for concurrent bot desktops. Each bot has its own
   persistent Chrome profile; logins are not shared between bots.
 - **Local computer access** in the app-managed Electron instance runs commands on Windows, macOS,
@@ -100,7 +100,7 @@ Native file reads and workspace exports are limited to 8 MiB per file. A larger 
 
 Compose starts a **sandbox supervisor** (from the app image) on the internal
 network (port `7091` in published-images). It creates sibling **computer**
-containers from `RAKAZO_COMPUTER_IMAGE` + `RAKAZO_COMPUTER_IMAGE_TAG`.
+containers from `PINGO_COMPUTER_IMAGE` + `PINGO_COMPUTER_IMAGE_TAG`.
 
 Requirements:
 
@@ -128,15 +128,15 @@ The published computer image uses Chromium. To use Google Chrome or Brave instea
 with `BROWSER=chrome` or `BROWSER=brave` and point Compose at it:
 
 ```bash
-docker build --build-arg BROWSER=chrome -t rakazo-computer-chrome infra/sandboxes/computer
+docker build --build-arg BROWSER=chrome -t pingo-computer-chrome infra/sandboxes/computer
 ```
 
 ```env
-RAKAZO_COMPUTER_IMAGE=rakazo-computer-chrome
-RAKAZO_COMPUTER_IMAGE_TAG=latest
+PINGO_COMPUTER_IMAGE=pingo-computer-chrome
+PINGO_COMPUTER_IMAGE_TAG=latest
 ```
 
-The image holds one browser, and `rakazo-browser` launches whichever is installed. A locally built
+The image holds one browser, and `pingo-browser` launches whichever is installed. A locally built
 image is not on a registry, so start the stack with `bash install-images.sh --pull-never` after
 pulling the other images once. Brave's Rewards, Wallet, Leo, VPN and News are disabled by managed
 policy.
@@ -159,20 +159,20 @@ Each computer is one pod in a namespace you choose, created from the published c
 The API and worker talk to the Kubernetes API with their own service account (or the kubeconfig in
 `KUBECONFIG`), so they normally run in the same cluster. No supervisor or Docker socket is involved.
 
-| Variable                                             | Default                                | Notes                                                                 |
-| ---------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------- |
-| `KUBERNETES_SANDBOX_NAMESPACE`                       | `rakazo-sandboxes`                     | Namespace for computer pods; it must exist                            |
-| `KUBERNETES_SANDBOX_COMPUTER_IMAGE`                  | `ghcr.io/elie222/rakazo/computer:edge` | Pin a digest in production                                            |
-| `KUBERNETES_SANDBOX_RUNTIME_CLASS_NAME`              | unset                                  | For example `kata` or `gvisor` for a VM or user-space kernel boundary |
-| `KUBERNETES_SANDBOX_CPU_LIMIT` / `_MEMORY_LIMIT`     | unset                                  | Container limits, such as `2` and `4Gi`                               |
-| `KUBERNETES_SANDBOX_POD_LABELS` / `_POD_ANNOTATIONS` | unset                                  | JSON objects of strings, merged into every pod                        |
-| `KUBERNETES_SANDBOX_READY_TIMEOUT_MS`                | `120000`                               | How long a new pod has to become ready                                |
+| Variable                                             | Default                                      | Notes                                                                 |
+| ---------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------- |
+| `KUBERNETES_SANDBOX_NAMESPACE`                       | `pingo-sandboxes`                            | Namespace for computer pods; it must exist                            |
+| `KUBERNETES_SANDBOX_COMPUTER_IMAGE`                  | `ghcr.io/jussiesouto/pingo-v2/computer:edge` | Pin a digest in production                                            |
+| `KUBERNETES_SANDBOX_RUNTIME_CLASS_NAME`              | unset                                        | For example `kata` or `gvisor` for a VM or user-space kernel boundary |
+| `KUBERNETES_SANDBOX_CPU_LIMIT` / `_MEMORY_LIMIT`     | unset                                        | Container limits, such as `2` and `4Gi`                               |
+| `KUBERNETES_SANDBOX_POD_LABELS` / `_POD_ANNOTATIONS` | unset                                        | JSON objects of strings, merged into every pod                        |
+| `KUBERNETES_SANDBOX_READY_TIMEOUT_MS`                | `120000`                                     | How long a new pod has to become ready                                |
 
 Each pod runs the image's own user (uid 1000) with no service account token and no service links,
 with all Linux capabilities dropped, privilege escalation off and the runtime's default seccomp
 profile, like a Docker computer (these apply to newly created pods; a pod that was already running
 keeps its old spec until it is stopped and recreated),
-and is labelled `app.kubernetes.io/name=rakazo-computer` and `rakazo-bot-id=<bot id>`. Commands,
+and is labelled `app.kubernetes.io/name=pingo-computer` and `pingo-bot-id=<bot id>`. Commands,
 file transfers and workspace save and restore go through `pods/exec`; save and restore stream the
 home as one tar archive. Screens use the image's desktop gateway on the pod IP, so the API, the
 worker and the web screen proxy must be able to reach pods in that namespace on port `6080` and the
@@ -188,12 +188,12 @@ mounted home, saving copies files back to the server and may pause browsers. Mor
 that copy faster, but it does not remove the copy or its exclusive save period.
 
 If the computer writes directly to the server's workspace directory, those files are already
-saved. This is a **mounted home**: only `DATA_DIR/homes/<home key>` is mounted at `/home/rakazo`.
+saved. This is a **mounted home**: only `DATA_DIR/homes/<home key>` is mounted at `/home/pingo`.
 Run checkpoints record a revision without exporting files or changing the computer to
 `suspending`, so they do not interrupt its screen. An intentional stop or idle shutdown still
 closes the screen.
 
-This option applies to the local home store. With `OBJECT_STORAGE_BUCKET` configured, Rakazo
+This option applies to the local home store. With `OBJECT_STORAGE_BUCKET` configured, Pingo
 ignores the home claim and continues copying workspaces. A mounted home retains the latest files;
 it is not an immutable snapshot or a backup. Keep encrypted, off-host backups of the data volume.
 
@@ -203,32 +203,32 @@ The simplest layout puts the API, worker and computer pods in the same namespace
 worker mount the data claim at `DATA_DIR`; computers mount only their own subdirectory from that
 same claim. A new empty claim with the same name is **not** the same storage.
 
-For example, if the application namespace is `rakazo`, its data claim is `data`, and API pods
-have label `app=rakazo-api`, configure both API and worker with:
+For example, if the application namespace is `pingo`, its data claim is `data`, and API pods
+have label `app=pingo-api`, configure both API and worker with:
 
 ```env
 SANDBOX_PROVIDER=kubernetes
-KUBERNETES_SANDBOX_NAMESPACE=rakazo
+KUBERNETES_SANDBOX_NAMESPACE=pingo
 KUBERNETES_SANDBOX_HOME_CLAIM=data
-KUBERNETES_SANDBOX_HOME_COLOCATE_NAMESPACE=rakazo
-KUBERNETES_SANDBOX_HOME_COLOCATE_LABELS={"app":"rakazo-api"}
+KUBERNETES_SANDBOX_HOME_COLOCATE_NAMESPACE=pingo
+KUBERNETES_SANDBOX_HOME_COLOCATE_LABELS={"app":"pingo-api"}
 ```
 
 Use your deployment's actual namespace, claim and API label. Move the computer Role and
 RoleBinding below to that namespace too; keep permissions scoped to the computer manager.
 If application and computer pods share a namespace, distinguish them by pod labels in network
-and admission policies. The computer pods carry `app.kubernetes.io/name=rakazo-computer`.
+and admission policies. The computer pods carry `app.kubernetes.io/name=pingo-computer`.
 
 The two `HOME_COLOCATE` settings are required. They keep computers on a node with the selected
 application pods. A ReadWriteOnce volume can be used by multiple pods on the same node; it does
 not mean one pod only. A ReadWriteOncePod claim is unsuitable for this shared layout. See
 [Kubernetes volume access modes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes).
-The directory must be writable by the computer image's uid/gid 1000. Rakazo sets `fsGroup: 1000`
+The directory must be writable by the computer image's uid/gid 1000. Pingo sets `fsGroup: 1000`
 and mounts the exact `homes/<home key>` subpath, not the whole data directory.
 
 #### Keeping a separate computer namespace on k3s
 
-A pod cannot mount another namespace's claim. If computers must remain in `rakazo-sandboxes`,
+A pod cannot mount another namespace's claim. If computers must remain in `pingo-sandboxes`,
 that namespace needs a claim exposing the **same underlying directory**, not a separately
 provisioned disk. This requires storage-specific administration.
 
@@ -247,8 +247,8 @@ apply this technique to a CSI volume by duplicating its volume handle; use the s
 supported sharing arrangement instead. See [local volume requirements](https://kubernetes.io/docs/concepts/storage/volumes/#local).
 
 Preserve the sandbox boundary when allowing the new volume. Admission should allow only the
-named home PVC, mounted at `/home/rakazo`, with a `subPath` exactly equal to
-`homes/` plus the pod's validated `rakazo-bot-id` label. Reject parent paths, a mount of the entire
+named home PVC, mounted at `/home/pingo`, with a `subPath` exactly equal to
+`homes/` plus the pod's validated `pingo-bot-id` label. Reject parent paths, a mount of the entire
 claim, other home keys, host paths, injected credentials, and privileged containers. Keep the
 service-account token disabled. These restrictions constrain the pods created by the trusted
 computer manager; they do not make that manager an untrusted tenant. Validate admission using
@@ -256,7 +256,7 @@ server-side dry runs before replacing live pods.
 
 #### Move existing computers without losing their files
 
-1. Wait for bot jobs and manual computer sessions to finish. Stop each computer through Rakazo
+1. Wait for bot jobs and manual computer sessions to finish. Stop each computer through Pingo
    and confirm its save succeeds. Do not delete an unmounted pod first: its newest files may
    exist only inside that pod.
 2. Back up the data volume, including `homes` and `home-revisions`, and record checksums of
@@ -265,15 +265,15 @@ server-side dry runs before replacing live pods.
    access and admission policies for your namespace layout. Existing unmounted pods keep the
    old copy behavior until they are stopped and recreated.
 4. Start one computer. Inspect its pod's volumes and mounts: the correct claim must appear at
-   `/home/rakazo` with that computer's `homes/<home key>` subpath. A successful boot alone does
+   `/home/pingo` with that computer's `homes/<home key>` subpath. A successful boot alone does
    not prove the home is mounted.
 5. Compare the saved file checksums. Write a small test file in the computer, stop and start it
-   through Rakazo, then verify that file again. Confirm that finishing a bot task no longer
+   through Pingo, then verify that file again. Confirm that finishing a bot task no longer
    disconnects the screen during its workspace checkpoint before moving the remaining computers.
 
 For rollback, stop computers cleanly before removing mounts or changing the storage mapping.
 Retain the shared directory and the backup. Removing the environment variable alone does not
-unmount an existing pod; Rakazo still detects its mounted home to avoid copying over live files.
+unmount an existing pod; Pingo still detects its mounted home to avoid copying over live files.
 A replacement unmounted pod restores from the saved server directory.
 
 #### When a computer still feels slow
@@ -302,8 +302,8 @@ The API and worker service account needs this in the computer namespace:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: rakazo-computers
-  namespace: rakazo-sandboxes
+  name: pingo-computers
+  namespace: pingo-sandboxes
 rules:
   - apiGroups: [""]
     resources: ["pods"]
@@ -325,14 +325,14 @@ command's uid needs the `oci.uid` and `oci.gid` keys). The API and
 worker call the Incus REST API with a client certificate; no supervisor or Docker socket is
 involved.
 
-| Variable                                                       | Default                                | Notes                                                                                                                    |
-| -------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `INCUS_SANDBOX_URL`                                            | none                                   | The Incus API, such as `https://incus.example.test:8443`                                                                 |
-| `INCUS_SANDBOX_CLIENT_CERT` / `_CLIENT_KEY`                    | none                                   | PEM client certificate and key; `\n` escapes are accepted. API and worker only                                           |
-| `INCUS_SANDBOX_SERVER_CERT`                                    | unset                                  | The server's own certificate (`incus info` shows it), trusted exactly. Unset uses the system CAs and the URL's host name |
-| `INCUS_SANDBOX_PROJECT`                                        | `default`                              | Use a project of its own, below                                                                                          |
-| `INCUS_SANDBOX_COMPUTER_IMAGE`                                 | `ghcr.io/elie222/rakazo/computer:edge` | Pin a release tag or digest in production                                                                                |
-| `INCUS_SANDBOX_CPU_LIMIT` / `_MEMORY_LIMIT` / `_PROCESS_LIMIT` | `2` / `2GiB` / `2048`                  | Incus `limits.cpu`, `limits.memory` and `limits.processes` of each computer                                              |
+| Variable                                                       | Default                                      | Notes                                                                                                                    |
+| -------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `INCUS_SANDBOX_URL`                                            | none                                         | The Incus API, such as `https://incus.example.test:8443`                                                                 |
+| `INCUS_SANDBOX_CLIENT_CERT` / `_CLIENT_KEY`                    | none                                         | PEM client certificate and key; `\n` escapes are accepted. API and worker only                                           |
+| `INCUS_SANDBOX_SERVER_CERT`                                    | unset                                        | The server's own certificate (`incus info` shows it), trusted exactly. Unset uses the system CAs and the URL's host name |
+| `INCUS_SANDBOX_PROJECT`                                        | `default`                                    | Use a project of its own, below                                                                                          |
+| `INCUS_SANDBOX_COMPUTER_IMAGE`                                 | `ghcr.io/jussiesouto/pingo-v2/computer:edge` | Pin a release tag or digest in production                                                                                |
+| `INCUS_SANDBOX_CPU_LIMIT` / `_MEMORY_LIMIT` / `_PROCESS_LIMIT` | `2` / `2GiB` / `2048`                        | Incus `limits.cpu`, `limits.memory` and `limits.processes` of each computer                                              |
 
 Computers without the URL, certificate or key fall back to `none`.
 
@@ -342,7 +342,7 @@ own start command and every command run as uid 1000, set on the instance and on 
 than taken from the image's user, with no privilege
 escalation, the same boundary as a Docker computer, so a custom image must keep that command.
 
-Each start creates a new instance named `rakazo-<uuid>` and labelled `user.rakazo-bot-id=<bot id>`;
+Each start creates a new instance named `pingo-<uuid>` and labelled `user.pingo-bot-id=<bot id>`;
 one carrying another bot's id is never reused or deleted. Instances are ephemeral: Incus deletes
 one when it stops, and the saved workspace is the persistence boundary, copied in when a computer
 starts and saved back when it stops, as on Kubernetes. Only cache paths and the screen size are set
@@ -357,36 +357,36 @@ instance on a network the host routes to the computers.
 
 ### Restricted project and certificate
 
-Give Rakazo a project and a client certificate that can reach nothing else. A restricted
+Give Pingo a project and a client certificate that can reach nothing else. A restricted
 certificate cannot change its project's restrictions or limits. On the Incus host:
 
 ```bash
-incus network create rakazo0
-incus network acl create rakazo-computers
+incus network create pingo0
+incus network acl create pingo-computers
 # Public internet only: no host, LAN, link-local, multicast or cloud-metadata addresses.
-incus network acl rule add rakazo-computers egress action=reject \
+incus network acl rule add pingo-computers egress action=reject \
   destination=0.0.0.0/8,10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.168.0.0/16,198.18.0.0/15,224.0.0.0/3
-incus network acl rule add rakazo-computers egress action=reject protocol=tcp \
+incus network acl rule add pingo-computers egress action=reject protocol=tcp \
   destination=::1/128,fc00::/7,fe80::/10,ff00::/8
-incus network acl rule add rakazo-computers egress action=reject protocol=udp \
+incus network acl rule add pingo-computers egress action=reject protocol=udp \
   destination=::1/128,fc00::/7,fe80::/10,ff00::/8
-incus network acl rule add rakazo-computers egress action=reject protocol=icmp6 icmp_type=128 \
+incus network acl rule add pingo-computers egress action=reject protocol=icmp6 icmp_type=128 \
   destination=::1/128,fc00::/7,fe80::/10
 # Screens, from the address the API, worker and web connect from.
-incus network acl rule add rakazo-computers ingress action=allow protocol=tcp \
-  source=<rakazo-server-address> destination_port=6100
+incus network acl rule add pingo-computers ingress action=allow protocol=tcp \
+  source=<pingo-server-address> destination_port=6100
 
-incus project create rakazo -c features.images=true -c features.profiles=true \
-  -c restricted=true -c restricted.networks.access=rakazo0 \
+incus project create pingo -c features.images=true -c features.profiles=true \
+  -c restricted=true -c restricted.networks.access=pingo0 \
   -c restricted.images.servers=ghcr.io
-incus profile device add default root disk path=/ pool=default --project rakazo
-incus profile device add default eth0 nic network=rakazo0 --project rakazo \
-  security.acls=rakazo-computers security.acls.default.egress.action=allow \
+incus profile device add default root disk path=/ pool=default --project pingo
+incus profile device add default eth0 nic network=pingo0 --project pingo \
+  security.acls=pingo-computers security.acls.default.egress.action=allow \
   security.ipv4_filtering=true security.ipv6_filtering=true
 
 openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -nodes -days 3650 \
-  -subj /CN=rakazo -keyout rakazo.key -out rakazo.crt
-incus config trust add-certificate rakazo.crt --restricted --projects rakazo
+  -subj /CN=pingo -keyout pingo.key -out pingo.crt
+incus config trust add-certificate pingo.crt --restricted --projects pingo
 ```
 
 The ACL sits on each computer's network device, so it also keeps computers from reaching each
@@ -395,29 +395,29 @@ computer are refused except to the screen port. IPv6 neighbour discovery keeps w
 echo requests are refused among ICMPv6 messages to private addresses; DHCP and DNS from the bridge are
 allowed by Incus before any ACL rule. The IP filtering options stop
 a computer from spoofing addresses or sending router advertisements to the host. Set
-`INCUS_SANDBOX_PROJECT=rakazo` and the certificate and key from `rakazo.crt` and `rakazo.key`.
+`INCUS_SANDBOX_PROJECT=pingo` and the certificate and key from `pingo.crt` and `pingo.key`.
 
 ## `local-vm`
 
-Each computer is one lightweight Linux VM on the Mac running Rakazo, started from the published
+Each computer is one lightweight Linux VM on the Mac running Pingo, started from the published
 computer image by Apple's [`container`](https://github.com/apple/container) runtime
 (Virtualization.framework). It needs Apple silicon and macOS 26 or newer, with the `container`
 system service started; no Docker, supervisor or socket is involved.
 
-| Variable                  | Default                                | Notes                                        |
-| ------------------------- | -------------------------------------- | -------------------------------------------- |
-| `LOCAL_VM_CLI`            | `container`                            | Path to the `container` CLI                  |
-| `LOCAL_VM_COMPUTER_IMAGE` | `ghcr.io/elie222/rakazo/computer:edge` | Must include `nft`; older images are refused |
-| `LOCAL_VM_CPUS`           | `2`                                    | CPUs of each VM                              |
-| `LOCAL_VM_MEMORY`         | `2g`                                   | Memory of each VM                            |
+| Variable                  | Default                                      | Notes                                        |
+| ------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `LOCAL_VM_CLI`            | `container`                                  | Path to the `container` CLI                  |
+| `LOCAL_VM_COMPUTER_IMAGE` | `ghcr.io/jussiesouto/pingo-v2/computer:edge` | Must include `nft`; older images are refused |
+| `LOCAL_VM_CPUS`           | `2`                                          | CPUs of each VM                              |
+| `LOCAL_VM_MEMORY`         | `2g`                                         | Memory of each VM                            |
 
-Each start creates a VM and a network of its own, both named `rakazo-<uuid>`, labelled
-`rakazo.bot-id=<bot id>`; one carrying another bot's id is never reused or removed. The image's
+Each start creates a VM and a network of its own, both named `pingo-<uuid>`, labelled
+`pingo.bot-id=<bot id>`; one carrying another bot's id is never reused or removed. The image's
 start command and every command run as uid 1000 with no capabilities and no privilege escalation.
 As with Incus, VMs are removed when they stop: the saved workspace is copied in when a computer
 starts and saved back when it stops. The API, worker and web reach the screen on the VM's address.
 
-Before a computer is used, Rakazo loads an nftables firewall into the VM as root and checks it is
+Before a computer is used, Pingo loads an nftables firewall into the VM as root and checks it is
 in place; if that fails, the VM is removed and the start fails. The firewall allows the public
 internet and DNS to the VM's gateway, and rejects everything else to the Mac, the LAN,
 link-local and cloud-metadata, CGNAT, multicast and other private addresses (the same list as the
@@ -429,7 +429,7 @@ bot's uid 1000 cannot change it.
 Bot computers run on one existing Wuying (无影) cloud computer. An admin can also set this up in
 **Settings → Computers** instead of these variables; see [Wuying cloud computers](./wuying-computers.md)
 for the full setup. Each computer's home is a folder
-under the desktop user's profile (`%USERPROFILE%\rakazo\<home>`), and the desktop's own disk
+under the desktop user's profile (`%USERPROFILE%\pingo\<home>`), and the desktop's own disk
 keeps it between stops, so nothing is copied in or out. Commands run in PowerShell; files,
 screenshots and input go through the desktop's MCP gateway. Stopping the last computer on it
 powers the desktop off; deleting one removes only its home folder, never the desktop.
@@ -460,7 +460,7 @@ the same Windows desktop and account permissions, including files outside their 
 folders. Use it only in a trusted deployment.
 The gateway bounds each call to one minute, 16 KiB of command output and 1,000 folder entries.
 A command allowed longer than a minute runs detached with its output in files under
-`%USERPROFILE%\rakazo\.runs`, read back every second and removed when it ends or is cancelled.
+`%USERPROFILE%\pingo\.runs`, read back every second and removed when it ends or is cancelled.
 
 ## `none`
 
@@ -470,17 +470,17 @@ Runs API/web without provisioning bot computers.
 
 Set `SANDBOX_PROVIDER` to exactly one of:
 
-| Value      | Credential                                       | Notes                                                                                                                                                                                                                                                     |
-| ---------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `e2b`      | `E2B_API_KEY`                                    | Hosted sandboxes                                                                                                                                                                                                                                          |
-| `novita`   | `NOVITA_API_KEY`                                 | Build the desktop template first; optional `SANDBOX_TEMPLATE`                                                                                                                                                                                             |
-| `daytona`  | `DAYTONA_API_KEY`                                | Optional `DAYTONA_API_URL`, `DAYTONA_TARGET`, `DAYTONA_SNAPSHOT`                                                                                                                                                                                          |
-| `boat`     | `BOAT_API_KEY`                                   | Optional `BOAT_API_URL` (see `.env.example`)                                                                                                                                                                                                              |
-| `boxd`     | `BOXD_API_KEY`                                   | Optional `BOXD_ORG` to create computers in a boxd organization                                                                                                                                                                                            |
-| `instabox` | `INSTABOX_API_KEY`                               | Computers start in the key's organization; see [instabox computers](#instabox-computers)                                                                                                                                                                  |
-| `createos` | `CREATEOS_SANDBOX_API_KEY`                       | Optional `CREATEOS_SANDBOX_BASE_URL`, `CREATEOS_SANDBOX_SHAPE`, `CREATEOS_SANDBOX_ROOTFS`                                                                                                                                                                 |
-| `railway`  | `RAILWAY_API_TOKEN` and `RAILWAY_ENVIRONMENT_ID` | Optional `RAILWAY_SANDBOX_REGION`; `RAILWAY_MAX_WORKSPACE_FILE_BYTES` (default 64 MiB) caps each workspace file Rakazo reads or saves. Railway supplies the environment ID when Rakazo runs there; see the [Railway template](../infra/railway/README.md) |
-| `wuying`   | `WUYING_*` (below)                               | One existing Wuying cloud computer (Windows)                                                                                                                                                                                                              |
+| Value      | Credential                                       | Notes                                                                                                                                                                                                                                                   |
+| ---------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `e2b`      | `E2B_API_KEY`                                    | Hosted sandboxes                                                                                                                                                                                                                                        |
+| `novita`   | `NOVITA_API_KEY`                                 | Build the desktop template first; optional `SANDBOX_TEMPLATE`                                                                                                                                                                                           |
+| `daytona`  | `DAYTONA_API_KEY`                                | Optional `DAYTONA_API_URL`, `DAYTONA_TARGET`, `DAYTONA_SNAPSHOT`                                                                                                                                                                                        |
+| `boat`     | `BOAT_API_KEY`                                   | Optional `BOAT_API_URL` (see `.env.example`)                                                                                                                                                                                                            |
+| `boxd`     | `BOXD_API_KEY`                                   | Optional `BOXD_ORG` to create computers in a boxd organization                                                                                                                                                                                          |
+| `instabox` | `INSTABOX_API_KEY`                               | Computers start in the key's organization; see [instabox computers](#instabox-computers)                                                                                                                                                                |
+| `createos` | `CREATEOS_SANDBOX_API_KEY`                       | Optional `CREATEOS_SANDBOX_BASE_URL`, `CREATEOS_SANDBOX_SHAPE`, `CREATEOS_SANDBOX_ROOTFS`                                                                                                                                                               |
+| `railway`  | `RAILWAY_API_TOKEN` and `RAILWAY_ENVIRONMENT_ID` | Optional `RAILWAY_SANDBOX_REGION`; `RAILWAY_MAX_WORKSPACE_FILE_BYTES` (default 64 MiB) caps each workspace file Pingo reads or saves. Railway supplies the environment ID when Pingo runs there; see the [Railway template](../infra/railway/README.md) |
+| `wuying`   | `WUYING_*` (below)                               | One existing Wuying cloud computer (Windows)                                                                                                                                                                                                            |
 
 Remote paths still need a working API/worker; they do not replace Postgres or
 the web UI. They require egress to the provider. For air-gapped hosts prefer
@@ -510,7 +510,7 @@ computer's owner and space. A run starts when the computer becomes ready (boot t
 counted) and ends when it stops. `endReason` says how: `stopped`, `idle`, `active_limit`,
 `replaced` (update, recovery, or reset), `gone` (the provider had already stopped or lost
 the sandbox), `deleted`, or `reconciled` (the end was never seen; the worker found the
-computer no longer running). For `gone` and `reconciled`, `endedAt` is when Rakazo
+computer no longer running). For `gone` and `reconciled`, `endedAt` is when Pingo
 noticed, so the true end may be earlier. The worker also opens the run of a running
 computer whose start was not recorded. An open run whose computer still reads as running
 is a computer that may be left on. Deleting a user or space keeps their runs with
@@ -562,7 +562,7 @@ rechecks each selected PID's marker descriptors before signaling it.
 
 ### E2B computer template
 
-E2B computers start from the `rakazo-computer` template: E2B's stock desktop at
+E2B computers start from the `pingo-computer` template: E2B's stock desktop at
 2 vCPU and 4 GB instead of its 8 vCPU and 8 GB. Build it once in the E2B team that
 owns `E2B_API_KEY`, and again whenever its definition in
 `packages/adapters/src/providers/computer/e2b/e2b-template.ts` changes:
@@ -583,7 +583,7 @@ Build the desktop template once in the account that owns that key:
 NOVITA_API_KEY=<deployment-key> pnpm sandbox:novita-template
 ```
 
-The `rakazo-computer` template uses Novita's desktop image at 2 vCPU and 4 GB.
+The `pingo-computer` template uses Novita's desktop image at 2 vCPU and 4 GB.
 The provider requires this template and does not fall back to the larger stock desktop.
 To use another desktop template, set `SANDBOX_TEMPLATE` to the same name when building
 and on both services. Rebuild when the template definition changes; existing computers
@@ -610,7 +610,7 @@ or network error does not authorize replacing an existing computer.
 
 ### Boat computer snapshot
 
-Boat computers start from a named snapshot, `rakazo-computer-<hash>`, that already has the
+Boat computers start from a named snapshot, `pingo-computer-<hash>`, that already has the
 desktop tools installed. The hash follows the setup in `packages/adapters/src/providers/computer/boat/boat-sandbox.ts`,
 so changing it produces a new name and existing computers keep the one they started from.
 
@@ -627,7 +627,7 @@ BOAT_API_KEY=<deployment key> pnpm sandbox:boat-snapshot
 ### boxd computers
 
 boxd computers are isolated microVMs: no boxd credentials inside, and no route to the
-account's other machines. They start from a snapshot, `rakazo-computer-<hash>`, with the
+account's other machines. They start from a snapshot, `pingo-computer-<hash>`, with the
 desktop tools and Chrome installed, built the same way as Boat's: once in the background
 when missing, from a fresh machine that is deleted afterwards. To build it ahead of the
 first computer:
@@ -649,7 +649,7 @@ the instabox account's vault, so secrets saved on that account never reach a bot
 The desktop is served on the computer's public HTTPS address; every screen and terminal still
 needs its own token, which the desktop gateway checks. Stopping a computer suspends it with its
 memory. instabox also pauses a computer after 30 idle minutes, later than the default
-`SANDBOX_IDLE_MS`, so Rakazo normally stops it first. One key's computers share its account's
+`SANDBOX_IDLE_MS`, so Pingo normally stops it first. One key's computers share its account's
 limits on requests at once (API calls, and connections to screens and terminals), so a
 deployment with many active computers at the same time can see them slow down.
 
@@ -675,17 +675,17 @@ provisioning and desktop access.
 
 ## Browser proxy on Railway computers
 
-Set `RAKAZO_COMPUTER_PROXY` on the API and worker to send the browser on every Railway computer
+Set `PINGO_COMPUTER_PROXY` on the API and worker to send the browser on every Railway computer
 through an upstream proxy, for example `http://user:pass@proxy.example.com:8080` or
 `socks5://user:pass@proxy.example.com:1080`. Chrome cannot send proxy credentials from policy, so
-when a computer is prepared Rakazo installs `tinyproxy`, writes its config (credentials included)
+when a computer is prepared Pingo installs `tinyproxy`, writes its config (credentials included)
 to a root-only file, starts it on `127.0.0.1:18080`, and adds a managed Chrome policy that points
 the browser there. Loopback stays direct so the bot's page tools still reach the browser.
 
 The credentials are not secret from the people using your bots. Bot commands run as root on the
 computer, so a user can ask a bot to read the config, and any program on the computer can send
 traffic through the loopback proxy. Set it only when you trust everyone who can use a bot on this
-deployment, and give Rakazo its own proxy login with a usage cap so a leak is limited and easy to
+deployment, and give Pingo its own proxy login with a usage cap so a leak is limited and easy to
 revoke.
 
 The setting applies to every bot. It covers the browser only: terminal commands go direct. The

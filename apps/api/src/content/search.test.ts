@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import { GROUP_MEMBER_MIN } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { Actor } from "@pingo/contracts";
+import { GROUP_MEMBER_MIN } from "@pingo/contracts";
+import type { Prisma, PrismaClient } from "@pingo/db";
 import { describe, expect, it, vi } from "vitest";
 import { querySpaceSearch } from "./search.js";
 

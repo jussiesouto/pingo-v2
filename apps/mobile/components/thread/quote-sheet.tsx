@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { truncateReplyQuote } from "@rakazo/contracts";
-import { typeScale } from "@rakazo/ui-tokens";
+import { truncateReplyQuote } from "@pingo/contracts";
+import { typeScale } from "@pingo/ui-tokens";
 import { useMemo, useState } from "react";
 import { Modal, ScrollView, TextInput, View } from "react-native";
 import type { MobileMessage } from "../../lib/api/mobile-types";

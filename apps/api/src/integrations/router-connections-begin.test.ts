@@ -1,18 +1,18 @@
 import { createRouterClient } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import type { BackgroundJob } from "@rakazo/adapter-kit";
+import type { BackgroundJob } from "@pingo/adapter-kit";
 import {
   ConnectorAuthUnavailableError,
   connectionCleanupJob,
   connectionCleanupJobKey,
-} from "@rakazo/adapter-kit";
-import { providerScopeKey } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { CONNECTOR_AUTH_UNAVAILABLE } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { connectionIn, IsolationError, runProviderTransaction } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import { providerScopeKey } from "@pingo/adapters";
+import type { Actor } from "@pingo/contracts";
+import { CONNECTOR_AUTH_UNAVAILABLE } from "@pingo/contracts";
+import { deferred } from "@pingo/core/test-async";
+import type { PrismaClient } from "@pingo/db";
+import { connectionIn, IsolationError, runProviderTransaction } from "@pingo/db";
+import { createLogger, createTestSink, installLogger } from "@pingo/logging";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { appHandler, createRouter, handle } from "../router-test-support.js";
@@ -59,12 +59,12 @@ describe("connections.begin", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/pingo-router-test",
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@pingo.test",
       isDeploymentOwner: true,
     } satisfies Actor;
     const handler = new RPCHandler(createRouter(deps));
@@ -172,7 +172,7 @@ describe("connections.begin", () => {
           screenProxySecret: "fake-test-secret",
           sandboxProvider: "fake",
         },
-        dataDir: "/tmp/rakazo-router-test",
+        dataDir: "/tmp/pingo-router-test",
       } as unknown as RouterDeps),
     );
     try {
@@ -191,7 +191,7 @@ describe("connections.begin", () => {
             actor: {
               spaceId: "workspace-1",
               userId: "user-1",
-              email: "user@rakazo.test",
+              email: "user@pingo.test",
               isDeploymentOwner: true,
             },
           },
@@ -264,7 +264,7 @@ describe("connections.begin", () => {
     } as unknown as PrismaClient;
     const begin = vi.fn(async () => ({ state, authorizationUrl }));
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "pingo-api", sinks: [sink] }));
     const call = () =>
       beginConnection(
         {
@@ -745,7 +745,7 @@ describe("connections.begin", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/pingo-router-test",
     } as unknown as RouterDeps);
 
     const response = await handle(
@@ -763,7 +763,7 @@ describe("connections.begin", () => {
           actor: {
             spaceId: "workspace-1",
             userId: "user-1",
-            email: "user@rakazo.test",
+            email: "user@pingo.test",
             isDeploymentOwner: true,
           },
         },
@@ -808,7 +808,7 @@ describe("integration setup authorization", () => {
             actor: {
               userId: "user",
               spaceId: "space",
-              email: "user@rakazo.test",
+              email: "user@pingo.test",
               isDeploymentOwner: owner,
             },
           },
@@ -842,7 +842,7 @@ describe("integration setup authorization", () => {
           actor: {
             userId: "member",
             spaceId: "space",
-            email: "member@rakazo.test",
+            email: "member@pingo.test",
             isDeploymentOwner: false,
           },
         },
@@ -1021,7 +1021,7 @@ describe("connection tool listing", () => {
 
   it("does not report a listing the client cancelled", async () => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "pingo-api", sinks: [sink] }));
     const controller = new AbortController();
     const listAppTools = vi.fn(async () => {
       controller.abort();

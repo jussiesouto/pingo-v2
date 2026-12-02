@@ -1,8 +1,8 @@
 import { setTimeout as sleep } from "node:timers/promises";
-import type { JobPublisher, JobQueueOrder, JobWorkerHost } from "@rakazo/adapter-kit";
-import { liveModelCatalogEnabled, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import { stopOnShutdownSignals } from "@rakazo/core/node/shutdown-signals";
+import type { JobPublisher, JobQueueOrder, JobWorkerHost } from "@pingo/adapter-kit";
+import { liveModelCatalogEnabled, unwrapEnvFromKeyManager } from "@pingo/adapters";
+import { loadRootEnv } from "@pingo/core/node/load-root-env";
+import { stopOnShutdownSignals } from "@pingo/core/node/shutdown-signals";
 import { startWorkerHealth } from "./health.js";
 
 loadRootEnv();
@@ -59,15 +59,15 @@ import {
   userDeviceForwardSecret,
   withHostComputerScreen,
   withRunWorker,
-} from "@rakazo/adapters";
-import { emailCopyAvailable } from "@rakazo/auth/email-copy";
-import { LIFECYCLE_EMAIL_KINDS } from "@rakazo/contracts";
-import { abortableDelay, parseEnvFlag } from "@rakazo/core";
+} from "@pingo/adapters";
+import { emailCopyAvailable } from "@pingo/auth/email-copy";
+import { LIFECYCLE_EMAIL_KINDS } from "@pingo/contracts";
+import { abortableDelay, parseEnvFlag } from "@pingo/core";
 import {
   MAX_SANDBOX_COMMAND_TIMEOUT_MS,
   sandboxCommandTimeoutExceedsMax,
-} from "@rakazo/core/node/sandbox-command";
-import { resolveEncryptionKey, resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
+} from "@pingo/core/node/sandbox-command";
+import { resolveEncryptionKey, resolveSupervisorToken } from "@pingo/core/node/secrets-guard";
 import {
   createBoardEvents,
   createDb,
@@ -75,11 +75,11 @@ import {
   databaseOutage,
   parsePositiveInteger,
   runAsSystem,
-} from "@rakazo/db";
-import { bestEffort, SERVICE_NAMES } from "@rakazo/logging";
-import { createRootLogger } from "@rakazo/logging/axiom";
-import { watchEventLoopStalls } from "@rakazo/logging/event-loop";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@pingo/db";
+import { bestEffort, SERVICE_NAMES } from "@pingo/logging";
+import { createRootLogger } from "@pingo/logging/axiom";
+import { watchEventLoopStalls } from "@pingo/logging/event-loop";
+import { MarkdownMemoryStore } from "@pingo/memory";
 
 const logger = await createRootLogger(SERVICE_NAMES.worker);
 
@@ -101,7 +101,7 @@ async function main() {
   // A larger max competes for Postgres max_connections (53300).
   const created = createDb(databaseUrl, {
     poolMax,
-    applicationName: "rakazo-worker",
+    applicationName: "pingo-worker",
     keyProvider: contentKeyProviderFromEnv(),
   });
   const { pool } = created;

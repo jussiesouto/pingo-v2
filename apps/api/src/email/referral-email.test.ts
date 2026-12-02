@@ -1,6 +1,6 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { writeEmailCopyDir } from "@rakazo/auth/test-email-copy";
-import { deferred } from "@rakazo/core/test-async";
+import type { TransactionalEmailProvider } from "@pingo/adapter-kit";
+import { writeEmailCopyDir } from "@pingo/auth/test-email-copy";
+import { deferred } from "@pingo/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startHourlySweep } from "../http/hourly-sweep.js";
 import { unsubscribeUrl } from "./marketing-email.js";

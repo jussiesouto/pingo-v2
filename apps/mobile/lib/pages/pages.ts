@@ -1,7 +1,7 @@
-import type { PageDetail, PageImages, PageState } from "@rakazo/contracts";
-import type { PageShown } from "@rakazo/core";
-import { isServerUnreachable, pageViewerDocument } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { PageDetail, PageImages, PageState } from "@pingo/contracts";
+import type { PageShown } from "@pingo/core";
+import { isServerUnreachable, pageViewerDocument } from "@pingo/core";
+import { bestEffort } from "@pingo/logging/best-effort";
 import { rpc } from "../api/api";
 import { registerSessionDiskCache } from "../api/session";
 import { getActiveUiLocale } from "../i18n/i18n";

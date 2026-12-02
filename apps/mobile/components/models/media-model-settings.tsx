@@ -4,8 +4,8 @@ import type {
   MediaModelRole,
   MediaModelsView,
   SettingsScope,
-} from "@rakazo/contracts";
-import { withConnectionName } from "@rakazo/contracts";
+} from "@pingo/contracts";
+import { withConnectionName } from "@pingo/contracts";
 import type { DataTag, QueryKey } from "@tanstack/react-query";
 import { errorText } from "../../lib/api/user-error";
 import type { ModelPickerRequest } from "../../lib/models/model-picker-selection";

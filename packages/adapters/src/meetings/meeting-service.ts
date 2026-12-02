@@ -6,14 +6,14 @@ import type {
   MeetingJoinRequest,
   MeetingObservation,
   MeetingProvider,
-} from "@rakazo/adapter-kit";
-import { MeetingJoinRejected } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { MeetingPlatformSchema, MeetingStatusSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { LeaseHeldError, runAsSystem, runAsSystemInTransaction, withLease } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@pingo/adapter-kit";
+import { MeetingJoinRejected } from "@pingo/adapter-kit";
+import type { Actor } from "@pingo/contracts";
+import { MeetingPlatformSchema, MeetingStatusSchema } from "@pingo/contracts";
+import { ClientError } from "@pingo/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@pingo/db";
+import { LeaseHeldError, runAsSystem, runAsSystemInTransaction, withLease } from "@pingo/db";
+import { bestEffort } from "@pingo/logging";
 import { parseMeetingUrl } from "./meeting-link.js";
 import { meetingTranscriptArtifact, readMeetingTurns } from "./meeting-transcript.js";
 
@@ -456,7 +456,7 @@ export class MeetingService {
       sessionId: row.id,
       meetingUrl: row.meetingUrl,
       platform: MeetingPlatformSchema.parse(row.platform),
-      botName: `${bot.name.slice(0, 88)} · Rakazo`,
+      botName: `${bot.name.slice(0, 88)} · Pingo`,
       expiresAt: row.expiresAt,
     };
     const { count } = await prisma.meetingSession.updateMany({

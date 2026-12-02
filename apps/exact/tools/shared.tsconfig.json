@@ -8,7 +8,7 @@
     "rootDir": "../../../packages",
     "outDir": "../shared/.declarations",
     "paths": {
-      "@rakazo/contracts": ["../../../packages/contracts/src/index.ts"]
+      "@pingo/contracts": ["../../../packages/contracts/src/index.ts"]
     }
   },
   "files": [

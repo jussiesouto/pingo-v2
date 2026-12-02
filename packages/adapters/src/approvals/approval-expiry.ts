@@ -1,8 +1,8 @@
-import type { JobPublisher, JobTransaction } from "@rakazo/adapter-kit";
-import { approvalExpireJob } from "@rakazo/adapter-kit";
-import { approvalCardExpires, unattendedApprovalExpireAfterMs } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
+import type { JobPublisher, JobTransaction } from "@pingo/adapter-kit";
+import { approvalExpireJob } from "@pingo/adapter-kit";
+import { approvalCardExpires, unattendedApprovalExpireAfterMs } from "@pingo/core";
+import type { PrismaClient, ThreadEvents } from "@pingo/db";
+import { storedMessageBlocks } from "@pingo/db";
 import { wakeRun } from "../runs/wakeups/wake-run.js";
 
 /**

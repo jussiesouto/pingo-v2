@@ -1,11 +1,11 @@
 import type { MenuAction } from "@expo/ui/community/menu";
 import { t } from "@lingui/core/macro";
-import type { OrganizationList } from "@rakazo/contracts";
+import type { OrganizationList } from "@pingo/contracts";
 import {
   activeOrganizationForSpace,
   organizationLandingSpaceId,
   organizationOfSpace,
-} from "@rakazo/core";
+} from "@pingo/core";
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { selectedSpaceId } from "../api/api";

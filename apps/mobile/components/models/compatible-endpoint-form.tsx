@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { useListSearch } from "@rakazo/chat-ui/hooks";
-import type { ModelApiProtocol, ModelHeaderRow } from "@rakazo/contracts";
-import { isUnlistedCompatibleModel, toggleEnabledModelId } from "@rakazo/core";
+import type { useListSearch } from "@pingo/chat-ui/hooks";
+import type { ModelApiProtocol, ModelHeaderRow } from "@pingo/contracts";
+import { isUnlistedCompatibleModel, toggleEnabledModelId } from "@pingo/core";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { native, useThemedStyles } from "../../lib/native/native";

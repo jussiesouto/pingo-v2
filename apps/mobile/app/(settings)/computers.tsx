@@ -1,13 +1,13 @@
 import { MenuView } from "@expo/ui/community/menu";
 import { useLingui } from "@lingui/react/macro";
-import type { CloudComputers, ComputerSize, UserDeviceSummary } from "@rakazo/contracts";
+import type { CloudComputers, ComputerSize, UserDeviceSummary } from "@pingo/contracts";
 import {
   applySavedCloudComputerSize,
   ComputerSizeSchema,
   computerSizeChoice,
-} from "@rakazo/contracts";
-import { writeSaved } from "@rakazo/core/query";
-import { computerName, computerSizeLabel } from "@rakazo/i18n/computer-usage";
+} from "@pingo/contracts";
+import { writeSaved } from "@pingo/core/query";
+import { computerName, computerSizeLabel } from "@pingo/i18n/computer-usage";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {

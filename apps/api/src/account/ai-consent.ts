@@ -10,16 +10,16 @@ import {
   selectConfiguredModel,
   selectedOrganizationModelConnection,
   toStringRecord,
-} from "@rakazo/adapters";
+} from "@pingo/adapters";
 import type {
   Actor,
   AiConsentQuery,
   AiConsentStatus,
   AiRecipient,
   SettingsScope,
-} from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION, AI_PRIVACY_URL } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@pingo/contracts";
+import { AI_DISCLOSURE_VERSION, AI_PRIVACY_URL } from "@pingo/contracts";
+import { ClientError } from "@pingo/core";
 import {
   findDefaultVoiceCredential,
   findModelCredential,
@@ -28,7 +28,7 @@ import {
   listVoicePreferences,
   modelRoleTarget,
   voicePreferenceTarget,
-} from "@rakazo/db";
+} from "@pingo/db";
 import { includedVoice, voiceCredentialServer } from "../calls/voice.js";
 import { getPageRevisionRecipient } from "../content/page-revisions.js";
 import type { RouterDeps } from "../router.js";

@@ -1,5 +1,5 @@
-import type { Message, Prisma, PrismaClient } from "@rakazo/db";
-import { mayBeChannelMessage } from "@rakazo/db";
+import type { Message, Prisma, PrismaClient } from "@pingo/db";
+import { mayBeChannelMessage } from "@pingo/db";
 import { meetingTranscriptText, readMeetingTurns } from "./meeting-transcript.js";
 
 type MeetingChat = { spaceId: string; botId: string };

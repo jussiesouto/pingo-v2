@@ -1,6 +1,6 @@
 import { ph, t } from "@lingui/core/macro";
-import { modelDisconnectWarning } from "@rakazo/i18n/model-disconnect";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { modelDisconnectWarning } from "@pingo/i18n/model-disconnect";
+import { bestEffort } from "@pingo/logging/best-effort";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef } from "react";
 import { Alert } from "react-native";

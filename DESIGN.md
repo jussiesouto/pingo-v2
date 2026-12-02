@@ -30,9 +30,9 @@ control-sizes: [xs, sm, default, lg, xl]
 radius: [sm, md, lg, xl, 2xl] # all derived from --radius
 ---
 
-# Rakazo design
+# Pingo design
 
-How Rakazo looks and why. Read this before writing or changing UI on any surface. The rules
+How Pingo looks and why. Read this before writing or changing UI on any surface. The rules
 here sit alongside the engineering rules in [AGENTS.md](AGENTS.md) and the review pass in
 [ux-declutter](.agents/skills/ux-declutter/SKILL.md). If this file and code disagree, the code
 is the source of truth for values and this file should be fixed.
@@ -61,7 +61,7 @@ One TypeScript file, `packages/ui-tokens/src/index.ts`, defines every palette:
 | `botColors`, `botEyeColor`              | Bot identity, every surface                                                  |
 | `pageKitPalette`                        | Bot-built pages only, never app chrome                                       |
 
-`pnpm --filter @rakazo/ui-tokens generate` renders `tokens.css`. `packages/ui-web/src/styles.css`
+`pnpm --filter @pingo/ui-tokens generate` renders `tokens.css`. `packages/ui-web/src/styles.css`
 exposes each token as a Tailwind colour (`bg-card`, `text-muted-foreground`, `border-input`).
 Use those utilities. Opacity modifiers on a token (`bg-input/50`) are fine.
 

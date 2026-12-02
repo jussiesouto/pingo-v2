@@ -1,14 +1,14 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { API_KEY_PREFIX } from "@rakazo/auth";
-import type { McpOAuthAccess } from "@rakazo/auth/mcp-oauth";
-import type { PublicTask } from "@rakazo/contracts";
+import { isBotApiKey } from "@pingo/auth";
+import type { McpOAuthAccess } from "@pingo/auth/mcp-oauth";
+import type { PublicTask } from "@pingo/contracts";
 import {
   BOT_MCP_ISSUER_METADATA_PATH,
   BOT_MCP_PATH,
   BOT_MCP_RESOURCE_METADATA_PATH,
-} from "@rakazo/contracts";
-import { runAsSystem } from "@rakazo/db";
+} from "@pingo/contracts";
+import { runAsSystem } from "@pingo/db";
 import type { Hono } from "hono";
 import { withAuthLibraryFailures } from "../auth/auth-library-failures.js";
 import { requestBodyLimit } from "../http/request-body-limit.js";
@@ -57,7 +57,7 @@ async function answer(run: () => Promise<Record<string, unknown>>): Promise<Tool
 
 /** Builds a server for one request: the protocol keeps no session, so any instance answers. */
 function mcpServer(access: BotAccess, caller: BotCaller, signal: AbortSignal) {
-  const server = new McpServer({ name: "rakazo", version: "1.0.0" });
+  const server = new McpServer({ name: "pingo", version: "1.0.0" });
   const wait = (
     started: Parameters<BotAccess["waitForTask"]>[1],
     seconds = DEFAULT_TOOL_WAIT_SECONDS,
@@ -100,9 +100,7 @@ export function mountMcpRoute(app: Hono, access: BotAccess, oauth?: McpOAuthAcce
     const headers = c.req.raw.headers;
     const key = presentedApiKey(headers);
     const useOAuth =
-      oauth &&
-      !key?.startsWith(API_KEY_PREFIX) &&
-      (headers.has("authorization") || !headers.has("x-api-key"));
+      oauth && !isBotApiKey(key) && (headers.has("authorization") || !headers.has("x-api-key"));
     try {
       caller = useOAuth ? await oauth.authenticate(c.req.raw) : await access.authenticate(headers);
     } catch (error) {
@@ -120,7 +118,7 @@ export function mountMcpRoute(app: Hono, access: BotAccess, oauth?: McpOAuthAcce
         { jsonrpc: "2.0", error: { code: -32001, message: failure.message }, id: null },
         failure.status as 401,
         {
-          ...(failure.status === 401 ? { "www-authenticate": 'Bearer realm="rakazo"' } : {}),
+          ...(failure.status === 401 ? { "www-authenticate": 'Bearer realm="pingo"' } : {}),
           ...(failure.retryAfterSeconds
             ? { "retry-after": String(failure.retryAfterSeconds) }
             : {}),

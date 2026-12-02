@@ -1,4 +1,4 @@
-import type { CronPresetInput, CronUnit } from "@rakazo/core/routine-presets";
+import type { CronPresetInput, CronUnit } from "@pingo/core/routine-presets";
 import {
   CRON_FREQ_LABELS,
   CRON_FREQS,
@@ -14,7 +14,7 @@ import {
   routineRepeats,
   routineScheduleUsesTime,
   wallClock,
-} from "@rakazo/core/routine-presets";
+} from "@pingo/core/routine-presets";
 import type { Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 

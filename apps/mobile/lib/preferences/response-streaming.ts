@@ -1,10 +1,10 @@
-import type { ResponseStreamingPreference } from "@rakazo/core";
+import type { ResponseStreamingPreference } from "@pingo/core";
 import {
   normalizeResponseStreamingPreference,
   RESPONSE_STREAMING_STORAGE_KEY,
   responseStreamingEnabled,
-} from "@rakazo/core";
-import * as SecureStore from "expo-secure-store";
+} from "@pingo/core";
+import * as SecureStore from "../native/secure-storage";
 
 export type { ResponseStreamingPreference };
 

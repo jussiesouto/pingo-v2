@@ -1,5 +1,5 @@
-import type { ThreadMessage } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { ThreadMessage } from "@pingo/contracts";
+import { bestEffort } from "@pingo/logging/best-effort";
 import { useCallback } from "react";
 import { hasOpenDialog } from "../../../lib/platform/has-open-dialog";
 

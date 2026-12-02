@@ -7,7 +7,7 @@
     <dict>
       <key>CFBundleURLSchemes</key>
       <array>
-        <string>rakazo-watch</string>
+        <string>pingo-watch</string>
       </array>
     </dict>
   </array>

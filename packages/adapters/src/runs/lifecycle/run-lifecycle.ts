@@ -4,8 +4,8 @@ import {
   SandboxRateLimitError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { RunStatus } from "@rakazo/contracts";
+} from "@pingo/adapter-kit";
+import type { RunStatus } from "@pingo/contracts";
 import {
   assertTransition,
   BACKGROUND_HELPER_TRIGGER,
@@ -16,11 +16,11 @@ import {
   redactSecrets,
   truncatePlainText,
   userRunError,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { databaseOutage, retryWhileDatabaseUnavailable, spaceTakesWork } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { sanitizedError } from "@rakazo/logging/monitoring";
+} from "@pingo/core";
+import type { Prisma, PrismaClient } from "@pingo/db";
+import { databaseOutage, retryWhileDatabaseUnavailable, spaceTakesWork } from "@pingo/db";
+import { bestEffort, getLogger } from "@pingo/logging";
+import { sanitizedError } from "@pingo/logging/monitoring";
 import { sleepDeferReason } from "../../computers/computer-idle.js";
 import type { ComputerExecutionLease } from "../../computers/computer-lifecycle.js";
 import {
@@ -521,7 +521,7 @@ export async function retryRunSetup(
   );
   const reportedSetupError = sanitizedError(setupError, (text) => redactSecrets(text, runSecrets));
   // An outage at the computer provider or the key manager, or a paused turn's tool going
-  // offline, is retried like any setup failure, but is not a Rakazo bug to report.
+  // offline, is retried like any setup failure, but is not a Pingo bug to report.
   const providerOutage =
     setupError instanceof SandboxUnavailableError ||
     setupError instanceof SandboxRateLimitError ||

@@ -1,5 +1,5 @@
-import type { Routine, RpcInput } from "@rakazo/contracts";
-import type { RoutineDraft } from "@rakazo/core";
+import type { Routine, RpcInput } from "@pingo/contracts";
+import type { RoutineDraft } from "@pingo/core";
 import {
   cronFromPreset,
   draftFromRoutine,
@@ -8,7 +8,7 @@ import {
   routineComputerUpdate,
   routineDraftEndsAt,
   routineEndUpdate,
-} from "@rakazo/core";
+} from "@pingo/core";
 import type { RoutineWebTrigger } from "./routine";
 import { routineTriggerNames } from "./routine";
 

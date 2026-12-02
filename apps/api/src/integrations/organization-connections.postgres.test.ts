@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { createRouterClient } from "@orpc/server";
-import type { ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import { ConnectorRegistry, retryConnectionCleanup } from "@rakazo/adapters";
-import { ORGANIZATION_CONNECTION_NAME_TAKEN } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { createDb, releaseOrganizationDeletionClaim, runAsSystem, runAsTenant } from "@rakazo/db";
+import type { ManagedConnectorProvider } from "@pingo/adapter-kit";
+import { ConnectorRegistry, retryConnectionCleanup } from "@pingo/adapters";
+import { ORGANIZATION_CONNECTION_NAME_TAKEN } from "@pingo/contracts";
+import { deferred } from "@pingo/core/test-async";
+import type { PrismaClient } from "@pingo/db";
+import { createDb, releaseOrganizationDeletionClaim, runAsSystem, runAsTenant } from "@pingo/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { deleteOrganization } from "../account/account-deletion.js";
 import type { RouterDeps } from "../router.js";
@@ -69,7 +69,7 @@ describe.skipIf(!enabled)("organization app connections (PostgreSQL)", () => {
         connectors: new ConnectorRegistry([connector]),
         jobs: { enqueueIn, cancelIn: vi.fn() },
         events: { publishSpaceChange },
-        env: { webOrigin: "https://rakazo.example.test" },
+        env: { webOrigin: "https://pingo.example.test" },
       } as unknown as RouterDeps),
       { context: { actor: identity(role, spaceId) } },
     ).connections;

@@ -1,8 +1,8 @@
-import type { RpcPath } from "@rakazo/contracts";
-import { appContract } from "@rakazo/contracts";
-import { displayIdentityResult, identitySource } from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { RpcPath } from "@pingo/contracts";
+import { appContract } from "@pingo/contracts";
+import { displayIdentityResult, identitySource } from "@pingo/core";
+import { identityLabels } from "@pingo/i18n/identity-display";
+import { bestEffort } from "@pingo/logging/best-effort";
 import type { Query, QueryClient } from "@tanstack/react-query";
 import { Directory, File, Paths } from "expo-file-system";
 import { z } from "zod";

@@ -27,9 +27,9 @@
     }
   },
   "$schema": ".exact/checkout/scripts/app.schema.json",
-  "name": "Rakazo Rust",
-  "short_name": "Rakazo Rust",
-  "id": "com.rakazo.exact",
+  "name": "Pingo Rust",
+  "short_name": "Pingo Rust",
+  "id": "com.pingo.exact",
   "start_url": "/",
   "display": "standalone",
   "display_override": ["window-controls-overlay"],
@@ -46,8 +46,8 @@
     "background_color": "#141414"
   },
   "app": {
-    "id": "com.rakazo.exact",
-    "name": "Rakazo Rust"
+    "id": "com.pingo.exact",
+    "name": "Pingo Rust"
   },
-  "env": ["RAKAZO_API_URL"]
+  "env": ["PINGO_API_URL"]
 }

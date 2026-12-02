@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { markdownCodeBlocks } from "@rakazo/chat-ui/native";
+import { markdownCodeBlocks } from "@pingo/chat-ui/native";
 import type {
   BotAvatarSet,
   LoginFieldInput,
   MessageBlock,
   MessageReaction,
-} from "@rakazo/contracts";
-import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@rakazo/contracts";
-import type { ChildBotBlock, PeerExchange } from "@rakazo/core";
+} from "@pingo/contracts";
+import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@pingo/contracts";
+import type { ChildBotBlock, PeerExchange } from "@pingo/core";
 import {
   canMarkMessageUnread,
   copyableMessageText,
@@ -16,7 +16,7 @@ import {
   liveMessageComposing,
   selectableMessageText,
   speechFromBlocks,
-} from "@rakazo/core";
+} from "@pingo/core";
 import * as Clipboard from "expo-clipboard";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GestureResponderEvent, LayoutChangeEvent } from "react-native";

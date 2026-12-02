@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@pingo/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import type { CuaToolClient, CuaToolResult } from "./cua-host-screen.js";
 import { createCuaHostScreen } from "./cua-host-screen.js";
@@ -68,8 +68,8 @@ describe("Cua host screen", () => {
 
   it("refuses a permission the OS has not granted without starting the driver", async () => {
     const { screen, connect, permissions } = driver(runningTextEdit);
-    permissions.mockRejectedValueOnce(new HostScreenError("allow Rakazo"));
-    await expect(screen.observe(scope, "TextEdit")).rejects.toThrow("allow Rakazo");
+    permissions.mockRejectedValueOnce(new HostScreenError("allow Pingo"));
+    await expect(screen.observe(scope, "TextEdit")).rejects.toThrow("allow Pingo");
     expect(connect).not.toHaveBeenCalled();
   });
 
@@ -81,7 +81,7 @@ describe("Cua host screen", () => {
           apps: [
             textEdit,
             { name: "Terminal", pid: 50, running: true },
-            { name: "Rakazo", pid: 99, running: true },
+            { name: "Pingo", pid: 99, running: true },
           ],
         },
       }),
@@ -93,9 +93,7 @@ describe("Cua host screen", () => {
       'No app is named exactly "Text". Installed apps with similar names: TextEdit.',
     );
     await expect(screen.observe(scope, "T")).rejects.toThrow("TextEdit, Terminal");
-    await expect(screen.observe(scope, "Rakazo")).rejects.toThrow(
-      "Rakazo can't use its own window.",
-    );
+    await expect(screen.observe(scope, "Pingo")).rejects.toThrow("Pingo can't use its own window.");
     await expect(screen.observe(scope, "com.apple.textedit")).resolves.toMatchObject({
       app: "TextEdit",
     });

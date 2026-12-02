@@ -1,10 +1,10 @@
-import type { AgentRunRequest, AgentRuntime, VoiceProvider } from "@rakazo/adapter-kit";
-import { ModelAccountError, VoiceAccountError } from "@rakazo/adapter-kit";
-import { NoVoiceConfigured, UnavailableModelForAuthError } from "@rakazo/adapters";
-import { MEETING_MEDIA_PATH } from "@rakazo/adapters/meeting-media";
-import { MISSING_MODEL_RUN_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunRequest, AgentRuntime, VoiceProvider } from "@pingo/adapter-kit";
+import { ModelAccountError, VoiceAccountError } from "@pingo/adapter-kit";
+import { NoVoiceConfigured, UnavailableModelForAuthError } from "@pingo/adapters";
+import { MEETING_MEDIA_PATH } from "@pingo/adapters/meeting-media";
+import { MISSING_MODEL_RUN_ERROR } from "@pingo/core";
+import type { PrismaClient } from "@pingo/db";
+import { getLogger } from "@pingo/logging";
 import { Hono } from "hono";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { VoiceDeps } from "../../calls/voice.js";
@@ -29,12 +29,12 @@ vi.mock("../../calls/voice.js", () => ({
   voiceProviderFor: vi.fn(),
 }));
 vi.mock("../../voice/deployment-consent.js", () => ({ hasDeploymentVoiceConsent: vi.fn() }));
-vi.mock("@rakazo/adapters", () => ({
+vi.mock("@pingo/adapters", () => ({
   NoVoiceConfigured: class extends Error {},
   UnavailableModelForAuthError: class extends Error {},
   isRetiredModelCredentialError: () => false,
 }));
-vi.mock("@rakazo/db", () => ({
+vi.mock("@pingo/db", () => ({
   LeaseHeldError: class extends Error {},
   recordUsage: vi.fn(),
   runAsTenant: (_scope: unknown, work: () => unknown) => work(),
@@ -81,7 +81,7 @@ function fixture(modelText: string) {
     runtime,
     resolveModel,
     signingSecret: "emulator-secret",
-    publicOrigin: "https://rakazo.example.test",
+    publicOrigin: "https://pingo.example.test",
     voiceReady: async () => true,
     loadSession: async () => ({
       actor,

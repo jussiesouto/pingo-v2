@@ -2,19 +2,19 @@ import { describe, expect, it } from "vitest";
 import { pageAppShortcut, windowsFileName } from "./windows-shortcut.js";
 
 describe("pageAppShortcut", () => {
-  it("starts Rakazo as the app under the app's own identity and icon", () => {
+  it("starts Pingo as the app under the app's own identity and icon", () => {
     expect(
       pageAppShortcut({
-        executable: "C:\\Programs\\rakazo\\Rakazo.exe",
+        executable: "C:\\Programs\\pingo\\Pingo.exe",
         appId: "App_1",
-        icon: "C:\\Data\\Rakazo Apps\\App_1\\icon.ico",
+        icon: "C:\\Data\\Pingo Apps\\App_1\\icon.ico",
         title: "Deal Tracker",
       }),
     ).toEqual({
-      target: "C:\\Programs\\rakazo\\Rakazo.exe",
+      target: "C:\\Programs\\pingo\\Pingo.exe",
       args: "--page-app=App_1",
-      appUserModelId: "dev.rakazo.page-app.app-1",
-      icon: "C:\\Data\\Rakazo Apps\\App_1\\icon.ico",
+      appUserModelId: "dev.pingo.page-app.app-1",
+      icon: "C:\\Data\\Pingo Apps\\App_1\\icon.ico",
       iconIndex: 0,
       description: "Deal Tracker",
     });

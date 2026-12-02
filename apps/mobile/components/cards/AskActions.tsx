@@ -1,9 +1,9 @@
 import { MenuView } from "@expo/ui/community/menu";
 import { useLingui } from "@lingui/react/macro";
-import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@rakazo/contracts";
-import { resolveAskChoice } from "@rakazo/core";
-import { routineApprovalActionLabel } from "@rakazo/i18n/routine-approval";
-import { typeScale } from "@rakazo/ui-tokens";
+import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@pingo/contracts";
+import { resolveAskChoice } from "@pingo/core";
+import { routineApprovalActionLabel } from "@pingo/i18n/routine-approval";
+import { typeScale } from "@pingo/ui-tokens";
 import { useState } from "react";
 import type { ViewProps } from "react-native";
 import {

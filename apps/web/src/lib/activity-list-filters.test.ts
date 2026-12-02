@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { RunActivityRow } from "@rakazo/contracts";
-import { activityPreview } from "@rakazo/i18n/activity";
+import type { RunActivityRow } from "@pingo/contracts";
+import { activityPreview } from "@pingo/i18n/activity";
 import { describe, expect, it, vi } from "vitest";
 import {
   activityFiltersActive,

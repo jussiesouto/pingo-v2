@@ -70,6 +70,9 @@ it("embeds one watch app with the correct sources, icon, and companion identity"
     );
     expect(settings).toHaveLength(2);
     for (const { buildSettings } of settings) {
+      expect(buildSettings.INFOPLIST_KEY_CFBundleDisplayName).toBe(
+        JSON.stringify(config.expo.name),
+      );
       expect(buildSettings.INFOPLIST_KEY_WKCompanionAppBundleIdentifier).toBe(
         config.expo.ios.bundleIdentifier,
       );

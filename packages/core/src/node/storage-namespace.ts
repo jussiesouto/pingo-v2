@@ -1,7 +1,10 @@
-/** External resource names are persistent. Upgraded installations must reopen their own resources. */
-function resolveStorageNamespace(value: string | undefined): "pingo" | "rakazo" {
+export const previousStorageNamespace = "rakazo";
+export type StorageNamespace = "pingo" | typeof previousStorageNamespace;
+
+/** Persistent resources and signatures must retain their namespace across upgrades. */
+function resolveStorageNamespace(value: string | undefined): StorageNamespace {
   if (!value || value === "pingo") return "pingo";
-  if (value === "rakazo") return value;
+  if (value === previousStorageNamespace) return value;
   throw new Error("Unrecognized PINGO_STORAGE_NAMESPACE");
 }
 

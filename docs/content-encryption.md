@@ -52,8 +52,10 @@ read-only and runs across spaces.
   Without it, a master key derived from `ENCRYPTION_KEY` (id `env`) is used. The
   derived key always stays available for unwrapping, so existing keys keep
   working after you add explicit ones.
-- **Ciphertext.** `rkz1:<space key id>:<base64url(iv | ciphertext | tag)>`,
-  AES-256-GCM with a fresh IV per value. The authenticated data binds the
+- **Ciphertext.** A new installation writes `rkz1:<space key id>:pingo:<base64url(iv | ciphertext | tag)>`
+  with AES-256-GCM and a fresh IV per value. The outer header stays recognizable to existing
+  queries and plaintext escaping. Readers select the authenticated format from the body marker.
+  They also read values written before that marker existed. The authenticated data binds the
   table, column, row id and space, so a value copied to another row, column or
   space fails to decrypt instead of being shown in the wrong place.
 - **JSON columns.** Each message block (and each event payload) is stored as

@@ -77,6 +77,20 @@ describe("masterKeysFromEnv", () => {
 });
 
 describe("LocalKeyProvider", () => {
+  it("opens a key wrapped by the previous release with the deployment secret", async () => {
+    const provider = new LocalKeyProvider(
+      masterKeysFromEnv({ ENCRYPTION_KEY: "local-format-fixture-".repeat(3) }),
+    );
+    const wrapped = {
+      masterKeyId: DERIVED_MASTER_KEY_ID,
+      wrappedKey:
+        "Q566vwv9uD3V638i7i-7Ib0YIrC1j4LtvIUVz12SWvZ8Ssv-H0BHd104P44VhttXFiZN5aP5drWwHcG7",
+    };
+    expect(await provider.unwrap(wrapped, { spaceId: "space-1", version: 1 })).toEqual(
+      Buffer.alloc(32, 7),
+    );
+  });
+
   it("wraps under the active key and unwraps under any configured key", async () => {
     const [a, b] = [master("a"), master("b")];
     const context = { spaceId: "space-1", version: 1 };

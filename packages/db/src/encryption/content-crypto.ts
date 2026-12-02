@@ -1,8 +1,11 @@
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
 import { isRecord } from "@pingo/core";
+import type { StorageNamespace } from "@pingo/core/node/storage-namespace";
+import { previousStorageNamespace, storageNamespace } from "@pingo/core/node/storage-namespace";
 
 /**
- * Versioned content ciphertext: `rkz1:<space key id>:<base64url(iv | ciphertext | tag)>`.
+ * The outer header stays recognizable to plaintext escaping and stored-column queries.
+ * The marker before the base64url body selects the authenticated format.
  * AES-256-GCM with a fresh 96-bit IV per value. The AAD binds the table, column,
  * row id, the row's owner (thread, document or user) and the key's space, so a
  * value copied, or a row moved, anywhere else fails authentication.
@@ -13,7 +16,7 @@ export const SEALED_FIELD = "$sealed";
 
 const IV_BYTES = 12;
 const TAG_BYTES = 16;
-const AAD_VERSION = "rakazo/content/v1";
+const PINGO_BODY_PREFIX = "pingo:";
 
 export interface DataKey {
   /** SpaceKey row id; travels in every ciphertext header. */
@@ -38,11 +41,20 @@ export class ContentDecryptionError extends Error {
   }
 }
 
-function contentAad(location: ContentLocation, spaceId: string): Buffer {
+function contentAad(
+  location: ContentLocation,
+  spaceId: string,
+  namespace: StorageNamespace,
+): Buffer {
   return Buffer.from(
-    [AAD_VERSION, location.table, location.column, location.rowId, location.owner, spaceId].join(
-      "\0",
-    ),
+    [
+      `${namespace}/content/v1`,
+      location.table,
+      location.column,
+      location.rowId,
+      location.owner,
+      spaceId,
+    ].join("\0"),
   );
 }
 
@@ -59,20 +71,28 @@ export function ciphertextKeyId(value: unknown): string | undefined {
 export function encryptText(key: DataKey, location: ContentLocation, plaintext: string): string {
   const iv = randomBytes(IV_BYTES);
   const cipher = createCipheriv("aes-256-gcm", key.key, iv);
-  cipher.setAAD(contentAad(location, key.spaceId));
+  cipher.setAAD(contentAad(location, key.spaceId, storageNamespace));
   const enc = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
   const body = Buffer.concat([iv, enc, cipher.getAuthTag()]).toString("base64url");
-  return `${CIPHERTEXT_PREFIX}${key.id}:${body}`;
+  const marker = storageNamespace === "pingo" ? PINGO_BODY_PREFIX : "";
+  return `${CIPHERTEXT_PREFIX}${key.id}:${marker}${body}`;
 }
 
 export function decryptText(key: DataKey, location: ContentLocation, value: string): string {
   const keyId = ciphertextKeyId(value);
   if (keyId !== key.id) throw new ContentDecryptionError("Encrypted content names another key");
-  const body = Buffer.from(value.slice(CIPHERTEXT_PREFIX.length + keyId.length + 1), "base64url");
+  const encoded = value.slice(CIPHERTEXT_PREFIX.length + keyId.length + 1);
+  const current = encoded.startsWith(PINGO_BODY_PREFIX);
+  const body = Buffer.from(
+    current ? encoded.slice(PINGO_BODY_PREFIX.length) : encoded,
+    "base64url",
+  );
   if (body.length < IV_BYTES + TAG_BYTES) throw new ContentDecryptionError();
   try {
     const decipher = createDecipheriv("aes-256-gcm", key.key, body.subarray(0, IV_BYTES));
-    decipher.setAAD(contentAad(location, key.spaceId));
+    decipher.setAAD(
+      contentAad(location, key.spaceId, current ? "pingo" : previousStorageNamespace),
+    );
     decipher.setAuthTag(body.subarray(body.length - TAG_BYTES));
     return Buffer.concat([
       decipher.update(body.subarray(IV_BYTES, body.length - TAG_BYTES)),
@@ -146,8 +166,8 @@ const MIN_PREFIX = 2;
 const MAX_HAN_PAIRS = 512;
 const HAN = /\p{Script=Han}/u;
 
-function searchKey(key: DataKey): Buffer {
-  return Buffer.from(hkdfSync("sha256", key.key, Buffer.alloc(0), "rakazo/search/v1", 32));
+function searchKey(key: DataKey, namespace: StorageNamespace): Buffer {
+  return Buffer.from(hkdfSync("sha256", key.key, Buffer.alloc(0), `${namespace}/search/v1`, 32));
 }
 
 export function searchTerms(text: string): string[] {
@@ -191,7 +211,7 @@ export function searchTokens(
   input: { words: string; strings: string[] },
   options?: { hanPairs?: boolean },
 ): number[] {
-  const hmacKey = searchKey(key);
+  const hmacKey = searchKey(key, storageNamespace);
   const tokens = new Set<number>();
   for (const term of searchTerms(input.words)) tokens.add(token(hmacKey, "word", term));
   const terms = searchTerms(input.strings.join("\n"));
@@ -212,8 +232,9 @@ export function querySearchTokens(
   key: DataKey,
   query: string,
   domain: SearchTokenDomain,
+  namespace = storageNamespace,
 ): number[] {
-  const hmacKey = searchKey(key);
+  const hmacKey = searchKey(key, namespace);
   const terms = searchTerms(query);
   if (domain === "word") return terms.map((term) => token(hmacKey, "word", term));
   if (domain === "han-pair")

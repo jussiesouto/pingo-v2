@@ -15,15 +15,18 @@ The migration renames setting keys, including `RAKAZO_*` to `PINGO_*`. It preser
 Update variable references in overrides, service definitions, and shell profiles as well. Keep the
 original PostgreSQL owner and database names and the original Compose project name for this
 installation. If these were supplied by your service manager, set them explicitly before migrating.
-The tool records the storage namespace used by existing memory providers and computer homes.
-Keep that value until those resources have been transferred. Before restarting the supervisor,
+The tool records the namespace used by existing memory providers, computer homes and callback signing
+secrets. Keep that setting with the installation and its backups. It also lets a worker from the
+previous release read values written during a rolling upgrade. Before restarting the supervisor,
 build or select the Pingo computer image. The supervisor recreates the container with its existing
 persistent home when the image changes. Keep paths to remote stores and existing volumes intact. Build the public source checkout or select
 images built from that same revision. Then run the normal database migration and start the services.
 For installations managed without Compose, set `PINGO_STORAGE_NAMESPACE=rakazo` in the
 environment that runs the API, worker and supervisor when upgrading from the previous release.
-This keeps external resource IDs and AWS KMS policy conditions valid. Fresh installations
-use Pingo names from the outset, including the `pingo:space` encryption context in KMS.
+This keeps external resource IDs and AWS KMS policy conditions valid. Fresh installations use
+Pingo names for key derivation, encrypted content, search indexes, callback signing and the
+`pingo:space` encryption context in KMS. The updated server can read keys, content and indexes
+from either format.
 
 Move a deployment to a new release, handle one-time migrations, and let the updater sidecar do it
 for you.

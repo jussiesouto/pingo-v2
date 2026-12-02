@@ -1,4 +1,5 @@
 import { isRecord } from "@pingo/core";
+import { previousStorageNamespace, storageNamespace } from "@pingo/core/node/storage-namespace";
 import { bestEffort } from "@pingo/logging";
 import { createRowId } from "../database/row-id.js";
 import type { PrismaClient } from "../generated/prisma/client.js";
@@ -596,7 +597,16 @@ export function withContentEncryption(prisma: PrismaClient, ring: ContentKeyRing
     },
     async messageSearchTokens(spaceId, query, domain) {
       const keys = await ring.allFresh(spaceId);
-      return keys.map((key) => querySearchTokens(key, query, domain));
+      // Rows indexed before the upgrade keep their tokens until they are next updated.
+      return keys.flatMap((key) => [
+        querySearchTokens(key, query, domain),
+        querySearchTokens(
+          key,
+          query,
+          domain,
+          storageNamespace === "pingo" ? previousStorageNamespace : "pingo",
+        ),
+      ]);
     },
   };
 

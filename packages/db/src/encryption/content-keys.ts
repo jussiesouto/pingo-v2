@@ -1,6 +1,8 @@
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from "node:crypto";
 import type { KeyProvider, KeyWrapContext, WrappedDataKey } from "@pingo/adapter-kit";
 import { resolveEncryptionKey } from "@pingo/core/node/secrets-guard";
+import type { StorageNamespace } from "@pingo/core/node/storage-namespace";
+import { previousStorageNamespace, storageNamespace } from "@pingo/core/node/storage-namespace";
 import { createRowId } from "../database/row-id.js";
 import { runAsSystem } from "../database/row-security.js";
 import type { DataKey } from "./content-crypto.js";
@@ -8,11 +10,14 @@ import type { DataKey } from "./content-crypto.js";
 export interface MasterKey {
   id: string;
   key: Uint8Array;
+  /** Only the key derived from the deployment secret had different bytes in the original format. */
+  previousKey?: Uint8Array;
 }
 
 /** Master key id derived from ENCRYPTION_KEY when no explicit master keys are configured. */
 export const DERIVED_MASTER_KEY_ID = "env";
 const MASTER_KEY_ID = /^[A-Za-z0-9_-]{1,32}$/;
+const WRAP_PREFIX = "pingo:";
 
 function parseKeyMaterial(value: string): Buffer {
   const trimmed = value.trim();
@@ -30,17 +35,15 @@ function parseKeyMaterial(value: string): Buffer {
  * and it is the active key when none are set.
  */
 export function masterKeysFromEnv(env: NodeJS.ProcessEnv = process.env): MasterKey[] {
+  const secret = Buffer.from(resolveEncryptionKey(env), "utf8");
+  const derive = (namespace: StorageNamespace) =>
+    Buffer.from(
+      hkdfSync("sha256", secret, Buffer.from(namespace), `${namespace}/content-master-key/v1`, 32),
+    );
   const derived: MasterKey = {
     id: DERIVED_MASTER_KEY_ID,
-    key: Buffer.from(
-      hkdfSync(
-        "sha256",
-        Buffer.from(resolveEncryptionKey(env), "utf8"),
-        Buffer.from("rakazo"),
-        "rakazo/content-master-key/v1",
-        32,
-      ),
-    ),
+    key: derive("pingo"),
+    previousKey: derive(previousStorageNamespace),
   };
   const configured = (env.ENCRYPTION_MASTER_KEYS ?? "")
     .split(",")
@@ -58,17 +61,21 @@ export function masterKeysFromEnv(env: NodeJS.ProcessEnv = process.env): MasterK
   return [...configured, derived];
 }
 
-function wrapAad(context: KeyWrapContext): Buffer {
-  return Buffer.from(`rakazo/space-key/v1\0${context.spaceId}\0${context.version}`);
+function wrapAad(context: KeyWrapContext, namespace: StorageNamespace): Buffer {
+  return Buffer.from(`${namespace}/space-key/v1\0${context.spaceId}\0${context.version}`);
+}
+
+function wrappingKey(master: MasterKey, current: boolean): Uint8Array {
+  return current ? master.key : (master.previousKey ?? master.key);
 }
 
 /** Default provider: AES-256-GCM key wrapping under master keys held in process memory. */
 export class LocalKeyProvider implements KeyProvider {
-  private readonly keys: Map<string, Uint8Array>;
+  private readonly keys: Map<string, MasterKey>;
 
   constructor(private readonly masterKeys: MasterKey[]) {
     if (!masterKeys.length) throw new Error("At least one master key is required");
-    this.keys = new Map(masterKeys.map((key) => [key.id, key.key]));
+    this.keys = new Map(masterKeys.map((key) => [key.id, key]));
   }
 
   describe() {
@@ -89,24 +96,32 @@ export class LocalKeyProvider implements KeyProvider {
   }
 
   async wrap(dataKey: Uint8Array, context: KeyWrapContext): Promise<WrappedDataKey> {
-    const masterKeyId = this.activeKeyId();
+    const master = this.masterKeys[0]!;
+    const current = storageNamespace === "pingo";
     const iv = randomBytes(12);
-    const cipher = createCipheriv("aes-256-gcm", this.keys.get(masterKeyId)!, iv);
-    cipher.setAAD(wrapAad(context));
+    const cipher = createCipheriv("aes-256-gcm", wrappingKey(master, current), iv);
+    cipher.setAAD(wrapAad(context, storageNamespace));
     const enc = Buffer.concat([cipher.update(dataKey), cipher.final()]);
+    const body = Buffer.concat([iv, enc, cipher.getAuthTag()]).toString("base64url");
     return {
-      masterKeyId,
-      wrappedKey: Buffer.concat([iv, enc, cipher.getAuthTag()]).toString("base64url"),
+      masterKeyId: master.id,
+      wrappedKey: current ? WRAP_PREFIX + body : body,
     };
   }
 
   async unwrap(wrapped: WrappedDataKey, context: KeyWrapContext): Promise<Uint8Array> {
     const master = this.keys.get(wrapped.masterKeyId);
     if (!master) throw new Error(`Master key ${wrapped.masterKeyId} is not configured`);
-    const body = Buffer.from(wrapped.wrappedKey, "base64url");
+    const current = wrapped.wrappedKey.startsWith(WRAP_PREFIX);
+    const encoded = current ? wrapped.wrappedKey.slice(WRAP_PREFIX.length) : wrapped.wrappedKey;
+    const body = Buffer.from(encoded, "base64url");
     try {
-      const decipher = createDecipheriv("aes-256-gcm", master, body.subarray(0, 12));
-      decipher.setAAD(wrapAad(context));
+      const decipher = createDecipheriv(
+        "aes-256-gcm",
+        wrappingKey(master, current),
+        body.subarray(0, 12),
+      );
+      decipher.setAAD(wrapAad(context, current ? "pingo" : previousStorageNamespace));
       decipher.setAuthTag(body.subarray(body.length - 16));
       return Buffer.concat([
         decipher.update(body.subarray(12, body.length - 16)),

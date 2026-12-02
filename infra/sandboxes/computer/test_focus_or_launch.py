@@ -614,6 +614,11 @@ class ControlArgvTest(unittest.TestCase):
         argv = ["env", "DISPLAY=:1", "rakazo-focus-or-launch", "xterm"]
         self.assertEqual(control.launch_spawn_poll_sec(argv), control.LAUNCH_SPAWN_POLL_SEC)
 
+    def test_launch_targets_cannot_be_command_options(self):
+        for launcher in (["xdg-open"], ["rakazo-browser"], [control.FOCUS_OR_LAUNCH, "xterm"]):
+            with self.subTest(launcher=launcher):
+                self.assertFalse(control.allowed_control_argv(["env", "DISPLAY=:1", *launcher, "-"], ":1"))
+
     def test_focus_waits_for_the_wrapper_instead_of_the_spawn_poll(self):
         argv = [
             "env",
@@ -626,7 +631,9 @@ class ControlArgvTest(unittest.TestCase):
             control.subprocess, "run", return_value=subprocess.CompletedProcess(argv, 0)
         ) as run:
             control.run_control_argv(argv, ":1")
-        self.assertEqual(run.call_args.args[0], argv)
+        self.assertEqual(run.call_args.args[0], ["rakazo-focus-or-launch", "rakazo-browser"])
+        self.assertEqual(run.call_args.kwargs["executable"], control.FOCUS_OR_LAUNCH)
+        self.assertEqual(run.call_args.kwargs["env"]["RAKAZO_BROWSER_PROFILE"], PROFILE)
         self.assertEqual(run.call_args.kwargs["timeout"], control.FOCUS_COMPLETION_SEC)
         self.assertGreater(control.FOCUS_COMPLETION_SEC, control.LAUNCH_SPAWN_POLL_SEC)
 
@@ -1107,7 +1114,7 @@ class IsolatedHelperTest(unittest.TestCase):
             # The control server would listen on 7070; holding the port makes it exit at once.
             held = socket.socket()
             try:
-                held.bind(("0.0.0.0", 7070))
+                held.bind(("127.0.0.1", 7070))
             except OSError:
                 pass  # Already taken, so the server exits all the same.
             try:

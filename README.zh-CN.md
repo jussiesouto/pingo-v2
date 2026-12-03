@@ -37,7 +37,7 @@ Pingo 是 Grok Bot 的开源、自托管替代方案。
 
 浏览器、终端、文件和完整桌面。看着它工作，需要登录时接管，再交还给它。
 
-<img src="./docs/screenshots/readme/computer.png" alt="机器人的团队计算机，打开着浏览器" width="100%">
+<img src="./docs/screenshots/readme/computer.png" alt="聊天旁显示智能体的计算机控制面板和例行任务" width="100%">
 
 </td>
 <td width="50%" valign="top">
@@ -57,7 +57,7 @@ Pingo 是 Grok Bot 的开源、自托管替代方案。
 
 按计划、收到邮件或 Webhook 时运行机器人，并查看每一次运行。
 
-<img src="./docs/screenshots/readme/routines.png" alt="工作日例行任务及其运行记录，旁边是机器人的聊天" width="100%">
+<img src="./docs/screenshots/readme/routines.png" alt="聊天旁打开的工作日例行任务设置" width="100%">
 
 </td>
 <td width="50%" valign="top">

@@ -15,6 +15,10 @@ Use it on the [web](https://github.com/jussiesouto/pingo-v2/blob/main/docs/getti
 It is also an alternative to Meta Muse, OpenAI Dots, Instinct, OpenClaw, Hermes Agent, and Claude
 Duet.
 
+## Install Pingo Open Source
+
+Download the [Windows x64 installer](https://github.com/jussiesouto/pingo-v2/releases/download/v0.16.0/Pingo-v2-Setup-0.16.0.exe) or the [universal Mac installer](https://github.com/jussiesouto/pingo-v2/releases/download/v0.16.0/Pingo-Open-Source-0.16.0-mac-universal.dmg). The Windows installer is an unsigned preview. For a Linux VPS with Docker, follow the [Compose quick start](#quick-start-published-images).
+
 ## Features
 
 - Routines
@@ -37,7 +41,7 @@ Duet.
 
 A browser, terminal, files, and a full desktop. Watch it work, take control to sign in, and hand it back.
 
-<img src="./docs/screenshots/readme/computer.png" alt="A bot's Team Computer with a browser open" width="100%">
+<img src="./docs/screenshots/readme/computer.png" alt="The agent's computer controls and routines beside its chat" width="100%">
 
 </td>
 <td width="50%" valign="top">
@@ -57,7 +61,7 @@ Put bots in a group and @mention them. They split the work, check each other, an
 
 Run a bot on a schedule, from an email, or from a webhook, and see every run.
 
-<img src="./docs/screenshots/readme/routines.png" alt="An active weekday routine with its run history beside the bot's chat" width="100%">
+<img src="./docs/screenshots/readme/routines.png" alt="A weekday routine open beside the agent's chat" width="100%">
 
 </td>
 <td width="50%" valign="top">
@@ -94,7 +98,7 @@ Web, desktop, iPhone, iPad, and Android, all talking to the same server.
 
 ## Quick start (published images)
 
-For the public source tree, follow [local development](#local-development-source-checkout). The commands below require published images from the same release.
+For development from a clone, follow [local development](#local-development-source-checkout).
 
 You need Docker Engine, the Compose plugin, curl, and OpenSSL. No clone or Node install. On Linux,
 the installer installs Docker for you when run as root.

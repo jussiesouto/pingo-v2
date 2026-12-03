@@ -37,7 +37,7 @@ Meta Muse、OpenAI Dots、Instinct、OpenClaw、Hermes Agent、Claude Duet の�
 
 ブラウザー、ターミナル、ファイル、フルデスクトップ。作業を見守り、サインインが必要なときは操作を代わり、また任せられます。
 
-<img src="./docs/screenshots/readme/computer.png" alt="ブラウザーを開いたボットのチームコンピューター" width="100%">
+<img src="./docs/screenshots/readme/computer.png" alt="チャットの横にあるエージェントのコンピューターの操作パネルとルーティン" width="100%">
 
 </td>
 <td width="50%" valign="top">
@@ -57,7 +57,7 @@ Meta Muse、OpenAI Dots、Instinct、OpenClaw、Hermes Agent、Claude Duet の�
 
 スケジュール、メール、Webhook でボットを実行し、すべての実行履歴を確認できます。
 
-<img src="./docs/screenshots/readme/routines.png" alt="平日のルーティンと実行履歴、横にボットとのチャット" width="100%">
+<img src="./docs/screenshots/readme/routines.png" alt="チャットの横に表示された平日用ルーティンの設定" width="100%">
 
 </td>
 <td width="50%" valign="top">
